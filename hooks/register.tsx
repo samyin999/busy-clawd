@@ -7,7 +7,7 @@ import { nextArrival } from './arrivals'
 import { columnsFor, ROWS } from './cells'
 import { lookAfterReload, lookAgain, wornNow } from './closet'
 import { companyNow, lookAtCompany } from './company'
-import { LOOKS, nextLook, PAUSE_FOR } from './motion'
+import { LOOKS, nextLook, PAUSE_FOR, settings } from './motion'
 import { COMPUTERS, HEIGHT, HELPER_WIDTH, isScreenAct, MOST_HELPERS, PER_COLUMN, PER_ROW, WIDTH } from './scenes'
 import { FROM_RIGHT, NO_PLACE, NOWHERE, roomInTerminal, styleHere, terminal, TYPE_IT } from './terminal'
 import { maybeSilly, sillyFor } from './thoughts'
@@ -504,6 +504,7 @@ async function answerRightClick($: EngineInterface): Promise<void> {
 // No theme is set, so every color, panel and font stays the app's own.
 export const register: Register = (on, options) => {
   terminal.picked = options.style
+  settings.keepsMoving = options.keepMoving === true
 
   on('session.start', async ($, e, next) => {
     terminal.isHere = e.surface === 'terminal'

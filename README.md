@@ -142,7 +142,7 @@ He does the same things there at half his size, made of nothing but text, with r
 
 - **He needs Claude Code 2.1.334 or newer.** Before 2.1.337 his wardrobe is a plain list.
 - **He hides while Claude asks you something,** and while the app has a session paused. He is back with your next message.
-- **Narrow windows** show fewer minis, and **reduced motion** keeps him still.
+- **Narrow windows** show fewer minis, and **reduced motion** keeps him still. Type `/config` and turn on **Keep moving with reduced motion on** to have him move anyway.
 
 ## Privacy
 

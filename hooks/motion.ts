@@ -15,6 +15,8 @@ import { isSameLook, NOBODY, NOTHING } from './wardrobe'
 /** He moves thirty times a second, and does everything else at a third of that. */
 export const FRAME_MS = 33
 export const FRAMES_PER_TICK = 3
+/** Whether he keeps moving even where reduced motion is on, the one setting kept outside the wardrobe. Off by default. */
+export const settings: { keepsMoving: boolean } = { keepsMoving: false }
 /**
  * The app gives his frame the computer's lowest priority, and takes him away when a drawing it asked for isn't back within
  * two seconds. So when his ticks come this late, in milliseconds, he holds still, and asks for no drawing until they have

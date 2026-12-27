@@ -4,7 +4,7 @@ import type { Doing, Everyone } from '../types'
 import { ACROSS, cells, columnsFor, DOWN, inked, marginFor, ROWS } from './cells'
 import type { Style } from './cells'
 import { greet, isGreeting, press, step, typing } from './clicks'
-import { begin, betweenOf, dropOf, FRAME_MS, FRAMES_PER_TICK, hear, idleOf, isMoving, move, putsOffArriving, stillOf, tick, timekeeper, timeOf } from './motion'
+import { begin, betweenOf, dropOf, FRAME_MS, FRAMES_PER_TICK, hear, idleOf, isMoving, move, putsOffArriving, settings, stillOf, tick, timekeeper, timeOf } from './motion'
 import type { Live } from './motion'
 import { paint } from './pixels'
 import { deliver } from './post'
@@ -16,7 +16,10 @@ import { everyoneFrom } from './wardrobe'
 type View = { room: number; style?: Style | undefined; isPlain?: boolean | undefined }
 type Props = Doing & View & { most?: number; everyone?: Everyone; arrives?: number }
 
-const draw = (live: Live, { room, style }: View, isStill: boolean): Part[] => {
+/** Whether he should hold still: the app's own reduced motion, unless the setting asks him to keep moving anyway. */
+const isStillWanted = (surface: { isMotionReduced: boolean }): boolean => surface.isMotionReduced && !settings.keepsMoving
+
+const draw =(live: Live, { room, style }: View, isStill: boolean): Part[] => {
   paint.isCoarse = style !== undefined
   paint.isCoarsest = style === 'quarters'
   const shown = isStill && live.shown !== undefined ? { act: live.shown.act, t: 18 } : live.shown
@@ -57,7 +60,7 @@ const Clawd: ClientModule<Props, Drawn> = ({ room, style, isPlain, most, everyon
       const isLate = !isOnTime(performance.now())
       if (isLate && putsOffArriving(live)) return
       frames = (frames + 1) % FRAMES_PER_TICK
-      const isStill = surface.isMotionReduced
+      const isStill = isStillWanted(surface)
       // He only passes the time while there is someone to see it, and motion is welcome.
       if (frames === 0) tick(live, surface.isWindowFocused && !isStill, fresh.view.room)
       deliver(live, fresh.view.room, isStill)
@@ -79,7 +82,7 @@ const Clawd: ClientModule<Props, Drawn> = ({ room, style, isPlain, most, everyon
         live,
         fresh.view.room,
         fresh.view.style === undefined ? event : asInApp(event, fresh.view),
-        () => draw(live, fresh.view, surface.isMotionReduced),
+        () => draw(live, fresh.view, isStillWanted(surface)),
         () => surface.post({ wardrobe: true }),
       ),
     )
@@ -92,7 +95,7 @@ const Clawd: ClientModule<Props, Drawn> = ({ room, style, isPlain, most, everyon
   // A resize moves his own left edge, so what was drawn for the old width is no use.
   mine.view = { room, style, isPlain }
   const last = surface.state
-  const parts = last?.view.room === room && last.view.style === style ? last.parts : draw(mine.live, mine.view, surface.isMotionReduced)
+  const parts = last?.view.room === room && last.view.style === style ? last.parts : draw(mine.live, mine.view, isStillWanted(surface))
 
   if (style !== undefined) {
     return (
