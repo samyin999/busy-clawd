@@ -9,6 +9,7 @@ import { forgetLook, isSameEveryone, pickedNow, saveLook, SEASONAL, wearOn, worn
 import { COMPANY, companyNow, keepCompany } from './company'
 import { CREWS } from './crews'
 import { keepMovement, MOVEMENT, movementNow } from './movement'
+import { keepPlace, keepTaskbar, keepWalking, PLACES, TASKBAR, taskbarNow, WALKING } from './taskbar'
 import { drawLines, drawPlanner, listLines, listPlanner, planner, stayAt } from './planner'
 import { drawPlaybill, listPlaybill, playbill } from './playbill'
 import { BLUE, body, CLAY, eyes, GOLD, GREEN, INK, LEFT, legs, miniEyes, paint, pick, r, RED, stub } from './pixels'
@@ -327,6 +328,10 @@ const SIDES = [
 const BESIDE = 'Minis beside him'
 /** What it says by whether he always moves, and what that means, where there is room to say so. */
 const MOVES = 'Movement'
+/** What it says by whether he also walks along the Windows taskbar. */
+const ON_TASKBAR = 'On the Windows taskbar'
+const WALKS = 'Walks along it'
+const STANDS = 'Stands at'
 const EVEN_SO = 'Always: even if animations are off'
 /** What it says in a terminal by whether he comes to its classic layout. */
 const CLASSICALLY = 'In the classic layout'
@@ -356,6 +361,13 @@ export function hangWardrobe(on: On): void {
     const view = await read($, shown)
     const most = await companyNow($)
     const movement = await movementNow($)
+    const out = await taskbarNow($)
+    /** What can be picked about him on the taskbar, a row each. */
+    const outside = [
+      ['taskbar', ON_TASKBAR, TASKBAR.map(([id, title]) => [id, title, id === out.isOn, () => keepTaskbar($, id)] as const)],
+      ['walking', WALKS, WALKING.map(([id, title]) => [id, title, id === out.walk, () => keepWalking($, id)] as const)],
+      ['taskbarPlace', STANDS, PLACES.map(([id, title]) => [id, title, id === out.place, () => keepPlace($, id)] as const)],
+    ] as const
     const { tab, who, part, isActing = false } = view
     const show = (next: Partial<Shown>) => () => update($, shown, before => ({ ...before, ...next }))
     const look = lookOf(now, who)
@@ -432,6 +444,14 @@ export function hangWardrobe(on: On): void {
               ))}
             </Box>
             {!isInline && <Text dimColor>{EVEN_SO}</Text>}
+            {outside.map(([row, name, options]) => (
+              <Box flexWrap="wrap" columnGap={2}>
+                <Text>{name}:</Text>
+                {options.map(([id, title, isIt, pickIt]) => (
+                  <Button key={`${row}-${id}`} plain label={mark(title, isIt)} onPress={pickIt} />
+                ))}
+              </Box>
+            ))}
             {isTerminal && (
               <Box flexWrap="wrap" columnGap={2}>
                 <Text>{MADE_OF}:</Text>
@@ -572,6 +592,14 @@ export function hangWardrobe(on: On): void {
               </Text>
             </Box>
           )}
+          {outside.map(([row, name, options]) => (
+            <Box marginBottom={0.3} flexWrap="wrap" justifyContent="center" columnGap={1.5} rowGap={0.4}>
+              <Text size="footnote" dimColor>
+                {name}
+              </Text>
+              {options.map(([id, title, isIt, pickIt]) => choice(`${row}-${id}`, `${name}: ${title}`, title, isIt, pickIt))}
+            </Box>
+          ))}
           {drawPlaybill({ Box, Button, Svg, Text }, { pictureOf, cardWidth, linesOf, columns, isNarrow }, folds)}
         </Box>
       )

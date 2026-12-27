@@ -88,7 +88,8 @@ export const timeAt = (x: number, y: number, text: string, color: string): void 
   const glyphs = [...text].map(glyphOf)
   let left = x + Math.floor((TIME_WIDE - glyphs.reduce((sum, { wide }) => sum + wide + 1, -1)) / 2)
   glyphs.forEach(({ wide, pieces }) => {
-    pieces.forEach(([a, b, w, h]) => put(left + a, y + b, w, h, color))
+    // Where the picture gets flipped, each piece goes to the other side of the time's room, and reads right again.
+    pieces.forEach(([a, b, w, h]) => put(paint.isMirrored ? 2 * x + TIME_WIDE - (left + a + w) : left + a, y + b, w, h, color))
     left += wide + 1
   })
 }

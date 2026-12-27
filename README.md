@@ -112,6 +112,20 @@ He also shows when a command is still running, when there is no connection, when
 
 </details>
 
+## On the Windows taskbar
+
+He can also stand on top of the Windows taskbar, drawn by the same code as in the desktop app, with his outfit, computers and minis. Type `/clawd`, pick **Animations** and set:
+
+| Setting | Choices | Default |
+|---|---|---|
+| On the Windows taskbar | Off, On | Off |
+| Walks along it | Off, On | Off |
+| Stands at | Left, Middle, Right | Right |
+
+At **Left** the picture is mirrored, and the time on his clock still reads the right way round. On his walks he is alone, without minis. Windows only, on the main screen, and only while a session of the desktop app is running.
+
+While the setting is on, the mod starts Windows PowerShell, which runs `hooks/taskbar.ps1` to show the window. It gets only the picture to draw, and uses no network.
+
 ## The wardrobe
 
 ![Clawd and his five minis change from gentlemen into pirates, doctors, wizards, elves and bees](docs/wardrobe.gif)
@@ -150,7 +164,7 @@ He does the same things there at half his size, made of nothing but text, with r
 
 ## Privacy
 
-He sees **what kind** of thing Claude is doing, never what you or Claude write. He opens no files, uses no network and has no dependencies. Between sessions he only keeps what you chose in his wardrobe, and what he did last, so that he doesn't repeat himself.
+He sees **what kind** of thing Claude is doing, never what you or Claude write. He opens no files, uses no network and has no dependencies. Only if you put him on the Windows taskbar does he start a program, Windows PowerShell, for that window. Between sessions he only keeps what you chose in his wardrobe, and what he did last, so that he doesn't repeat himself.
 
 <details>
 <summary><b>Exactly what he uses</b></summary>
@@ -165,6 +179,7 @@ Mods run code with your permissions, so here is the whole list:
 - that a message is being sent or has arrived, and whether it is for one of Claude's own subagents: only the name it is sent to, whether it got there, and the first word of the note Claude Code puts around one that arrives are looked at, never what it says
 - that the conversation is being compacted, and whether that worked, or that another one takes its place, such as after `/clear`
 - how full your account's usage windows are and when they start over: after an error that says a limit was reached, and while he waits, when that time comes, after `/clear`, a reload or a message you stopped. Until then he follows your computer's clock, and whether it counts to 12 or 24
+- whether you put him on the taskbar, whether he walks there and where he stands. On the taskbar, the folder he is installed in and the id of the Claude process, so that the window closes with it
 - that the app lost his drawing, so that he can come back
 - what you picked in the wardrobe. He saves the names of those things, how many minis there may be, whether he always moves, what he is made of in a terminal, whether he comes to its classic layout, which animations you ticked or unticked, and which way he last turned up and last waited for usage, and looks up nothing else
 - what you scheduled there: the names of those things, their times, and what you skipped or changed by hand since. Only then does he follow your computer's clock. Until you pick something he also looks at the date, for his Santa hat
@@ -214,6 +229,7 @@ claude plugin test .
 | `hooks/movement.ts` | whether he moves even if animations are turned off |
 | `hooks/style.ts` | what he is made of in a terminal |
 | `hooks/spent.ts`, `nap.ts`, `bar.ts`, `usage.ts` | out of usage: the three things he does, the clock, and waking up |
+| `hooks/taskbar.ts`, `taskbar.ps1` | him on the Windows taskbar, and the window he has there |
 | `hooks/clawd.tsx` | draws each frame and hears clicks |
 | `hooks/cells.ts` | turns a frame into characters for the terminal |
 | `hooks/terminal.ts` | which look goes with which terminal |

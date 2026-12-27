@@ -16,6 +16,7 @@ import { isTicked, pickPlace } from './repertoire'
 import type { Chosen } from './repertoire'
 import { COMPUTER, computerAt, HEIGHT, HELPER_WIDTH, isScreenAct, MOST_HELPERS, PER_COLUMN, PER_ROW, WIDTH } from './scenes'
 import { lookAtMaterial } from './style'
+import { feed, lookAtTaskbar } from './taskbar'
 import { COMES, FROM_RIGHT, NO_PLACE, NOWHERE, READ_OUT, roomInClassic, roomInTerminal, STAYS_AWAY, styleHere, terminal, TYPE_IT } from './terminal'
 import { maybeSilly, sillyFor } from './thoughts'
 import { chooseAgain, hasUsage, hasWaited, isAtComputer, isOutdated, isTime, lookAtLast, lookAtUsage, spentNow, takeUp, waitsFor } from './usage'
@@ -650,6 +651,7 @@ export const register: Register = on => {
     void lookAtClassic($).catch(() => undefined)
     if (terminal.isHere) void lookAtMaterial($).catch(() => undefined)
     void lookAtChoices($).catch(() => undefined)
+    void lookAtTaskbar($).catch(() => undefined)
     // Whatever he was in the middle of then, such as waiting to get through, is over or will soon be heard of again.
     tell($)
     // Out of usage he is still asleep, but there may be some by now.
@@ -1001,6 +1003,9 @@ export const register: Register = on => {
     // Something else was ticked, or he can't do it any more. Nothing can be told while something is being drawn.
     if (await isOutdated($, isRoomForTwo()).catch(() => false)) $.clock.after(1, () => void changeOver($).catch(() => undefined))
     const columns = isTerminal ? columnsFor(room) : (WIDTH + room * HELPER_WIDTH) / PER_COLUMN
+
+    // He is drawn on the taskbar with the very same things.
+    if (!isTerminal) feed({ ...doing, room, most, everyone, ...(movement === 'always' && { moves: true }), ...(Object.keys(chosen).length > 0 && { chosen }) })
 
     // He stands on the message box's top edge, near its right end, at every window size.
     return (

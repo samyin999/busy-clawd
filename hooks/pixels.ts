@@ -46,7 +46,8 @@ type Window = { left: number; top: number; right: number; bottom: number }
  * with no room for anything finer than two of his pixels, and `isCoarsest` for one with no room for anything lower than four.
  * `wider` is how much wider he is than he stands, as he lies there: his clothes are cut for 24 pixels, and go along.
  */
-export const paint: { parts: Part[]; origin: number; drop: number; isBlinking: boolean; window?: Window | undefined; into: number; lean: number; shrug: number; raised: readonly [left: number, right: number]; dip: number; turned: number; head: readonly [number, number]; lid?: number | undefined; fit?: readonly [number, number] | undefined; isCoarse: boolean; isCoarsest: boolean; wider: number } = {
+// `isMirrored` is for a picture that is shown the other way round: what is to be read is then drawn back to front.
+export const paint: { parts: Part[]; origin: number; drop: number; isBlinking: boolean; window?: Window | undefined; into: number; lean: number; shrug: number; raised: readonly [left: number, right: number]; dip: number; turned: number; head: readonly [number, number]; lid?: number | undefined; fit?: readonly [number, number] | undefined; isCoarse: boolean; isCoarsest: boolean; wider: number; isMirrored?: boolean } = {
   parts: [],
   origin: LEFT,
   drop: 0,

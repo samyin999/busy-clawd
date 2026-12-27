@@ -120,6 +120,11 @@ declare module 'claude-code' {
       isHere: boolean
       company: number | null
       movement: Movement | null
+      /** Whether he also walks along the Windows taskbar. */
+      taskbar: 'off' | 'on' | null
+      /** Whether he walks along it, and where he stays if not. */
+      walking: 'off' | 'on' | null
+      taskbarPlace: TaskbarPlace | null
       classic: Classic | null
       visit: Visit
       style: Material | null
@@ -131,3 +136,6 @@ declare module 'claude-code' {
     }
   }
 }
+
+/** Where he stays on the Windows taskbar. */
+export type TaskbarPlace = 'left' | 'middle' | 'right'
