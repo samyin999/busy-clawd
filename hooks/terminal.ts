@@ -29,7 +29,8 @@ export async function styleHere($: EngineInterface): Promise<Style> {
   }
   const picked = await materialNow($)
 
-  return picked === 'auto' ? own : picked
+  // Wherever he can't be a picture, he is what goes with this terminal.
+  return picked === 'auto' || picked === 'pixels' ? own : picked
 }
 
 /** How far he stands from the right end of the message box, in columns. */

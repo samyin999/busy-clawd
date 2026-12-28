@@ -14,6 +14,7 @@ import { miniLegs, ownHat, worn } from './minis'
 import { frame } from './scenes'
 import { settingsNow } from './settings'
 import { styleHere, terminal } from './terminal'
+import { isSince } from './version'
 import { dressOver, scheduledNow } from './timetable'
 import { dress, sew, WARDROBE } from './wardrobe'
 
@@ -326,14 +327,7 @@ const CLEAR = '#00000000'
 /** Draws the window whenever it is open. */
 /** The first Claude Code whose buttons can have pictures in them. An older one would draw nothing at all. */
 const PICTURES = [2, 1, 337] as const
-async function hasPictures($: EngineInterface): Promise<boolean> {
-  const { base } = await $.session.version().catch(() => ({ base: undefined }))
-  const [one = 0, two = 0, three = 0] = (/^\d+\.\d+\.\d+/.exec(base ?? '')?.[0] ?? '').split('.').map(Number)
-  if (one === 0) return true
-  const [major, minor, patch] = PICTURES
-
-  return one !== major ? one > major : two !== minor ? two > minor : three >= patch
-}
+const hasPictures = ($: EngineInterface): Promise<boolean> => isSince($, PICTURES)
 
 export function hangWardrobe(on: On): void {
   on('ui.render', { component: 'Pane', requestId: PANE }, async ($, e) => {

@@ -131,11 +131,12 @@ Until you pick something, he wears a Santa hat from 1 to 30 December.
 
 ![In a terminal, Clawd thinks, runs a command, edits code beside a mini, sends it a paper plane, writes a reply and celebrates](docs/terminal.gif)
 
-He does the same things there at half his size, made of nothing but text, with room for one mini.
+He does the same things there at half his size, made of nothing but text, with room for one mini, or for all five as a picture.
 
 - **He needs the fullscreen layout,** because the classic one has no spot for a mod beside the message box, **and a window at least 15 rows high.** If you don't see him, type `/tui fullscreen`, or make it taller.
 - **In the classic layout he is an experiment.** Type `/clawd on`, and he stands above the message box while Claude works, in windows at least 24 rows high. Now and then a piece of him may stay behind in the scrollback. `/clawd off` turns him off again.
 - **He looks odd?** Type `/clawd`, pick **Animations** and change **Look in the terminal**: **Blocks** is finer, and **Quarters** works with nearly every font.
+- **In kitty or Ghostty he can be a real picture,** as sharp as in the app: pick **Pixels** there. This is an experiment. It needs the fullscreen layout and Claude Code 2.1.358 or newer, and inside tmux its `allow-passthrough` and `focus-events` have to be on. In a background session Claude Code shows no pictures. What is right behind him can't be read. Anywhere else he stays made of text. With several subagents everyone shrinks to half the size, so that all five minis fit. To have only one at full size instead, change **Several minis** there.
 - **It's new.** He was tested on Windows. If something is off in your terminal, please [open an issue](https://github.com/samyin999/busy-clawd/issues) and say which one you use.
 
 ## Good to know

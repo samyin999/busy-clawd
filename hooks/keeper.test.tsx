@@ -143,10 +143,10 @@ test('every setting in the list is taken over from another session, and each of 
   const { $, store } = session()
   const chosen = async (isTerminal: boolean): Promise<string[]> => (await settingsNow($, isTerminal)).map(({ choices }) => choices.filter(({ isChosen }) => isChosen).map(({ key }) => key).join())
   await lookAtFirst($)
-  expect(await chosen(true)).toEqual(['company-5', 'movement-system', 'style-auto', 'classic-off'])
+  expect(await chosen(true)).toEqual(['company-5', 'movement-system', 'style-auto', 'crowd-shrink', 'classic-off'])
   for (const [key, value] of Object.entries({ company: 1, movement: 'always', style: 'blocks', classic: 'on' })) store.set(key, { value, version: 1 })
   await lookAtPicked($)
-  expect(await chosen(true)).toEqual(['company-1', 'movement-always', 'style-blocks', 'classic-on'])
+  expect(await chosen(true)).toEqual(['company-1', 'movement-always', 'style-blocks', 'crowd-shrink', 'classic-on'])
   // Only a terminal asks for the last two.
   expect(await chosen(false)).toEqual(['company-1', 'movement-always'])
   const keys = (await settingsNow($, true)).flatMap(({ choices }) => choices.map(({ key }) => key))

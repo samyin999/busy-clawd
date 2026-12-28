@@ -5,12 +5,14 @@ import { chosenNow } from './choices'
 import { classicNow, visitNow } from './classic'
 import { wornNow } from './closet'
 import { companyNow } from './company'
+import { crowdNow, wideIn } from './crowd'
 import { arrives } from './entrance'
 import { nameOf, stageNow } from './falls'
 import { doingNow } from './head'
 import { seeWhatHeDoes } from './lookups'
 import { movementNow } from './movement'
 import { LOWER, rowsFor } from './perch'
+import { nothing, PICTURE, pictureHere, pictureNow, PROBE } from './picture'
 import { HEIGHT, HELPER_WIDTH, MOST_HELPERS, PER_COLUMN, PER_ROW, WIDTH } from './scenes'
 import { FROM_RIGHT, roomInClassic, roomInTerminal, styleHere, terminal } from './terminal'
 
@@ -37,6 +39,7 @@ export async function besidePrompt($: EngineInterface, e: RenderInput<'BesidePro
   if (now.isOff) return undefined
   const { Box, Client } = $.ui.resolve(e)
   const isTerminal = e.surface === 'terminal'
+  const Image = e.surface === 'terminal' ? $.ui.resolve(e).Image : undefined
   const { floatColumns, floatRows, maxColumns } = e.props
   const room = isTerminal ? roomInTerminal(floatColumns) : roomFor(floatColumns, maxColumns)
   const rows = isTerminal ? rowsFor(floatRows) : HEIGHT / PER_ROW
@@ -47,13 +50,27 @@ export async function besidePrompt($: EngineInterface, e: RenderInput<'BesidePro
   const chosen = await chosenNow($)
   const way = await arrives($, chosen)
   await seeWhatHeDoes($)
-  const columns = isTerminal ? columnsFor(room) : (WIDTH + room * HELPER_WIDTH) / PER_COLUMN
+  const here = Image === undefined ? 'no' : await pictureHere($, e.requestId)
+  const isPixels = here === 'yes'
+  const wide = isPixels && (await crowdNow($)) === 'shrink' ? wideIn(floatColumns - FROM_RIGHT, room) : undefined
+  const columns = wide?.columns ?? (isTerminal ? columnsFor(room) : (WIDTH + room * HELPER_WIDTH) / PER_COLUMN)
+  const picture = isPixels ? pictureNow(columns) : undefined
 
   // He stands on the message box's top edge, near its right end, at every window size.
   return (
     <Box width={0} height={0}>
       <Box position="absolute" anchor="above" right={FROM_RIGHT} bottom={isTerminal ? -LOWER : 0} width={columns} height={rows}>
-        <Client key={nameOf(now)} module="./clawd.tsx" width={columns} height={rows} props={{ ...doing, room, most, everyone, ...(movement === 'always' && { moves: true }), ...(Object.keys(chosen).length > 0 && { chosen }), ...(way !== undefined && { arrives: way }), ...(isTerminal && { rows, style: await styleHere($), ...(terminal.isPlain && { isPlain: true }) }) }} />
+        {Image !== undefined && here === 'asking' && (
+          <Box position="absolute" right={0} bottom={0} width={1} height={1}>
+            <Image key={PROBE} source={{ png: nothing() }} columns={1} rows={1} alt=" " />
+          </Box>
+        )}
+        {Image !== undefined && picture !== undefined && (
+          <Box position="absolute" right={picture.right} bottom={picture.up} width={picture.columns} height={picture.rows}>
+            <Image key={PICTURE} source={{ png: picture.png }} columns={picture.columns} rows={picture.rows} alt=" " />
+          </Box>
+        )}
+        <Client key={nameOf(now)} module="./clawd.tsx" width={columns} height={rows} props={{ ...doing, room, most, everyone, ...(movement === 'always' && { moves: true }), ...(Object.keys(chosen).length > 0 && { chosen }), ...(way !== undefined && { arrives: way }), ...(isTerminal && { rows, style: await styleHere($), ...(terminal.isPlain && { isPlain: true }), ...(isPixels && { isPixels: true }), ...(wide !== undefined && { wide }) }) }} />
       </Box>
     </Box>
   )

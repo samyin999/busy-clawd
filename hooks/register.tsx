@@ -8,6 +8,7 @@ import { comeBack, fall, isComingBack } from './falls'
 import { mindNow, pickUp, report, reportSoon, tell } from './head'
 import { checkUsage, HOW_CUT, recount, sent, takeOver, waitForUsage, welcome } from './lookups'
 import { isTimeAsked } from './mind'
+import { takePicture } from './picture'
 import { lookAtFirst, lookAtPicked } from './settings'
 import { abovePrompt, besidePrompt, hisRowLast, isReadOut } from './spots'
 import { COMES, NO_PLACE, NOWHERE, READ_OUT, STAYS_AWAY, terminal, TYPE_IT } from './terminal'
@@ -267,9 +268,9 @@ export const register: Register = on => {
   // What the classic layout drew last stays in the terminal, so there he goes first.
   on('command.run', { command: ['exit', 'quit', 'tui'] }, ($, e, next) => (terminal.isClassic ? goFirst($, () => next(e)) : next(e)))
 
-  // Comes from his own drawing, on a right-click on him, and only ever says this one thing.
+  // Comes from his own drawing, on a right-click on him. The only other thing it ever sends is the drawing itself, where he is a picture.
   on('ui.message', ($, e, next) => {
-    if (JSON.stringify(e.data) === '{"wardrobe":true}') void answerRightClick($).catch(() => undefined)
+    if (takePicture($, e.requestId, e.data) ?? JSON.stringify(e.data) === '{"wardrobe":true}') void answerRightClick($).catch(() => undefined)
 
     return next(e)
   })

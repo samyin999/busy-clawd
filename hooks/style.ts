@@ -14,6 +14,7 @@ export const MATERIALS = [
   ['auto', 'Auto'],
   ['blocks', 'Blocks'],
   ['quarters', 'Quarters'],
+  ['pixels', 'Pixels'],
 ] as const
 const style = atom({ plugin: 'busy-clawd', key: 'style' } as const, null as Material | null)
 

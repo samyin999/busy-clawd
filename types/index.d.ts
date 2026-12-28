@@ -104,7 +104,9 @@ export type Movement = 'system' | 'always'
 export type Classic = 'off' | 'on'
 export type Visit = 'gone' | 'here' | 'leaving'
 /** What he is to be made of in a terminal, or `auto` for whatever goes with that. */
-export type Material = 'auto' | 'blocks' | 'quarters'
+export type Material = 'auto' | 'blocks' | 'quarters' | 'pixels'
+/** What he does in a terminal as a picture with more minis than fit: everyone gets smaller, or there is only one. */
+export type Crowd = 'shrink' | 'one'
 /** Which try at drawing him this is, and whether he is away because the last one failed. */
 export type Stage = { take: number; isOff: boolean }
 
@@ -125,6 +127,7 @@ declare module 'claude-code' {
       classic: Classic | null
       visit: Visit
       style: Material | null
+      crowd: Crowd | null
       /** What was ticked or unticked of all he can do, as `Chosen` in `repertoire.ts`. */
       choices: { readonly [what: string]: boolean } | null
       schedule: Held | null

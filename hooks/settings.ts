@@ -4,6 +4,7 @@ import { lookAtChoices } from './choices'
 import { CLASSIC, classicNow, keepClassic, lookAtClassic } from './classic'
 import { lookAgain } from './closet'
 import { COMPANY, companyNow, keepCompany, lookAtCompany } from './company'
+import { CROWD, crowdNow, keepCrowd, lookAtCrowd } from './crowd'
 import { startSession } from './keeper'
 import { keepMovement, lookAtMovement, MOVEMENT, movementNow } from './movement'
 import { keepMaterial, lookAtMaterial, materialNow, MATERIALS } from './style'
@@ -43,7 +44,7 @@ function settings($: EngineInterface): readonly AnySetting[] {
     settingOf<number>({
       id: 'company',
       title: 'Minis beside him',
-      ...(!terminal.isClassic && { aside: '(one fits here)' }),
+      ...(!terminal.isClassic && { aside: '(more than one only in Pixels)' }),
       options: COMPANY,
       now: () => companyNow($),
       keep: many => keepCompany($, many),
@@ -62,13 +63,23 @@ function settings($: EngineInterface): readonly AnySetting[] {
     settingOf({
       id: 'style',
       title: 'Look in the terminal',
-      hint: 'Empty boxes? Pick Quarters.',
+      hint: 'Empty boxes? Pick Quarters. Pixels: for kitty and Ghostty.',
       only: 'terminal',
       options: MATERIALS,
       now: () => materialNow($),
       keep: which => keepMaterial($, which),
       // Nothing in the app goes by it.
       look: () => (terminal.isHere ? lookAtMaterial($) : Promise.resolve()),
+    }),
+    settingOf({
+      id: 'crowd',
+      title: 'Several minis',
+      hint: 'Only in Pixels. Otherwise one fits.',
+      only: 'terminal',
+      options: CROWD,
+      now: () => crowdNow($),
+      keep: which => keepCrowd($, which),
+      look: () => (terminal.isHere ? lookAtCrowd($) : Promise.resolve()),
     }),
     settingOf({
       id: 'classic',
