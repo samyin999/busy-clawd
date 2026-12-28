@@ -81,6 +81,15 @@ test('the picture has every rectangle where it belongs, the last in front, and n
   expect([at(0, 0), at(1, 0), at(4, 2), at(6, 3), at(9.75, 5.75), at(10, 5), at(6, 4.25), at(6, 4.5)]).toEqual([INK, undefined, CLAY, INK, CLAY, undefined, INK, CLAY])
 })
 
+test('it has as many pixels as the screen has for it, and what touches still does if his own are not a whole number of those', () => {
+  const parts: Part[] = Array.from({ length: 24 }, (_, i) => [i / 2, 0, 0.5, 8, i % 2 === 0 ? CLAY : INK])
+  for (const [width, height] of [[17, 34], [9, 19], [16, 32], [21, 45]] as const) {
+    const dots = pixelsOf(pngOf(parts, { x: 0, y: 0, w: 12, h: 8 }, [width / 4, height / 8]))
+    expect([dots.length, dots[0]?.length]).toEqual([height, width * 3])
+    expect(dots.flat().includes(undefined)).toBe(false)
+  }
+})
+
 test('it is as large as it has to be at once, and gets smaller only after a while', () => {
   const small = sizeOf([[60, 24, 24, 24, CLAY]], columnsFor(0), 0)
   const large = sizeOf([[0, 0, 96, 48, CLAY]], columnsFor(0), 0)
@@ -152,6 +161,30 @@ test('he is a picture where that was picked, and moves without being drawn afres
   expect([dots[0]?.length, dots.length]).toEqual([(image?.columns ?? 0) * 4 * SHARP, (image?.rows ?? 0) * 8 * SHARP])
   expect(dots.flat()).toContain(CLAY)
   expect(new Set(seen.sent).size > 5).toBe(true)
+  await ui.unmount()
+})
+
+test('the picture has exactly the pixels of the characters it covers, and follows another font size', async ($, on) => {
+  const seen = engine(on, GHOSTTY)
+  let cell: { width: number; height: number } | undefined = { width: 17, height: 35 }
+  on('state.get', { plugin: 'engine', key: 'cellPixels' }, () => ({ value: { value: cell, version: 1 } }))
+  const ui = await $.ui.mount(beside())
+  await wait(ui, seen, 40)
+  const perCharacter = async (): Promise<number[]> => {
+    const image = await imageOf(ui)
+    const dots = pixelsOf(Uint8Array.from(atob(image?.png ?? ''), one => one.charCodeAt(0)))
+    expect(dots.flat()).toContain(CLAY)
+    return [(dots[0]?.length ?? 0) / (image?.columns ?? 0), dots.length / (image?.rows ?? 0)]
+  }
+  expect(await perCharacter()).toEqual([17, 35])
+  let turns = 0
+  for (const [next, expected] of [[{ width: 10, height: 21 }, [10, 21]], [undefined, [4 * SHARP, 8 * SHARP]], [{ width: 0, height: 0 }, [4 * SHARP, 8 * SHARP]]] as const) {
+    cell = next
+    // Something else to do has him drawn again, as Claude Code does by itself once this changes.
+    await $.turn.start({ text: 'hi', turnId: `t${(turns += 1)}` })
+    await wait(ui, seen, 20)
+    expect(await perCharacter()).toEqual([...expected])
+  }
   await ui.unmount()
 })
 

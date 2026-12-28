@@ -2,7 +2,8 @@ import type { EngineInterface } from 'claude-code'
 
 import { ACROSS, DOWN, ROWS } from './cells'
 import type { Part } from './pixels'
-import { pngOf } from './png'
+import { pngOf, SHARP } from './png'
+import type { Sharpness } from './png'
 import { materialNow } from './style'
 import { styleHere, terminal } from './terminal'
 import { isSince } from './version'
@@ -42,9 +43,26 @@ export const nextSize = (held: Held | undefined, needed: Size): Held => {
 }
 
 /** What came last, and what the picture there now was drawn with. */
-let latest: (Size & { png: string }) | undefined
+let latest: (Size & { png: string; parts: readonly Part[]; all: number }) | undefined
 let drawn: Size | undefined
 const isSame = (one: Size | undefined, other: Size): boolean => one?.columns === other.columns && one.rows === other.rows && one.right === other.right && one.up === other.up
+
+/**
+ * How many pixels of the screen each of his is. Terminals blur what they scale, so the picture has exactly as many as the
+ * characters it covers. Where nobody says how large those are, such as in tmux, it is scaled after all.
+ */
+let sharpness: Sharpness = [SHARP, SHARP]
+/** No character is larger than this, in pixels. */
+const LARGEST = 256
+/** Asked for as he is drawn, which has Claude Code draw him again once it changes, such as with another font size. */
+async function lookAtCharacters($: EngineInterface): Promise<void> {
+  const { value } = await $.state.get({ plugin: 'engine', key: 'cellPixels' }).catch(() => ({ value: undefined }))
+  const isKnown = value !== undefined && [value.width, value.height].every(n => n >= 1 && n <= LARGEST)
+  const [across, down] = isKnown ? [value.width / ACROSS, value.height / DOWN] : [SHARP, SHARP]
+  if (across === sharpness[0] && down === sharpness[1]) return
+  sharpness = [across, down]
+  if (latest !== undefined) latest.png = pictured(latest.parts, latest.all, latest)
+}
 
 /** The Claude Code this was made with. One that doesn't take a picture beside the message box would leave him out altogether. */
 const SINCE = [2, 1, 358] as const
@@ -90,6 +108,7 @@ export async function pictureHere($: EngineInterface, requestId: string): Promis
   if ((await materialNow($)) !== 'pixels') return 'no'
   await styleHere($)
   if (terminal.isPlain || !(await (isNew ??= isSince($, SINCE)))) return 'no'
+  await lookAtCharacters($)
   askSoon($, requestId)
 
   return isShown ? 'yes' : 'asking'
@@ -104,6 +123,9 @@ export const pictureNow = (all: number): (Size & { png: string }) | undefined =>
 
 export const PICTURE = 'picture'
 const base64 = (bytes: Uint8Array): string => btoa(Array.from(bytes, byte => String.fromCharCode(byte)).join(''))
+/** What is within this part of his place, which is `all` columns wide. */
+const pictured = (parts: readonly Part[], all: number, { columns, rows, right }: Size): string =>
+  base64(pngOf(parts, { x: (all - right - columns) * ACROSS, y: (ROWS - rows) * DOWN, w: columns * ACROSS, h: rows * DOWN }, sharpness))
 /** A picture with nothing in it. */
 let empty: string | undefined
 export const nothing = (): string => (empty ??= base64(pngOf([], { x: 0, y: 0, w: 1, h: 2 })))
@@ -117,8 +139,8 @@ let asked = 0
 export function takePicture($: EngineInterface, requestId: string, data: unknown): boolean | undefined {
   if (!isSent(data)) return undefined
   const { parts, all, asks, columns, rows, right, up } = data.picture
-  const crop = { x: (all - right - columns) * ACROSS, y: (ROWS - rows) * DOWN, w: columns * ACROSS, h: rows * DOWN }
-  latest = { columns, rows, right, up, png: base64(pngOf(parts, crop)) }
+  const size = { columns, rows, right, up }
+  latest = { ...size, parts, all, png: pictured(parts, all, size) }
   void show($, requestId, latest).catch(() => undefined)
   const isAsked = asks > asked
   asked = asks

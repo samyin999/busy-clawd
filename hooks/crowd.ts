@@ -37,7 +37,7 @@ export async function lookAtCrowd($: EngineInterface): Promise<void> {
 
 // ---- How they fit ----
 
-/** How large everyone is then. At exactly half, all that is a whole pixel of his is still a whole one of the picture. */
+/** How large everyone is then. At exactly half, a whole pixel of his still is a whole one of the screen in most terminals. */
 export const SMALL = 0.5
 /** How much smaller or larger they get with each drawing, on the way there. */
 const STEP = 1 / 16

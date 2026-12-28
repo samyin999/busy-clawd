@@ -3,8 +3,9 @@ import type { Part } from './pixels'
 // His rectangles as a small PNG, for a terminal that shows pictures. There is nothing here to make one with, so it is written
 // out by hand. He is flat colors and straight edges, so all it takes to make that small is to count how often a byte repeats.
 
-/** How many pixels of the picture each of his is, across and down: enough to keep his edges sharp once the terminal scales it. */
+/** How many pixels of the picture each of his is, across and down, where it isn't known how many the terminal has for them: enough to keep his edges fairly sharp once it scales the picture. */
 export const SHARP = 4
+export type Sharpness = readonly [across: number, down: number]
 /** Which part of his drawing is in the picture, in his pixels. */
 export type Crop = { x: number; y: number; w: number; h: number }
 
@@ -74,18 +75,21 @@ export const packed = (raw: Uint8Array): number[] => {
   return [...out, ...big(((b << 16) | a) >>> 0)]
 }
 
-/** His rectangles, the last in front, as a whole PNG. Whatever he doesn't cover is see-through. */
-export const pngOf = (parts: readonly Part[], { x: left, y: top, w, h }: Crop): Uint8Array => {
-  const [width, height] = [w * SHARP, h * SHARP]
+/**
+ * His rectangles, the last in front, as a whole PNG. Whatever he doesn't cover is see-through. Every edge goes to the nearest
+ * pixel of the picture, so that those that touch still do, even if his pixels aren't a whole number of those.
+ */
+export const pngOf = (parts: readonly Part[], { x: left, y: top, w, h }: Crop, [wide, high]: Sharpness = [SHARP, SHARP]): Uint8Array => {
+  const [width, height] = [Math.round(w * wide), Math.round(h * high)]
   const dots = new Uint8Array(width * height)
   // The first is nothing at all. There is room for 255 more, which is far more than he ever has on.
   const colors = ['#000000']
-  const clip = (n: number, most: number): number => Math.max(0, Math.min(most, Math.round(n * SHARP)))
+  const clip = (n: number, most: number): number => Math.max(0, Math.min(most, Math.round(n)))
   for (const [x, y, across, down, color] of parts) {
     let at = colors.indexOf(color, 1)
     if (at === -1) at = colors.length < 256 ? colors.push(color) - 1 : 255
-    const [from, to] = [clip(x - left, width), clip(x + across - left, width)]
-    if (from < to) for (let row = clip(y - top, height), end = clip(y + down - top, height); row < end; row++) dots.fill(at, row * width + from, row * width + to)
+    const [from, to] = [clip((x - left) * wide, width), clip((x + across - left) * wide, width)]
+    if (from < to) for (let row = clip((y - top) * high, height), end = clip((y + down - top) * high, height); row < end; row++) dots.fill(at, row * width + from, row * width + to)
   }
   // Each row only says what is different from the one above it, and so most of them are nothing but zeros.
   const raw = new Uint8Array((width + 1) * height)
