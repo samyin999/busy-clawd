@@ -142,16 +142,6 @@ claude plugin update busy-clawd
 
 </details>
 
-## He acts out the working words
-
-![Clawd bakes a loaf, becomes a burger, a cocoon and then a butterfly, cries over an onion and herds a sheep, each drawn for the desktop app and for a terminal](docs/words.gif)
-
-While Claude thinks in the terminal, its line says something like “Baking…” or “Onioning…”. In a long think he does just that, once for each answer. Thanks to [Clintyroo](https://github.com/Clintyroo), whose idea it was and who drew all 132 for the app. **[Here they all are](https://samyin999.github.io/busy-clawd/words/)**.
-
-**In the desktop app this is off by default,** because it changes what Claude Code says: “Working…” becomes a word such as “Baking…”. If you don't mind that, type `/clawd`, pick **Settings** and turn **Working words** on.
-
-**[Click here](https://samyin999.github.io/busy-clawd/)** for a wiki of his other animations.
-
 ## The wardrobe
 
 ![Clawd and his five minis change from gentlemen into builders, business people, doctors, cooks, pirates and a royal court](docs/wardrobe.gif)
@@ -180,9 +170,9 @@ Each one is a small file in `~/.claude/busy-clawd`. A folder in there is a colle
 
 <table>
 <tr>
-<td align="center" valign="top" width="33%"><img src="docs/terminal-quarters.gif" alt="Clawd thinks, types at his computer and celebrates, drawn with large blocks"><br><b>Quarters</b><br>Works in nearly every terminal</td>
-<td align="center" valign="top" width="33%"><img src="docs/terminal-blocks.gif" alt="The same, drawn with smaller blocks"><br><b>Blocks</b><br>Finer, for newer terminals such as GNOME's</td>
-<td align="center" valign="top" width="33%"><img src="docs/terminal-pixels.gif" alt="The same as a real picture, just as in the desktop app"><br><b>Pixels</b><br>A real picture with every costume, in kitty and Ghostty</td>
+<td align="center" valign="top" width="33%"><img src="docs/terminal-quarters.gif" alt="Clawd thinks, types at his computer and celebrates, drawn with large blocks"><br><b>Quarters</b><br>Mac's Terminal, Warp, VS Code, Windows Terminal and most others</td>
+<td align="center" valign="top" width="33%"><img src="docs/terminal-blocks.gif" alt="The same, drawn with smaller blocks"><br><b>Blocks</b><br>Finer, for GNOME Terminal on Linux</td>
+<td align="center" valign="top" width="33%"><img src="docs/terminal-pixels.gif" alt="The same as a real picture, just as in the desktop app"><br><b>Pixels</b><br>A real picture with every costume, in Ghostty and kitty. iTerm2 should work too</td>
 </tr>
 </table>
 
@@ -202,6 +192,16 @@ He picks the best one for your terminal. To change it, type `/clawd` and go to *
 - **Left and center** take six rows above the message box, if the window is at least 24 rows high.
 
 </details>
+
+## He acts out the working words
+
+![Clawd bakes a loaf, becomes a burger, a cocoon and then a butterfly, cries over an onion and herds a sheep, each drawn for the desktop app and for a terminal](docs/words.gif)
+
+While Claude thinks in the terminal, its line says something like “Baking…” or “Onioning…”. In a long think he does just that, once for each answer. Thanks to [Clintyroo](https://github.com/Clintyroo), whose idea it was and who drew all 132 for the app. **[Here they all are](https://samyin999.github.io/busy-clawd/words/)**.
+
+**In the desktop app this is off by default,** because it changes what Claude Code says: “Working…” becomes a word such as “Baking…”. If you don't mind that, type `/clawd`, pick **Settings** and turn **Working words** on.
+
+**[Click here](https://samyin999.github.io/busy-clawd/)** for a wiki of his other animations.
 
 ## Good to know
 
