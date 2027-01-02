@@ -247,6 +247,10 @@ test('what is left running beside him goes on until the last is over, however he
   // One that isn't listed any more has ended, but the note that says how may only come now.
   const unlisted = from(two, { is: 'listed', all: [{ id: 'y', kind: 'command' }] })
   expect([doingOf(unlisted).shell, waits(unlisted)]).toEqual(['running', ['forgets every command', 'a note about x']])
+  // Listed again before that note could come, it is still running and no note about it is waited for any more.
+  const listedAgain = from(unlisted, { is: 'listed', all: [{ id: 'x', kind: 'command' }, { id: 'y', kind: 'command' }] })
+  expect([doingOf(listedAgain).shell, waits(listedAgain)]).toEqual(['running', ['forgets every command']])
+  expect(doingOf(from(listedAgain, { is: 'over', id: 'x', how: 'completed' })).shell).toBe('running')
   // What an agent left running is none of his.
   expect(doingOf(after(...BUSY, { is: 'theirs', id: 'z' }, { is: 'listed', all: [{ id: 'z', kind: 'command' }] })).shell).toBe(undefined)
   // Another conversation changes nothing about it.

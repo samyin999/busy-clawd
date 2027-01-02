@@ -72,7 +72,11 @@ export const goesByList = (aside: Aside, all: readonly Running[]): Aside => {
   const theirs = aside.theirs.filter(id => all.some(one => one.id === id))
   const his = all.filter(({ id }) => !theirs.includes(id))
   const gone = aside.running.filter(({ id }) => !his.some(one => one.id === id) && !(noteAbout(id) in aside.waits))
-  const waits = { ...aside.waits, ...Object.fromEntries(gone.map(({ id }) => [noteAbout(id), { ms: NOTED, then: { is: 'over', id, how: 'stopped' } }] as const)) }
+  // One that is listed again is still running, so no note about it is waited for any more: the wait would end it as stopped.
+  const waits = without(
+    { ...aside.waits, ...Object.fromEntries(gone.map(({ id }) => [noteAbout(id), { ms: NOTED, then: { is: 'over', id, how: 'stopped' } }] as const)) },
+    ...his.map(({ id }) => noteAbout(id)),
+  )
 
   return goesOn({ ...aside, theirs, waits }, his)
 }
