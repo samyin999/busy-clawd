@@ -377,6 +377,6 @@ if (scene === 'idle' && between.used !== undefined) r(46, 48 - (100 - between.us
 
 ## Thanks
 
-The terminal version began as [azidancorp's fork](https://github.com/azidancorp/busy-clawd), and VS Code is by [XanderJennie-JPG](https://github.com/XanderJennie-JPG), with ideas from [dfn-itech](https://github.com/dfn-itech). Thanks also to [iamzenrobot](https://github.com/iamzenrobot), [sgvirtzman-ux](https://github.com/sgvirtzman-ux) and [shiwng](https://github.com/shiwng).
+The terminal version began as [azidancorp's fork](https://github.com/azidancorp/busy-clawd), and VS Code is by [XanderJennie-JPG](https://github.com/XanderJennie-JPG), with ideas from [dfn-itech](https://github.com/dfn-itech). Thanks also to [iamzenrobot](https://github.com/iamzenrobot), [sgvirtzman-ux](https://github.com/sgvirtzman-ux), [shiwng](https://github.com/shiwng) and [muhammadrauf786](https://github.com/muhammadrauf786).
 
 The code is [MIT](LICENSE). That doesn't cover the Clawd character or the Claude logo, which are Anthropic's.
