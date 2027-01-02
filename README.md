@@ -412,6 +412,6 @@ if (scene === 'idle' && between.used !== undefined) r(46, 48 - (100 - between.us
 
 ## Thanks
 
-The terminal version began as [azidancorp's fork](https://github.com/azidancorp/busy-clawd), and VS Code is by [XanderJennie-JPG](https://github.com/XanderJennie-JPG), with ideas from [dfn-itech](https://github.com/dfn-itech). The working words were [Clintyroo](https://github.com/Clintyroo)'s idea, who also drew all 132 for the app, and the real pictures in kitty and Ghostty began as [ALinuxPerson's fork](https://github.com/ALinuxPerson/busy-clawd-kitty). Thanks also to [iamzenrobot](https://github.com/iamzenrobot), [sgvirtzman-ux](https://github.com/sgvirtzman-ux), [shiwng](https://github.com/shiwng) and [muhammadrauf786](https://github.com/muhammadrauf786).
+The terminal version began as [azidancorp's fork](https://github.com/azidancorp/busy-clawd); VS Code is by [XanderJennie-JPG](https://github.com/XanderJennie-JPG), with ideas from [dfn-itech](https://github.com/dfn-itech); the working words are by [Clintyroo](https://github.com/Clintyroo), who had the idea and drew all 132 for the app; and the real pictures in kitty and Ghostty began as [ALinuxPerson's fork](https://github.com/ALinuxPerson/busy-clawd-kitty). Thanks also to [iamzenrobot](https://github.com/iamzenrobot), [sgvirtzman-ux](https://github.com/sgvirtzman-ux), [shiwng](https://github.com/shiwng) and [muhammadrauf786](https://github.com/muhammadrauf786).
 
 The code is [MIT](LICENSE). That doesn't cover the Clawd character or the Claude logo, which are Anthropic's.
