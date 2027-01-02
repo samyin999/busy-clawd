@@ -1,0 +1,24 @@
+{
+  "name": "Bobs over the waves",
+  "when": "waiting",
+  "colors": { "W": "#2f86c9" },
+  "things": {
+    "seaL": { "picture": ["WWWWWWWWWWWWWWWWWWW"] },
+    "seaR": { "picture": ["WWWWWWWWWWWWWWWWWW"] },
+    "one": { "comes": "grows", "picture": ["...WWWWWW...", ".WWWWWWWWWW."] },
+    "two": { "comes": "grows", "picture": ["...WWWWWW...", ".WWWWWWWWWW."] }
+  },
+  "steps": [
+    { "takes": 7, "eyes": [0, 2], "move": { "seaL": [-24, 0], "seaR": [14, 0] } },
+    { "takes": 6, "eyes": [-3, 0], "move": { "one": [-24, 4] } },
+    { "takes": 4 },
+    { "takes": 13, "pace": "even", "jump": 12, "eyes": [3, 0], "move": { "one": [26, 4] } },
+    { "takes": 5, "eyes": [-3, 0], "move": { "one": "away", "two": [-24, 4] } },
+    { "takes": 13, "pace": "even", "jump": 12, "eyes": [3, 0], "move": { "two": [26, 4] } },
+    { "takes": 5, "eyes": [-3, 0], "move": { "two": "away", "one": [-24, 4] } },
+    { "takes": 13, "pace": "even", "jump": 12, "look": "happy", "move": { "one": [26, 4] } },
+    { "takes": 4, "move": { "one": "away" } },
+    { "takes": 12 },
+    { "takes": 7, "look": "open", "eyes": [0, 0], "move": { "seaL": "away", "seaR": "away" } }
+  ]
+}

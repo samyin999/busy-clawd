@@ -1,0 +1,24 @@
+{
+  "name": "Weighs an apple and a banana",
+  "when": "waiting",
+  "things": {
+    "apple": { "picture": ["....TT..", "...TT...", ".gggggg.", "gGGggggg", "gGGggggg", "gggggggg", "gggggggg", ".gggggg."] },
+    "banana": { "picture": [".......TT", ".......YY", "......YYY", ".....YYYo", "T...YYYYo", "TYYYYYYoo", ".YYYYYoo.", "..oooo..."] }
+  },
+  "steps": [
+    { "takes": 8, "eyes": [0, 1], "arms": [3, 3], "move": { "apple": [-9, 15], "banana": [25, 15] } },
+    { "takes": 4, "eyes": [-3, 0] },
+    { "takes": 8, "arms": [7, 0], "move": { "apple": [-9, 19], "banana": [25, 12] } },
+    { "takes": 6 },
+    { "takes": 4, "eyes": [3, 0] },
+    { "takes": 8, "arms": [0, 7], "move": { "apple": [-9, 12], "banana": [25, 19] } },
+    { "takes": 6 },
+    { "takes": 6, "eyes": [-3, 0], "arms": [5, 1], "move": { "apple": [-9, 17], "banana": [25, 13] } },
+    { "takes": 6, "eyes": [3, 0], "arms": [2, 4], "move": { "apple": [-9, 14], "banana": [25, 16] } },
+    { "takes": 6, "eyes": [0, 0], "arms": [3, 3], "move": { "apple": [-9, 15], "banana": [25, 15] } },
+    { "takes": 5 },
+    { "takes": 4, "look": "happy", "arms": [7, 7], "move": { "apple": [-9, 19], "banana": [25, 19] } },
+    { "takes": 10 },
+    { "takes": 6, "arms": [0, 0], "move": { "apple": "away", "banana": "away" } }
+  ]
+}

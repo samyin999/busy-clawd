@@ -1,0 +1,29 @@
+{
+  "name": "Salts a drumstick",
+  "when": "waiting",
+  "colors": { "m": "#a04f28", "f": "#dcc08a", "s": "#5b9bd8", "S": "#76839a", "4": "#8fabd0", "z": "#d3dbe6" },
+  "things": {
+    "meat": { "picture": [".mmmmmm...ff", "mmmmmmmmffff", "mmmmmmmmffff", ".mmmmmm...ff"] },
+    "crust": { "comes": "grows", "picture": ["z.z.", ".z.z"] },
+    "shaker": { "comes": "above", "picture": ["ssssss", "ssssss", "SSSSSS", ".SSSS."] },
+    "sa": { "comes": "grows", "picture": ["44..44", "..44.."] },
+    "sb": { "comes": "grows", "picture": ["..44..", "44..44"] }
+  },
+  "steps": [
+    { "takes": 8, "walk": -4, "eyes": [3, 1], "move": { "meat": [24, 0] } },
+    { "takes": 8, "eyes": [3, -2], "arms": [0, 9], "move": { "shaker": [24, 24] } },
+    { "takes": 5, "eyes": [3, -1] },
+    { "repeat": 2, "steps": [
+      { "takes": 3, "arms": [0, 7], "move": { "shaker": [24, 20], "sa": [24, 16], "sb": "away" } },
+      { "takes": 4, "arms": [0, 9], "move": { "shaker": [24, 24] } },
+      { "takes": 3, "arms": [0, 7], "move": { "shaker": [24, 20], "sb": [24, 16], "sa": "away" } },
+      { "takes": 4, "arms": [0, 9], "move": { "shaker": [24, 24] } }
+    ] },
+    { "takes": 3, "arms": [0, 7], "move": { "shaker": [24, 20], "sa": [24, 16], "sb": "away", "crust": [28, 4] } },
+    { "takes": 4, "arms": [0, 9], "move": { "shaker": [24, 24] } },
+    { "takes": 7, "arms": [0, 0], "eyes": [3, 1], "move": { "shaker": "away", "sa": "away" } },
+    { "takes": 5 },
+    { "takes": 16, "look": "happy" },
+    { "takes": 7, "look": "open", "walk": 0, "eyes": [0, 0], "move": { "meat": "away", "crust": "away" } }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "name": "Drums on a pot with a spoon",
+  "when": "waiting",
+  "colors": { "s": "#c98d3f", "1": "#3d8fc4", "2": "#8396a8" },
+  "things": {
+    "pot": { "picture": ["..22222222..", "221111111122", "..11111111..", "..11111111.."] },
+    "up": { "comes": "grows", "picture": ["....sss", "....sss", "..ss...", "ss....."] },
+    "down": { "comes": "grows", "picture": ["......sss", "sssssssss"] },
+    "noteA": { "comes": "grows", "picture": ["..oooo", "..o..o", "..o...", "ooo..."] },
+    "noteB": { "behind": true, "comes": "grows", "picture": ["..vvvv", "..v..v", "..v...", "vvv..."] }
+  },
+  "steps": [
+    { "takes": 8, "walk": -4, "eyes": [3, 1], "move": { "pot": [24, 0] } },
+    { "takes": 6, "arms": [0, 8], "eyes": [3, -1], "move": { "up": [24, 20] } },
+    { "takes": 5 },
+    { "takes": 2, "arms": [0, 7], "eyes": [3, 1], "move": { "down": [24, 16], "up": "away" } },
+    { "takes": 4, "move": { "noteA": [-24, 16] } },
+    { "takes": 2, "arms": [5, 8], "eyes": [3, -1], "move": { "up": [24, 20], "down": "away" } },
+    { "takes": 4 },
+    { "takes": 2, "arms": [0, 7], "eyes": [3, 1], "move": { "down": [24, 16], "up": "away", "noteA": [-24, 24] } },
+    { "takes": 4, "move": { "noteB": [-12, 24] } },
+    { "repeat": 3, "steps": [
+      { "takes": 2, "look": "happy", "arms": [6, 8], "move": { "up": [24, 20], "down": "away", "noteA": [-24, 28] } },
+      { "takes": 3 },
+      { "takes": 2, "arms": [0, 7], "move": { "down": [24, 16], "up": "away", "noteA": [-24, 24] } },
+      { "takes": 3 }
+    ] },
+    { "takes": 8 },
+    { "takes": 4, "look": "open", "move": { "noteA": "away", "noteB": "away", "down": "away" } },
+    { "takes": 8, "walk": 0, "arms": [0, 0], "eyes": [0, 0], "move": { "pot": "away" } }
+  ]
+}

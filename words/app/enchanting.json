@@ -1,0 +1,26 @@
+{
+  "name": "Has his coffee stir itself",
+  "when": "waiting",
+  "things": {
+    "spoon": { "picture": ["ll", "ll", "ll", "ll", "ll", "ll", "ll", "ll", "ll", "ll", "ll", "ll"] },
+    "cup": { "picture": ["............", "............", "............", "............", "............", "............", "wTTTTTTw....", "wwwwwwwwwwww", "wwwwwwwwwwww", "wwwwwwww..ww", "qqqqqqqq..ww", "qqqqqqqqwwww", "wwwwwwwwwww.", "wwwwwwww....", ".wwwwww....."] },
+    "wand": { "picture": ["......YY..", "......YY..", "....YYYYYY", "....YYYYYY", "......YY..", ".....vYY..", "....vvv...", "...vvv....", "..vvv.....", ".vvv......", "vvv.......", "vv........"] },
+    "sparkA": { "comes": "grows", "picture": [".YY.", "YYYY", "YYYY", ".YY."] },
+    "sparkB": { "comes": "grows", "picture": [".YY.", "YYYY", "YYYY", ".YY."] }
+  },
+  "steps": [
+    { "takes": 8, "eyes": [3, 2], "move": { "cup": [38, 0], "spoon": [39, 3] } },
+    { "takes": 7, "eyes": [2, 0], "move": { "wand": [26, 9] } },
+    { "takes": 5, "arms": [0, 6], "eyes": [3, -1], "move": { "wand": [26, 15] } },
+    { "takes": 3, "arms": [0, 0], "eyes": [3, 1], "move": { "wand": [26, 9] } },
+    { "takes": 9, "arms": [0, 5], "eyes": [3, -1], "move": { "wand": [26, 14], "cup": [38, 14], "spoon": [39, 17] } },
+    { "repeat": 4, "steps": [
+      { "takes": 4, "arms": [0, 7], "move": { "wand": [26, 16], "spoon": [43, 17], "sparkA": "away", "sparkB": [45, 7] } },
+      { "takes": 4, "arms": [0, 5], "move": { "wand": [26, 14], "spoon": [39, 17], "sparkB": "away", "sparkA": [38, 5] } }
+    ] },
+    { "takes": 3, "move": { "sparkA": "away" } },
+    { "takes": 9, "arms": [0, 0], "eyes": [3, 2], "move": { "wand": [26, 9], "cup": [38, 0], "spoon": [39, 3] } },
+    { "takes": 4, "eyes": [1, 0] },
+    { "takes": 10, "look": "happy" }
+  ]
+}

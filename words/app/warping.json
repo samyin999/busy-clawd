@@ -1,0 +1,35 @@
+{
+  "name": "Lands hard, the floor sags",
+  "when": "waiting",
+  "things": {
+    "flatL": { "behind": true, "picture": ["vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv", "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv"] },
+    "flatR": { "behind": true, "picture": ["vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv", "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv"] },
+    "ballL": { "comes": "grows", "picture": [".ffff.", "ffffff", "ffffff", "ffffff", "ffffff", ".ffff."] },
+    "ballR": { "comes": "grows", "picture": [".GGGG.", "GGGGGG", "GGGGGG", "GGGGGG", "GGGGGG", ".GGGG."] },
+    "sagL": { "picture": ["v....................................", "vvv..................................", ".vvvv................................", "...vvvv..............................", ".....vvvv............................", ".......vvvv..........................", ".........vvvv........................", "...........vvvv......................", ".............vvvvv...................", "...............vvvvvvvvvvvvvvvvvvvvvv", "..................vvvvvvvvvvvvvvvvvvv"] },
+    "sagR": { "picture": ["....................................v", "..................................vvv", "................................vvvv.", "..............................vvvv...", "............................vvvv.....", "..........................vvvv.......", "........................vvvv.........", "......................vvvv...........", "...................vvvvv.............", "vvvvvvvvvvvvvvvvvvvvvv...............", "vvvvvvvvvvvvvvvvvvv.................."] }
+  },
+  "steps": [
+    { "takes": 3, "eyes": [0, 3], "move": { "flatL": [-24, 0], "flatR": [13, 0] } },
+    { "takes": 6, "eyes": [2, 1], "move": { "ballL": [-24, 2], "ballR": [44, 2] } },
+    { "takes": 5, "eyes": [0, 0], "dip": 2 },
+    { "takes": 6, "jump": 9, "dip": 0, "arms": [6, 6] },
+    { "takes": 3, "pace": "faster", "dip": 4, "arms": [2, 2], "move": { "sagL": [-24, 0], "sagR": [13, 0], "ballL": [-24, 11], "ballR": [44, 11] } },
+    { "takes": 3, "dip": 2, "arms": [6, 6], "move": { "flatL": "away", "flatR": "away" } },
+    { "takes": 3, "dip": 4 },
+    { "takes": 5, "eyes": [-3, 0] },
+    { "takes": 4, "pace": "faster", "move": { "ballL": [-18, 8] } },
+    { "takes": 3, "pace": "even", "move": { "ballL": [-12, 5], "ballR": [38, 8] } },
+    { "takes": 3, "pace": "even", "eyes": [3, 0], "move": { "ballL": [-6, 2], "ballR": [32, 5] } },
+    { "takes": 3, "pace": "even", "move": { "ballR": [24, 2] } },
+    { "takes": 5 },
+    { "takes": 4, "eyes": [0, 0] },
+    { "takes": 7, "look": "happy" },
+    { "takes": 5, "look": "open", "jump": 9, "dip": 0, "arms": [7, 7], "move": { "sagL": "away", "sagR": "away", "flatL": [-24, 0], "flatR": [13, 0], "ballL": [-20, 2, 10], "ballR": [40, 2, 10] } },
+    { "takes": 4, "dip": 1, "arms": [0, 0] },
+    { "takes": 4, "dip": 0, "eyes": [0, 0] },
+    { "takes": 8, "look": "happy" },
+    { "takes": 4, "move": { "ballL": "away", "ballR": "away" } },
+    { "takes": 3, "move": { "flatL": "away", "flatR": "away" } }
+  ]
+}

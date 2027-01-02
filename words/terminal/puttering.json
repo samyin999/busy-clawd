@@ -1,0 +1,26 @@
+{
+  "name": "Putts a golf ball",
+  "when": "waiting",
+  "colors": { "1": "#4fae4a", "2": "#2b2b30", "3": "#f2bd24", "4": "#8b96a5", "5": "#4a6fc4", "6": "#e03a35" },
+  "things": {
+    "green": { "picture": ["1111111111222211", "1111111111111111"] },
+    "flag": { "picture": ["666644", "666644", "666644", "....44", "....44", "....44"] },
+    "ball": { "picture": ["3333", "3333"] },
+    "club": { "picture": ["55..", "44..", "44..", "4444"] }
+  },
+  "steps": [
+    { "takes": 6, "walk": -12, "eyes": [3, 1], "move": { "green": [16, 0], "flag": [36, 8] } },
+    { "takes": 6, "arms": [0, 1], "move": { "ball": [24, 8], "club": [16, 8] } },
+    { "takes": 6, "eyes": [3, -1] },
+    { "takes": 5, "eyes": [2, 2] },
+    { "takes": 6, "lean": -2, "move": { "club": [12, 8] } },
+    { "takes": 2, "pace": "faster", "lean": 3, "move": { "club": [16, 8] } },
+    { "takes": 12, "pace": "slower", "eyes": [3, 1], "move": { "ball": [36, 8] } },
+    { "takes": 4, "pace": "faster", "move": { "ball": "away" } },
+    { "takes": 6, "lean": 0 },
+    { "takes": 14, "look": "happy", "eyes": [0, 0], "arms": [6, 1] },
+    { "takes": 7, "look": "open", "arms": [0, 0], "move": { "club": "away", "flag": "away", "green": "away" } },
+    { "takes": 4, "walk": -6, "feet": [0, 2, 0, 2] },
+    { "takes": 4, "walk": 0, "feet": [0, 0, 0, 0] }
+  ]
+}

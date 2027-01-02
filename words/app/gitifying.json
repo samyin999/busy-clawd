@@ -1,0 +1,31 @@
+{
+  "name": "Branches off and merges back",
+  "when": "waiting",
+  "colors": {"s":"#35b35f"},
+  "things": {
+    "low": {"picture":["..........","..........","..........","..........","..........","..........","..........","..........","..........","..........","..........","..........","..........","..........","..........","..........","..........","..........","..........","..........","......oooo","....oooooo","..oooooooo","oooooooo..","oooooo....","oooo......"]},
+    "high": {"picture":["..........","..........","..........","..........","..........","oooo......","oooooo....","oooooooo..","..oooooooo","....oooooo","......oooo"]},
+    "work": {"picture":[".......",".......",".......",".......",".......",".......",".......",".......",".......","..ooo..","..ooo..","..ooo..",".ooooo.","ooooooo","ooooooo","ooooooo","ooooooo","ooooooo",".ooooo.","..ooo..","..ooo..","..ooo.."]},
+    "merge": {"picture":[".uuuuu.","uuuuuuu","uuuuuuu","uuuuuuu","uuuuuuu","uuuuuuu",".uuuuu."]},
+    "trunk": {"picture":[".......",".......",".......",".......","..uuu..","..uuu..","..uuu..","..uuu..","..uuu..","..uuu..","..uuu..","..uuu..","..uuu..","..uuu..","..uuu..","..uuu..","..uuu..","..uuu..","..uuu..","..uuu..","..uuu..","..uuu..","..uuu..","..uuu..","..uuu..",".uuuuu.","uuuuuuu","uuuuuuu","uuuuuuu","uuuuuuu","uuuuuuu",".uuuuu."]},
+    "tick": {"comes":"grows","picture":[".........ss","........sss",".......sss.","ss....sss..","sss..sss...",".ssssss....","..ssss.....","...ss......"]}
+  },
+  "steps": [
+    {"takes":6,"eyes":[3,2]},
+    {"takes":9,"pace":"even","eyes":[3,-1],"arms":[0,6],"move":{"trunk":[30,0]}},
+    {"takes":5,"eyes":[3,1],"arms":[0,1]},
+    {"takes":6,"pace":"slower","arms":[0,2],"move":{"low":[33,6]}},
+    {"takes":6,"pace":"slower","eyes":[3,0],"arms":[0,4],"move":{"work":[40,10]}},
+    {"takes":3},
+    {"takes":6,"pace":"slower","arms":[0,6],"eyes":[3,-1],"move":{"high":[33,21]}},
+    {"takes":7,"arms":[0,8],"eyes":[3,-2],"move":{"merge":[30,25]}},
+    {"takes":5},
+    {"takes":3,"dip":2,"arms":[0,2]},
+    {"takes":5,"dip":-2,"arms":[0,9],"eyes":[3,-3],"move":{"tick":[29,34]}},
+    {"takes":5,"dip":0,"eyes":[1,0],"arms":[0,4]},
+    {"takes":4,"eyes":[0,0],"arms":[2,2]},
+    {"takes":14,"look":"happy"},
+    {"takes":4,"move":{"tick":"away"}},
+    {"takes":7,"look":"open","arms":[0,0],"move":{"low":"away","high":"away","work":"away","merge":"away","trunk":"away"}}
+  ]
+}

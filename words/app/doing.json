@@ -1,0 +1,30 @@
+{
+  "name": "Ticks a box on his list",
+  "when": "waiting",
+  "colors": { "1": "#f4f1ea" },
+  "things": {
+    "list": {"picture":[".....yyyyyyyy.....","TTTTTyyyyyyyyTTTTT","TTwwwwwggwwwwwwwTT","TTwuuugggwwwwwwwTT","TTwggwggwyyyyyywTT","TTwgggggwyyyyyywTT","TTwugggwwwwwwwwwTT","TTwwwwwwwwwwwwwwTT","TTwwwwwwwwwwwwwwTT","TTwuuuuwwwwwwwwwTT","TTwuwwuwwyyyyyywTT","TTwuwwuwwyyyyyywTT","TTwuuuuwwwwwwwwwTT","TTwwwwwwwwwwwwwwTT","TTwwwwwwwwwwwwwwTT","TTwuuuuwwwwwwwwwTT","TTwuwwuwwyyyywwwTT","TTwuwwuwwyyyywwwTT","TTwuuuuwwwwwwwwwTT","TTwwwwwwwwwwwwwwTT","TTTTTTTTTTTTTTTTTT"]},
+    "tick": {"picture":["......","......","......","......","......","......","......","......","....gg","...ggg","gg.gg.","ggggg.",".ggg.."]},
+    "side": {"picture":["yyyy.....","yyyyTTTTT","1111111TT","1111111TT","yyyyyy1TT","yyyyyy1TT","1111111TT","1111111TT","1111111TT","1111111TT","yyyyyy1TT","yyyyyy1TT","1111111TT","1111111TT","1111111TT","1111111TT","yyyy111TT","yyyy111TT","1111111TT","1111111TT","TTTTTTTTT"]},
+    "pencil": {"picture":["ooooootd","ooooootd"]}
+  },
+  "steps": [
+    {"takes":9,"eyes":[3,-1],"move":{"list":[32,0],"side":[41,0],"tick":[41,8]}},
+    {"takes":6,"eyes":[2,1],"move":{"pencil":[28,9]}},
+    {"takes":6,"eyes":[3,-2]},
+    {"takes":6,"eyes":[3,0]},
+    {"takes":4,"arms":[0,2],"move":{"pencil":[28,11]}},
+    {"takes":3,"arms":[0,0],"lean":1,"dip":1,"move":{"pencil":[29,8]}},
+    {"takes":1,"pace":"even","arms":[0,1],"lean":2,"move":{"pencil":[30,9],"tick":[35,8]}},
+    {"takes":3,"arms":[0,4],"lean":3,"dip":0,"move":{"pencil":[31,13]}},
+    {"takes":6,"arms":[0,0],"lean":0,"move":{"pencil":[28,9]}},
+    {"takes":7,"eyes":[3,0],"move":{"pencil":"away"}},
+    {"takes":4,"eyes":[1,0]},
+    {"takes":4,"look":"happy","dip":3},
+    {"takes":4,"dip":0},
+    {"takes":4,"dip":3},
+    {"takes":4,"dip":0},
+    {"takes":8},
+    {"takes":7,"look":"open","eyes":[0,0],"move":{"list":"away","tick":"away","side":"away"}}
+  ]
+}

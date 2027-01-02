@@ -1,0 +1,25 @@
+{
+  "name": "Grates a lemon",
+  "when": "waiting",
+  "colors": { "S": "#9aa7b6", "H": "#4a5566", "L": "#f6d01c" },
+  "things": {
+    "grater": { "picture": ["..HHHH..", "..H..H..", ".SSSSSS.", "SSSSSSSS", "SHSHSHSH", "SSSSSSSS", "SHSHSHSH", "SSSSSSSS"] },
+    "lemon": { "picture": ["..LLLLLL..", "LLLLLLLLLL", "..LLLLLL.."] },
+    "zest": { "comes": "grows", "picture": ["LL"] },
+    "pile": { "comes": "grows", "picture": ["..LL..", "LLLLLL"] }
+  },
+  "steps": [
+    { "takes": 7, "eyes": [3, 0], "walk": -12, "move": { "grater": [32, 0] } },
+    { "takes": 7, "arms": [0, 2], "move": { "lemon": [12, 8] } },
+    { "takes": 5, "arms": [0, 6], "move": { "lemon": [12, 16] } },
+    { "takes": 4, "pace": "faster", "arms": [0, 2], "lean": 1, "move": { "lemon": [12, 8], "zest": [28, 4] } },
+    { "takes": 5, "arms": [0, 6], "lean": 0, "move": { "lemon": [12, 16], "zest": [28, 0] } },
+    { "takes": 4, "pace": "faster", "arms": [0, 2], "lean": 1, "move": { "lemon": [12, 8], "zest": "away", "pile": [20, 0] } },
+    { "takes": 5, "arms": [0, 6], "lean": 0, "move": { "lemon": [12, 16] } },
+    { "takes": 4, "pace": "faster", "arms": [0, 2], "lean": 1, "move": { "lemon": [12, 8] } },
+    { "takes": 6, "arms": [0, 6], "lean": 0, "move": { "lemon": [12, 16] } },
+    { "takes": 7, "eyes": [3, 3] },
+    { "takes": 16, "look": "happy" },
+    { "takes": 8, "look": "open", "eyes": [0, 0], "arms": [0, 0], "walk": 0, "move": { "lemon": "away", "pile": "away", "grater": "away" } }
+  ]
+}

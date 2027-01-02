@@ -1,0 +1,26 @@
+{
+  "name": "Flips through the channels",
+  "when": "waiting",
+  "colors": { "s": "#8a5a3c", "e": "#3aa655" },
+  "things": {
+    "tv": { "behind": true, "picture": ["..yy......yy..", "....yyyyyy....", "ssssssssssssss", "sskkkkkkkkkkss", "sskkkkkkkkkkss", "sskkkkkkkkkkss", "sskkkkkkkkkkss", "ssssssssssssss"] },
+    "sun": { "comes": "grows", "picture": ["ffffffoooo", "ffffffoooo", "ffffffffff", "eeeeeeeeee"] },
+    "heart": { "comes": "grows", "picture": ["hhrrhhrrhh", "hrrrrrrrrh", "hhrrrrrrhh", "hhhhrrhhhh"] },
+    "bars": { "comes": "grows", "picture": ["rroogguuvv", "rroogguuvv", "rroogguuvv", "rroogguuvv"] }
+  },
+  "steps": [
+    { "takes": 8, "walk": -8, "eyes": [3, 0], "move": { "tv": [20, 0] } },
+    { "takes": 4, "arms": [0, 5] },
+    { "takes": 2, "arms": [0, 2], "move": { "bars": [24, 4] } },
+    { "takes": 12 },
+    { "takes": 4, "arms": [0, 5] },
+    { "takes": 2, "arms": [0, 2], "move": { "sun": [24, 4], "bars": "away" } },
+    { "takes": 13, "lean": 1 },
+    { "takes": 4, "lean": 0, "arms": [0, 5] },
+    { "takes": 2, "arms": [0, 2], "move": { "heart": [24, 4], "sun": "away" } },
+    { "takes": 7, "arms": [0, 0] },
+    { "takes": 18, "look": "happy", "arms": [3, 3] },
+    { "takes": 2, "move": { "heart": "away" } },
+    { "takes": 8, "look": "open", "arms": [0, 0], "eyes": [0, 0], "walk": 0, "move": { "tv": "away" } }
+  ]
+}

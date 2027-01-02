@@ -1,0 +1,35 @@
+{
+  "name": "Rubs a balloon on his head",
+  "when": "waiting",
+  "things": {
+    "balloon": { "onHead": true, "comes": "above", "picture": ["....ffffff.......", "..ffffffffff.....", ".ffwwffffffff....", ".fwwwffffffff....", "ffwwffffffffff...", "ffffffffffffff...", "ffffffffffffff...", "fffffffffffffff..", ".ffffffffffffff.u", ".fffffffffffffuuu", "..fffffffffff.uuu", "....ffffff.....uu"] },
+    "boltA": { "onHead": true, "comes": "grows", "picture": ["...YYY", "..YYY.", ".YYY..", "YYYYYY", "...YYY", "..YY..", ".YY...", "YY...."] },
+    "boltB": { "onHead": true, "comes": "grows", "picture": ["YYY...", ".YYY..", "..YYY.", "YYYYYY", "YYY...", "..YY..", "...YY.", "....YY"] },
+    "boltC": { "onHead": true, "comes": "grows", "picture": ["YYY...", ".YYY..", "..YYY.", "YYYYYY", "YYY...", "..YY..", "...YY.", "....YY"] },
+    "boltD": { "onHead": true, "comes": "grows", "picture": ["...YYY", "..YYY.", ".YYY..", "YYYYYY", "...YYY", "..YY..", ".YY...", "YY...."] }
+  },
+  "steps": [
+    { "takes": 8, "arms": [0, 9], "eyes": [2, -3], "move": { "balloon": [11, 0] } },
+    { "takes": 5, "eyes": [0, 0] },
+    { "repeat": 3, "steps": [
+      { "takes": 4, "look": "shut", "lean": 1, "move": { "balloon": [4, 0] } },
+      { "takes": 4, "look": "shut", "lean": -1, "move": { "balloon": [11, 0] } }
+    ] },
+    { "takes": 4, "lean": 0, "move": { "balloon": [5, 0] } },
+    { "takes": 6, "look": "open", "arms": [0, 0], "eyes": [0, -3] },
+    { "repeat": 2, "steps": [
+      { "takes": 3, "move": { "boltA": [-4, 0], "boltC": [20, 9], "boltB": "away", "boltD": "away" } },
+      { "takes": 3, "move": { "boltB": [-2, 9], "boltD": [23, 1], "boltA": "away", "boltC": "away" } }
+    ] },
+    { "takes": 3, "lean": -3, "move": { "boltB": "away", "boltD": "away" } },
+    { "takes": 4, "lean": 3 },
+    { "takes": 4, "lean": -3 },
+    { "takes": 4, "lean": 0, "eyes": [0, 0] },
+    { "repeat": 2, "steps": [
+      { "takes": 3, "look": "happy", "move": { "boltA": [-4, 0], "boltC": [20, 9], "boltB": "away", "boltD": "away" } },
+      { "takes": 3, "move": { "boltB": [-2, 9], "boltD": [23, 1], "boltA": "away", "boltC": "away" } }
+    ] },
+    { "takes": 3, "move": { "boltB": "away", "boltD": "away" } },
+    { "takes": 9, "look": "open", "eyes": [0, -3], "move": { "balloon": "away" } }
+  ]
+}

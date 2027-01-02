@@ -1,0 +1,27 @@
+{
+  "name": "Plays notes on a synth",
+  "when": "waiting",
+  "colors": { "S": "#6c5ac8" },
+  "things": {
+    "synth": { "behind": true, "picture": ["SSSSSSSSSSSS", "SSYYSSqqqqSS", "SShkhkhkhkSS", "SShhhhhhhhSS"] },
+    "noteA": { "comes": "grows", "picture": ["..CCCC", "..CC..", "CCCC..", "CCCC.."] },
+    "noteB": { "comes": "grows", "picture": ["..gggg", "..gg..", "gggg..", "gggg.."] }
+  },
+  "steps": [
+    { "takes": 8, "walk": -8, "eyes": [3, 1], "move": { "synth": [24, 0] } },
+    { "takes": 5, "arms": [0, 5] },
+    { "takes": 2, "arms": [0, 0] },
+    { "takes": 4, "eyes": [3, -1], "move": { "noteA": [24, 16] } },
+    { "takes": 6, "move": { "noteA": [24, 24] } },
+    { "takes": 4, "arms": [0, 5], "eyes": [3, 1] },
+    { "takes": 2, "arms": [0, 0] },
+    { "takes": 4, "eyes": [3, -1], "move": { "noteB": [36, 16] } },
+    { "takes": 6, "move": { "noteB": [36, 24] } },
+    { "repeat": 3, "steps": [
+      { "takes": 5, "look": "happy", "lean": -2, "arms": [5, 0], "move": { "noteA": [24, 32], "noteB": [36, 24] } },
+      { "takes": 5, "lean": 2, "arms": [0, 5], "move": { "noteA": [24, 24], "noteB": [36, 32] } }
+    ] },
+    { "takes": 5, "lean": 0, "arms": [0, 0], "move": { "noteA": "away", "noteB": "away" } },
+    { "takes": 8, "look": "open", "walk": 0, "eyes": [0, 0], "move": { "synth": "away" } }
+  ]
+}

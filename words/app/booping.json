@@ -1,0 +1,38 @@
+{
+  "name": "Boops a floating button",
+  "when": "waiting",
+  "things": {
+    "button": { "comes": "above", "picture": [
+      "...uuuuuu...",
+      ".uuffffffuu.",
+      ".uffffffffu.",
+      "uffnnffnnffu",
+      "uffnnffnnffu",
+      "uffffffffffu",
+      "uffffffffffu",
+      "uffnnffnnffu",
+      "uffnnffnnffu",
+      ".uffffffffu.",
+      ".uuffffffuu.",
+      "...uuuuuu..."
+    ] }
+  },
+  "steps": [
+    { "takes": 8, "eyes": [2, -3], "move": { "button": [22, 30] } },
+    { "takes": 6, "move": { "button": [22, 33] } },
+    { "takes": 6, "dip": 2, "arms": [0, 2], "move": { "button": [22, 29] } },
+    { "takes": 3, "dip": -3, "arms": [0, 9], "move": { "button": [22, 24] } },
+    { "takes": 4, "pace": "slower", "dip": 0, "arms": [0, 6], "move": { "button": [22, 36] } },
+    { "takes": 6, "arms": [0, 0], "eyes": [1, -3], "move": { "button": [18, 33] } },
+    { "takes": 6, "eyes": [0, -3], "move": { "button": [6, 35] } },
+    { "takes": 5, "eyes": [0, 0], "move": { "button": [6, 36] } },
+    { "takes": 3, "pace": "faster", "look": "shut", "dip": 3, "move": { "button": [6, 17] } },
+    { "takes": 2 },
+    { "takes": 5, "pace": "slower", "dip": 0, "move": { "button": [6, 34] } },
+    { "takes": 5, "look": "open", "eyes": [0, -3], "move": { "button": [6, 32] } },
+    { "takes": 4, "eyes": [0, 0], "move": { "button": [6, 34] } },
+    { "takes": 6, "look": "happy", "arms": [5, 5], "move": { "button": [6, 32] } },
+    { "takes": 6, "move": { "button": [6, 34] } },
+    { "takes": 6, "arms": [0, 0], "move": { "button": "away" } }
+  ]
+}

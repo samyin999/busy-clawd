@@ -1,0 +1,30 @@
+{
+  "name": "Gets dusted by a bee",
+  "when": "waiting",
+  "things": {
+    "flower": { "comes": "grows", "picture": ["..cc..cc..", ".cccccccc.", "cccYYYYccc", "cccYYYYccc", ".cccccccc.", "..cc..cc..", "....gg....", "....gg.gg.", ".gg.gggg..", "..gggg....", "....gg....", "....gg...."] },
+    "dust": { "comes": "grows", "onHead": true, "picture": ["...YY......YY...", ".YYYYYY..YYYYYY.", "YYYYYYYYYYYYYYYY"] },
+    "bee": { "comes": "above", "picture": ["....fff....", "...ffff....", "...fff.....", ".YYYddYYdd.", "YkYYddYYddY", "YYYYddYYddY", ".YYYddYYdd."] }
+  },
+  "steps": [
+    { "takes": 8, "eyes": [3, 1], "move": { "flower": [35, 0] } },
+    { "takes": 4, "eyes": [3, -3] },
+    { "takes": 10, "eyes": [3, 0], "move": { "bee": [34, 11] } },
+    { "repeat": 2, "steps": [
+      { "takes": 3, "move": { "bee": [33, 10] } },
+      { "takes": 3, "move": { "bee": [36, 11] } }
+    ] },
+    { "takes": 10, "eyes": [0, -3], "move": { "bee": [6, 20, 9] } },
+    { "takes": 4, "move": { "bee": [3, 20], "dust": [4, 0] } },
+    { "takes": 4, "move": { "bee": [10, 20] } },
+    { "takes": 4, "move": { "bee": [7, 20] } },
+    { "takes": 8, "pace": "faster", "move": { "bee": "away" } },
+    { "takes": 5, "eyes": [0, 0] },
+    { "takes": 11, "look": "happy" },
+    { "takes": 3, "look": "shut", "lean": 2 },
+    { "takes": 4, "lean": -2, "move": { "dust": "away" } },
+    { "takes": 3, "lean": 2 },
+    { "takes": 3, "lean": 0 },
+    { "takes": 6, "look": "open", "move": { "flower": "away" } }
+  ]
+}

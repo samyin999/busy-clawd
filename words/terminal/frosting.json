@@ -1,0 +1,25 @@
+{
+  "name": "Frosts a cupcake",
+  "when": "waiting",
+  "things": {
+    "cup": { "picture": ["bbffbbffbb", ".bffbbffb."] },
+    "one": { "comes": "grows", "picture": ["cccccccccc", "CCCCCCCCCC"] },
+    "two": { "comes": "grows", "picture": ["..cccccc..", ".CCCCCCCC."] },
+    "cherry": { "comes": "above", "picture": ["rrrr", "rrrr"] },
+    "bag": { "comes": "above", "picture": ["vvvvvv", "vvvvvv", ".vvvv.", "..vv.."] }
+  },
+  "steps": [
+    { "takes": 7, "eyes": [3, 1], "move": { "cup": [28, 0] } },
+    { "takes": 6, "eyes": [3, -1], "arms": [0, 6], "move": { "bag": [32, 8] } },
+    { "takes": 7, "pace": "even", "move": { "one": [28, 8], "bag": [32, 16] } },
+    { "takes": 5 },
+    { "takes": 7, "pace": "even", "arms": [0, 8], "move": { "two": [28, 16], "bag": [32, 24] } },
+    { "takes": 4 },
+    { "takes": 5, "arms": [0, 0], "move": { "bag": "away" } },
+    { "takes": 4, "eyes": [3, -3] },
+    { "takes": 6, "pace": "faster", "move": { "cherry": [34, 24] } },
+    { "takes": 3, "dip": 1 },
+    { "takes": 24, "dip": 0, "look": "happy", "arms": [5, 5] },
+    { "takes": 8, "look": "open", "arms": [0, 0], "eyes": [0, 0], "move": { "cherry": "away", "two": "away", "one": "away", "cup": "away" } }
+  ]
+}

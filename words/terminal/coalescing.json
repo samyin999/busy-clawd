@@ -1,0 +1,23 @@
+{
+  "name": "Two drops become one",
+  "when": "waiting",
+  "colors": { "f": "#4aa3e6", "l": "#a8d8f8" },
+  "things": {
+    "a": { "comes": "grows", "picture": ["..ff..", ".ffff.", "ffffff", ".ffff."] },
+    "b": { "comes": "grows", "picture": ["..ff..", ".ffff.", "ffffff", ".ffff."] },
+    "big": { "comes": "grows", "picture": ["....ff....", "...ffff...", ".ffffffff.", "ffllffffff", "ffllffffff", ".ffffffff."] }
+  },
+  "steps": [
+    { "takes": 9, "walk": -4, "eyes": [3, -3], "move": { "a": [12, 24], "b": [38, 24] } },
+    { "takes": 7 },
+    { "takes": 9, "pace": "faster", "eyes": [3, -2], "move": { "a": [26, 24], "b": [30, 24] } },
+    { "takes": 3, "move": { "big": [24, 16] } },
+    { "takes": 4, "move": { "a": "away", "b": "away" } },
+    { "takes": 6 },
+    { "takes": 6, "pace": "faster", "eyes": [3, 0], "move": { "big": [24, 0] } },
+    { "takes": 3, "dip": 2 },
+    { "takes": 5, "dip": 0, "look": "happy", "arms": [0, 5] },
+    { "takes": 22 },
+    { "takes": 8, "look": "open", "arms": [0, 0], "eyes": [0, 0], "walk": 0, "move": { "big": "away" } }
+  ]
+}

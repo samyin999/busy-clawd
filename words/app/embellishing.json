@@ -1,0 +1,27 @@
+{
+  "name": "Puts a bow on a bow",
+  "when": "waiting",
+  "things": {
+    "bowTop": { "picture": ["............", "............", "rrr......rrr", "rrrrr..rrrrr", "rrrrrRRrrrrr", "rrrrrRRrrrrr", "rrrrr..rrrrr", "rrr.rrrr.rrr", "...rr..rr...", "..rr....rr.."] },
+    "bowTiny": { "picture": ["oo....oo", "oooOOooo", "oooOOooo", "oo....oo"] },
+    "box": { "picture": ["................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "qqqqqqqrrqqqqqqq", "qqqqqqqrrqqqqqqq", "qqqqqqqrrqqqqqqq", "qqqqqqqrrqqqqqqq", "qqqqqqqrrqqqqqqq", "qqqqqqqrrqqqqqqq", "qqqqqqqrrqqqqqqq", "qqqqqqqrrqqqqqqq", "qqqqqqqrrqqqqqqq", "qqqqqqqrrqqqqqqq"] },
+    "bowFront": { "picture": ["..........", "..........", "..........", "..........", "..........", "..........", "..........", "..........", "..........", "..........", "..........", "..........", "ooo....ooo", "oooo..oooo", "ooooOOoooo", "ooooOOoooo", "oooo..oooo", "ooo....ooo"] }
+  },
+  "steps": [
+    { "takes": 8, "eyes": [3, 1], "move": { "box": [32, 0] } },
+    { "takes": 5, "eyes": [3, 0], "lean": 3, "arms": [0, 3] },
+    { "takes": 3, "arms": [0, 1] },
+    { "takes": 6, "arms": [0, 4], "move": { "bowTop": [34, 10] } },
+    { "takes": 6, "eyes": [2, 0], "lean": 0, "arms": [0, 0] },
+    { "takes": 5, "eyes": [3, 2], "lean": 3, "dip": 3, "arms": [0, 1] },
+    { "takes": 3, "arms": [0, 0] },
+    { "takes": 6, "arms": [0, 2], "move": { "bowFront": [35, 2] } },
+    { "takes": 6, "eyes": [2, 0], "lean": 0, "dip": 0, "arms": [0, 0] },
+    { "takes": 6, "eyes": [3, -2] },
+    { "takes": 5, "lean": 3, "dip": -3, "arms": [0, 7] },
+    { "takes": 3, "arms": [0, 5] },
+    { "takes": 6, "arms": [0, 7], "move": { "bowTiny": [36, 16] } },
+    { "takes": 6, "eyes": [0, 0], "lean": 0, "dip": 0, "arms": [0, 0] },
+    { "takes": 14, "look": "happy", "arms": [2, 2] }
+  ]
+}

@@ -7,7 +7,7 @@ import { holds, isSame, keeper } from './keeper'
 import type { Access } from './keeper'
 import { lookAtPlaces, placedNow } from './places'
 import { isInSeason } from './schedule'
-import { terminal } from './terminal'
+import { isOfText } from './terminal'
 import { dressOver, followSeason, lookAtSchedule, scheduledNow } from './timetable'
 import { everyoneFrom, favouritesFrom, isSameEveryone, NOBODY } from './wardrobe'
 
@@ -105,7 +105,7 @@ export async function wornByAll($: EngineInterface): Promise<Everyone> {
 /** Takes over what was last picked, saved and scheduled, in this session or another. */
 export async function lookAgain($: EngineInterface): Promise<void> {
   // Nothing of all that is in a terminal.
-  if (terminal.isHere) return lookAtHatstand($)
+  if (isOfText()) return lookAtHatstand($)
   await Promise.all([worn.lookAgain(heldWorn($)), saved.lookAgain(heldSaved($)), lookAtSchedule($), lookAtPlaces($)].map(looking => looking.catch(() => undefined)))
   await followSeason($, worn.known().now.isUnpicked === true)
 }

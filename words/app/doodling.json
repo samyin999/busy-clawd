@@ -1,0 +1,36 @@
+{
+  "name": "Draws a friend who waves",
+  "when": "waiting",
+  "colors": {"s":"#3f97d6"},
+  "things": {
+    "head": {"comes":"grows","picture":["..ssss..",".ssssss.","sss..sss","ss....ss","ss....ss","sss..sss",".ssssss.","..ssss.."]},
+    "torso": {"comes":"grows","picture":["....ss","...sss","..ssss",".ss.ss","ss..ss","....ss","....ss","....ss"]},
+    "legs": {"comes":"grows","picture":["....ss....","...ssss...","..ss..ss..","..ss..ss..",".ss....ss.",".ss....ss.","ss......ss","ss......ss"]},
+    "arm": {"comes":"grows","picture":[".......",".......",".......",".......",".......",".......",".......",".......",".......",".......",".......",".......",".......",".......",".......",".......",".......",".....ss",".....ss",".....ss",".....ss",".....ss","sssssss","sssssss"]},
+    "pencil": {"picture":["CCoooooooo...","CCooooooootK.","CCooooooootKK","CCoooooooo..."]}
+  },
+  "steps": [
+    {"takes":7,"eyes":[3,0],"arms":[0,2],"walk":-4,"move":{"pencil":[21,9]}},
+    {"takes":5,"arms":[0,8],"walk":-2,"eyes":[3,-2],"move":{"pencil":[23,15]}},
+    {"takes":3,"pace":"faster","arms":[0,8.5],"walk":0,"move":{"pencil":[25,16]}},
+    {"takes":3,"pace":"slower","arms":[0,9],"walk":2,"move":{"pencil":[27,17],"head":[35,16]}},
+    {"takes":2.5,"pace":"faster","arms":[0,6.5],"walk":1.5,"eyes":[3,-1],"move":{"pencil":[26.5,14]}},
+    {"takes":2.5,"pace":"slower","arms":[0,4],"walk":1,"eyes":[3,0],"move":{"pencil":[26,11],"torso":[34,8]}},
+    {"takes":3,"pace":"faster","arms":[0,1],"dip":1.5,"eyes":[3,1],"move":{"pencil":[26,6.5]}},
+    {"takes":3,"pace":"slower","arms":[0,-2],"dip":3,"eyes":[3,2],"move":{"pencil":[26,2],"legs":[34,0]}},
+    {"takes":6,"arms":[0,5],"dip":0,"walk":4,"eyes":[3,0],"move":{"pencil":[29,13],"arm":[38,12]}},
+    {"takes":6,"arms":[0,0],"walk":-3,"eyes":[1,0],"move":{"pencil":"away"}},
+    {"takes":6,"look":"happy","eyes":[0,0]},
+    {"takes":4,"move":{"arm":[40,12]}},
+    {"takes":4,"look":"open","eyes":[2,0],"move":{"arm":[38,12]}},
+    {"takes":3,"eyes":[3,-1],"dip":-2,"move":{"arm":[40,12]}},
+    {"takes":3,"move":{"arm":[38,12]}},
+    {"takes":3,"eyes":[1,0],"dip":0,"move":{"arm":[40,12]}},
+    {"takes":3,"arms":[0,6],"move":{"arm":[38,12]}},
+    {"repeat":3,"steps":[{"takes":4,"look":"happy","eyes":[0,0],"arms":[0,9],"move":{"arm":[40,12]}},{"takes":4,"arms":[0,5],"move":{"arm":[38,12]}}]},
+    {"takes":4,"arms":[0,0],"walk":0,"move":{"arm":[33,12]}},
+    {"takes":3,"pace":"even","look":"open","eyes":[2,0],"move":{"head":"away","arm":"away"}},
+    {"takes":2.5,"pace":"even","eyes":[2,2],"move":{"torso":"away"}},
+    {"takes":2.5,"pace":"even","move":{"legs":"away"}}
+  ]
+}

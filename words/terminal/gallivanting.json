@@ -1,0 +1,24 @@
+{
+  "name": "Strolls off to see a tower",
+  "when": "waiting",
+  "things": {
+    "hat": { "onHead": true, "comes": "above", "picture": ["....oooooooo....", "....rrrrrrrr....", "oooooooooooooooo"] },
+    "tree": { "behind": true, "picture": ["..GGGG..", "GGGGGGGG", "GGGGGGGG", "GGGGGGGG", "..GGGG..", "...TT...", "...TT...", "...TT..."] },
+    "tower": { "behind": true, "picture": ["....OO....", "....OO....", "....OO....", "...OOOO...", "...OOOO...", "..OOOOOO..", "..OO..OO..", "OOO....OOO"] }
+  },
+  "steps": [
+    { "takes": 8, "eyes": [0, -3], "move": { "hat": [-4, 0] } },
+    { "takes": 4, "eyes": [3, 0] },
+    { "takes": 4, "pace": "even", "feet": [2, 0, 2, 0], "move": { "tree": [32, 0] } },
+    { "takes": 4, "pace": "even", "feet": [0, 2, 0, 2], "move": { "tree": [20, 0] } },
+    { "takes": 4, "pace": "even", "feet": [2, 0, 2, 0], "move": { "tree": [8, 0] } },
+    { "takes": 4, "pace": "even", "feet": [0, 2, 0, 2], "move": { "tree": [-4, 0] } },
+    { "takes": 4, "pace": "even", "feet": [2, 0, 2, 0], "move": { "tree": [-16, 0] } },
+    { "takes": 4, "pace": "even", "feet": [0, 2, 0, 2], "move": { "tree": "away" } },
+    { "takes": 6, "feet": [0, 0, 0, 0], "eyes": [3, -1], "move": { "tower": [28, 0] } },
+    { "takes": 9, "eyes": [3, -3] },
+    { "takes": 22, "look": "happy", "arms": [0, 7] },
+    { "takes": 6, "look": "open", "arms": [0, 0], "eyes": [3, 0], "move": { "tower": "away" } },
+    { "takes": 6, "eyes": [0, 0], "move": { "hat": "away" } }
+  ]
+}

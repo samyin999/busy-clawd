@@ -1,0 +1,32 @@
+{
+  "name": "Throws a vase on a wheel",
+  "when": "waiting",
+  "things": {
+    "wheel": { "picture": ["KKKKKKKKKK", "KKKKKKKKKK"] },
+    "mark": { "comes": "grows", "picture": ["pp", "pp"] },
+    "lump": { "picture": [".qqqqqq.", "qqqqqqqq"] },
+    "tall": { "comes": "grows", "picture": [".qqqqqq.", ".qqqqqq.", ".qqqqqq.", "qqqqqqqq"] },
+    "vase": { "comes": "grows", "picture": [".qqqqqq.", "..qqqq..", "qqqqqqqq", "GGGGGGGG", "qqqqqqqq", "..qqqq.."] },
+    "flower": { "comes": "above", "picture": ["..cc..", "ccoocc", "ccoocc", "..cc.."] }
+  },
+  "steps": [
+    { "takes": 7, "eyes": [3, 2], "move": { "wheel": [28, 0] } },
+    { "takes": 6, "eyes": [3, 1], "move": { "lump": [30, 8] } },
+    { "takes": 1, "move": { "mark": [28, 0] } },
+    { "takes": 5, "pace": "even", "lean": 2, "arms": [0, 2], "move": { "mark": [44, 0] } },
+    { "takes": 1, "move": { "mark": "away" } },
+    { "takes": 1, "move": { "mark": [28, 0] } },
+    { "takes": 5, "pace": "even", "arms": [0, 4], "eyes": [3, 0], "move": { "mark": [44, 0], "tall": [30, 8] } },
+    { "takes": 1, "move": { "mark": "away" } },
+    { "takes": 2, "move": { "mark": [28, 0], "lump": "away" } },
+    { "takes": 5, "pace": "even", "arms": [0, 2], "move": { "mark": [44, 0] } },
+    { "takes": 1, "move": { "mark": "away" } },
+    { "takes": 1, "move": { "mark": [28, 0] } },
+    { "takes": 5, "pace": "even", "arms": [0, 6], "eyes": [3, -1], "move": { "mark": [44, 0], "vase": [30, 8] } },
+    { "takes": 2, "move": { "mark": "away", "tall": "away" } },
+    { "takes": 6, "lean": 0, "arms": [0, 0] },
+    { "takes": 7, "eyes": [3, -3], "move": { "flower": [32, 32] } },
+    { "takes": 24, "look": "happy", "arms": [4, 4] },
+    { "takes": 7, "look": "open", "eyes": [0, 0], "arms": [0, 0], "move": { "flower": "away", "vase": "away", "wheel": "away" } }
+  ]
+}

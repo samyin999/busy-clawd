@@ -1,0 +1,25 @@
+{
+  "name": "Drags a heavy suitcase",
+  "when": "waiting",
+  "colors": { "B": "#8a5a34" },
+  "things": {
+    "case": { "picture": ["..BBBBBB..", "..BB..BB..", "qqooqqooqq", "qqqqqqqqqq", "qqqqqqqqqq", "qqqqqqqqqq"] },
+    "sweat": { "comes": "grows", "picture": ["ff", "ff"] }
+  },
+  "steps": [
+    { "takes": 8, "eyes": [-3, 0], "move": { "case": [-24, 0] } },
+    { "takes": 5, "eyes": [3, 0], "arms": [2, 0] },
+    { "takes": 5, "lean": 3, "feet": [0, 0, 2, 0] },
+    { "takes": 4, "walk": 4, "lean": 0, "dip": 1, "feet": [0, 0, 0, 0], "move": { "case": [-20, 0] } },
+    { "takes": 6, "look": "shut", "lean": 3, "dip": 0, "feet": [0, 0, 2, 0] },
+    { "takes": 4, "walk": 8, "lean": 0, "dip": 1, "feet": [0, 0, 0, 0], "move": { "case": [-16, 0] } },
+    { "takes": 6, "lean": 3, "dip": 0, "feet": [0, 0, 2, 0] },
+    { "takes": 4, "walk": 12, "lean": 0, "dip": 1, "feet": [0, 0, 0, 0], "move": { "case": [-12, 0] } },
+    { "takes": 4, "look": "open", "dip": 3, "arms": [0, 0], "eyes": [0, 1], "move": { "sweat": [40, 12] } },
+    { "takes": 10, "pace": "even", "move": { "sweat": [40, 4] } },
+    { "takes": 3, "move": { "sweat": "away" } },
+    { "takes": 5, "dip": 0, "eyes": [-3, 0] },
+    { "takes": 14, "look": "happy" },
+    { "takes": 7, "look": "open", "walk": 0, "eyes": [0, 0], "move": { "case": "away" } }
+  ]
+}

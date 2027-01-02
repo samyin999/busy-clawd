@@ -1,0 +1,28 @@
+{
+  "name": "Catches one big drop",
+  "when": "waiting",
+  "things": {
+    "dropA": { "comes": "grows", "picture": [".ff.", ".ff.", "ffff", "ffff", ".ff."] },
+    "dropB": { "comes": "grows", "picture": [".ff.", ".ff.", "ffff", "ffff", ".ff."] },
+    "dropC": { "comes": "grows", "picture": [".ff.", ".ff.", "ffff", "ffff", ".ff."] },
+    "dropD": { "comes": "grows", "picture": [".ff.", ".ff.", "ffff", "ffff", ".ff."] },
+    "mid": { "comes": "grows", "picture": ["..ff..", "..ff..", ".ffff.", "ffffff", "ffffff", "ffffff", ".ffff."] },
+    "big": { "comes": "grows", "picture": ["....ff....", "....ff....", "...ffff...", "..ffffff..", ".ffffffff.", "ffffffffff", "fwwfffffff", "fwwfffffff", "ffwwffffff", ".ffffffff.", "...ffff..."] }
+  },
+  "steps": [
+    { "takes": 6, "eyes": [2, -3], "move": { "dropA": [14, 33], "dropB": [42, 30] } },
+    { "takes": 5, "eyes": [3, -1], "move": { "dropC": [38, 16], "dropD": [30, 41] } },
+    { "takes": 9, "eyes": [2, -3], "move": { "dropA": [26, 30], "dropB": [28, 30] } },
+    { "takes": 3, "move": { "mid": [26, 29], "dropA": "away", "dropB": "away" } },
+    { "takes": 9, "eyes": [3, -2], "arms": [0, 3], "move": { "dropC": [27, 29], "dropD": [27, 31] } },
+    { "takes": 4, "eyes": [2, -3], "move": { "big": [24, 27], "dropC": "away", "dropD": "away" } },
+    { "takes": 6, "move": { "big": [24, 29], "mid": "away" } },
+    { "takes": 4, "pace": "faster", "eyes": [3, -1], "move": { "big": [24, 15] } },
+    { "takes": 3, "arms": [0, 0], "dip": 2, "eyes": [2, 0], "move": { "big": [24, 12] } },
+    { "takes": 5, "arms": [0, 5], "dip": 0, "eyes": [1, 0], "move": { "big": [24, 17] } },
+    { "takes": 6, "look": "happy", "arms": [0, 3], "move": { "big": [24, 15] } },
+    { "takes": 6, "arms": [0, 5], "move": { "big": [24, 17] } },
+    { "takes": 6, "arms": [0, 3], "move": { "big": [24, 15] } },
+    { "takes": 6, "arms": [0, 5], "move": { "big": [24, 17] } }
+  ]
+}

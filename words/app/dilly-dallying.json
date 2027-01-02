@@ -1,0 +1,51 @@
+{
+  "name": "Picks a daisy's petals",
+  "when": "waiting",
+  "colors": { "1": "#d3daf8", "2": "#93a6e6" },
+  "things": {
+    "left": { "comes": "grows", "picture": [".22111", "221111", "221111", "221111", ".22111"] },
+    "low": { "comes": "grows", "picture": ["..111", ".1111", "21111", "2211.", "222.."] },
+    "top": { "comes": "grows", "picture": [".2222.", "222222", "111111", "111111", "111111", ".1111."] },
+    "right": { "comes": "grows", "picture": ["11122.", "111122", "111122", "111122", "11122."] },
+    "last": { "comes": "grows", "picture": ["111..", "1111.", "11112", ".1122", "..222"] },
+    "daisy": { "picture": [
+      "...oooo...",
+      "..oooooo..",
+      "..oooooo..",
+      "..oooooo..",
+      "..oooooo..",
+      "...oooo...",
+      "....gg....",
+      "....gg....",
+      "....gg....",
+      "....gg....",
+      "....gg....",
+      "....gg....",
+      "....gg.ggg",
+      "....ggggg.",
+      "ggg.ggg...",
+      ".ggggg....",
+      "....gg....",
+      "....gg...."
+    ] }
+  },
+  "steps": [
+    { "takes": 6, "eyes": [3, 0], "move": { "daisy": [33, 0] } },
+    { "takes": 4, "move": { "left": [29, 13], "low": [31, 7], "top": [35, 18], "right": [41, 13], "last": [40, 7] } },
+    { "takes": 6, "lean": 3, "arms": [0, 5] },
+    { "takes": 4, "lean": 0, "move": { "left": [26, 13] } },
+    { "takes": 6, "arms": [0, 0], "eyes": [2, 3], "move": { "left": [25, 0] } },
+    { "takes": 6, "lean": 3, "arms": [0, 1], "eyes": [3, 1] },
+    { "takes": 4, "lean": 0, "move": { "low": [28, 7] } },
+    { "takes": 6, "arms": [0, 0], "eyes": [2, 3], "move": { "low": [31, 0] } },
+    { "takes": 7, "walk": 5, "lean": 3, "arms": [0, 9], "eyes": [3, -2] },
+    { "takes": 5, "walk": 0, "lean": 0, "move": { "top": [28, 17] } },
+    { "takes": 7, "arms": [0, 0], "eyes": [2, 3], "move": { "top": [28, 0] } },
+    { "takes": 4, "eyes": [3, 0] },
+    { "takes": 5, "pace": "faster", "move": { "right": [42, 0] } },
+    { "takes": 4, "pace": "faster", "eyes": [3, 2], "move": { "last": [37, 0] } },
+    { "takes": 5, "eyes": [0, 0] },
+    { "takes": 9, "look": "happy" },
+    { "takes": 6, "move": { "left": "away", "low": "away", "top": "away", "right": "away", "last": "away", "daisy": "away" } }
+  ]
+}

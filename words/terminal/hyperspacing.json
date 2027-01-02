@@ -1,0 +1,26 @@
+{
+  "name": "Jumps to light speed",
+  "when": "waiting",
+  "colors": { "1": "#5b8ff0", "2": "#a765e8", "3": "#35b8d8" },
+  "things": {
+    "stars": { "comes": "above", "behind": true, "picture": ["..11............22..", "....................", "33......22........33", "....................", "....11........11...."] },
+    "left": { "comes": "grows", "behind": true, "picture": ["22........", "..22......", "....22....", "......22..", "1111....22", "....1111..", "..........", "..........", "33333333.."] },
+    "right": { "comes": "grows", "behind": true, "picture": ["........22", "......22..", "....22....", "..22......", "22....1111", "..1111....", "..........", "..........", "..33333333"] },
+    "up": { "comes": "grows", "behind": true, "picture": ["11..33..11", "11..33..11", "..1133.11.", "..11...11."] }
+  },
+  "steps": [
+    { "takes": 10, "eyes": [0, -3], "move": { "stars": [-8, 24] } },
+    { "takes": 7, "eyes": [-2, -3] },
+    { "takes": 7, "eyes": [2, -3] },
+    { "takes": 7, "dip": 3, "eyes": [0, -3] },
+    { "takes": 4, "pace": "faster", "dip": -2, "arms": [7, 7], "mouth": 3, "move": { "stars": "away", "left": [-20, 8], "right": [24, 8], "up": [2, 28] } },
+    { "repeat": 3, "steps": [
+      { "takes": 5, "move": { "left": [-24, 8], "right": [28, 8], "up": [2, 32] } },
+      { "takes": 5, "move": { "left": [-20, 8], "right": [24, 8], "up": [2, 28] } }
+    ] },
+    { "takes": 4, "dip": 2, "arms": [0, 0], "mouth": 0, "move": { "left": "away", "right": "away", "up": "away", "stars": [-8, 24] } },
+    { "takes": 6, "dip": 0, "eyes": [0, 0] },
+    { "takes": 12, "look": "happy" },
+    { "takes": 8, "look": "open", "move": { "stars": "away" } }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "name": "Smiles until he shines",
+  "when": "waiting",
+  "colors": { "z": "#fffaf0" },
+  "things": {
+    "rayL": { "comes": "grows", "behind": true, "picture": ["YYYY"] },
+    "rayR": { "comes": "grows", "behind": true, "picture": ["YYYY"] },
+    "rayUp": { "comes": "grows", "behind": true, "picture": [".YY.", ".YY."] },
+    "diagL": { "comes": "grows", "behind": true, "picture": ["YY..", "..YY"] },
+    "diagR": { "comes": "grows", "behind": true, "picture": ["..YY", "YY.."] },
+    "grin": { "comes": "grows", "picture": ["zzzz"] }
+  },
+  "steps": [
+    { "takes": 6, "eyes": [2, -2] },
+    { "takes": 5, "eyes": [0, 0] },
+    { "takes": 5, "look": "happy", "move": { "grin": [8, 8] } },
+    { "takes": 7 },
+    { "takes": 6, "pace": "slower", "arms": [3, 3], "move": { "rayL": [-20, 8], "rayR": [36, 8], "rayUp": [8, 32], "diagL": [-16, 32], "diagR": [32, 32] } },
+    { "repeat": 3, "steps": [
+      { "takes": 6, "move": { "rayL": [-16, 8], "rayR": [32, 8], "rayUp": [8, 24], "diagL": [-12, 24], "diagR": [28, 24] } },
+      { "takes": 6, "move": { "rayL": [-20, 8], "rayR": [36, 8], "rayUp": [8, 32], "diagL": [-16, 32], "diagR": [32, 32] } }
+    ] },
+    { "takes": 6, "arms": [0, 0], "move": { "rayL": "away", "rayR": "away", "rayUp": "away", "diagL": "away", "diagR": "away" } },
+    { "takes": 8 },
+    { "takes": 3, "move": { "grin": "away" } },
+    { "takes": 4, "look": "open" }
+  ]
+}

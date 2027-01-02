@@ -1,0 +1,23 @@
+{
+  "name": "Rubs a balloon on his head",
+  "when": "waiting",
+  "things": {
+    "balloon": {"comes": "above", "picture": ["..bbbbbbbb..", "bbffbbbbbbbb", "bbffbbbbbbbb", "bbbbbbbbbbbb", "..bbbbbbbb..", ".....bb....."]},
+    "boltA": {"comes": "grows", "picture": ["...ooo", "..ooo.", ".ooooo", "...oo.", "..oo..", ".oo..."]},
+    "boltB": {"comes": "grows", "picture": ["ooo...", ".ooo..", "ooooo.", ".oo...", "..oo..", "...oo."]}
+  },
+  "steps": [
+    {"takes": 9, "eyes": [0, -3], "move": {"balloon": [0, 20]}},
+    {"takes": 4, "look": "shut"},
+    {"repeat": 3, "steps": [{"takes": 4, "lean": 2, "move": {"balloon": [-4, 20]}}, {"takes": 4, "lean": -2, "move": {"balloon": [4, 20]}}]},
+    {"takes": 6, "look": "open", "lean": 0, "eyes": [0, -3], "move": {"balloon": [0, 24]}},
+    {"takes": 3, "move": {"boltA": [-20, 16]}},
+    {"takes": 3, "move": {"boltB": [32, 16]}},
+    {"takes": 4},
+    {"repeat": 2, "steps": [{"takes": 4, "look": "happy", "arms": [5, 5], "move": {"boltA": [-20, 24], "boltB": [32, 16]}}, {"takes": 4, "move": {"boltA": [-20, 16], "boltB": [32, 24]}}]},
+    {"takes": 6},
+    {"takes": 3, "move": {"boltA": "away", "boltB": "away"}},
+    {"takes": 9, "look": "open", "arms": [0, 0], "eyes": [0, -3], "move": {"balloon": "away"}},
+    {"takes": 3, "eyes": [0, 0]}
+  ]
+}

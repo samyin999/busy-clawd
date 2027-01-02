@@ -17,7 +17,7 @@ import { gather, namesFor } from './teams'
 import type { Crew } from './crews'
 import { asChanged, compare, hisPack, isUntouched, laidOut, layOut, LOOSE, pathFor } from './shelf'
 import type { Laid } from './shelf'
-import { terminal } from './terminal'
+import { isOfText } from './terminal'
 import { WARDROBE } from './wardrobe'
 
 /**
@@ -50,7 +50,7 @@ const FOLDERS: Readonly<Record<Surface, Readonly<Record<KindOfFile, readonly [no
   cli: { costumes: ['costumes-cli'], animations: ['animations-cli'] },
 }
 /** Where this session is. */
-const surfaceHere = (): Surface => (terminal.isHere ? 'cli' : 'desktop')
+const surfaceHere = (): Surface => (isOfText() ? 'cli' : 'desktop')
 
 // ---- What is there ----
 

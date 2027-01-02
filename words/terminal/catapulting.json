@@ -1,0 +1,27 @@
+{
+  "name": "Fires a catapult over his head",
+  "when": "waiting",
+  "colors": { "s": "#8f99a3" },
+  "things": {
+    "base": { "behind": true, "picture": ["..TTTT........", "..TTTT........", "TTTTTTTTTTTTTT", "oooo......oooo", "oooo......oooo"] },
+    "down": { "comes": "grows", "picture": ["rrrr..........", "..rrrrrrrr....", "......rrrrrrrr"] },
+    "up": { "comes": "grows", "picture": ["rr..rr", "rrrrrr", "..rr..", "..rr..", "..rr..", "..rr.."] },
+    "stone": { "comes": "above", "picture": ["ssss", "ssss"] }
+  },
+  "steps": [
+    { "takes": 8, "walk": -8, "eyes": [3, 0], "move": { "base": [20, 0], "down": [20, 16] } },
+    { "takes": 5, "eyes": [3, -2] },
+    { "takes": 7, "pace": "faster", "move": { "stone": [40, 20] } },
+    { "takes": 7, "lean": 2, "eyes": [3, -1] },
+    { "takes": 5, "lean": 0, "dip": 3, "arms": [0, 3] },
+    { "takes": 3, "arms": [0, 0], "move": { "down": "away", "up": [20, 20], "stone": [32, 36] } },
+    { "takes": 6, "pace": "even", "eyes": [0, -3], "move": { "stone": [0, 36, 4] } },
+    { "takes": 6, "pace": "faster", "eyes": [-3, 1], "move": { "stone": [-24, 0] } },
+    { "takes": 3, "dip": 4 },
+    { "takes": 9, "dip": 0 },
+    { "takes": 5, "look": "happy", "arms": [6, 6], "jump": 4 },
+    { "takes": 4, "jump": 0 },
+    { "takes": 14 },
+    { "takes": 8, "look": "open", "arms": [0, 0], "eyes": [0, 0], "walk": 0, "move": { "up": "away", "base": "away", "stone": "away" } }
+  ]
+}

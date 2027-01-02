@@ -1,0 +1,32 @@
+{
+  "name": "Watches a seed sprout",
+  "when": "waiting",
+  "colors": { "s": "#6b4632", "1": "#e0a63c", "2": "#fbf3dc", "3": "#8fc7ea" },
+  "things": {
+    "jar": { "picture": ["3333333333333333", ".33..........33.", "33............33", "33............33", "33ssssssssssss33", "33ssssssssssss33", "33ssssssssssss33", "33ssssssssssss33", "33ssssssssssss33", "33ssssssssssss33", "33ssssssssssss33", "33ssssssssssss33", "33ssssssssssss33", "33ssssssssssss33", "33ssssssssssss33", "3333333333333333", ".33333333333333."] },
+    "tip": { "picture": ["22...", "22..2", "22222", ".222."] },
+    "root": { "picture": ["22", "22", "22", "22", "22"] },
+    "seedL": { "picture": [".111", "1111", "1111", "1111", ".111"] },
+    "seedR": { "picture": ["111.", "1111", "1111", "1111", "111."] }
+  },
+  "steps": [
+    { "takes": 8, "eyes": [3, 1], "move": { "jar": [31, 0], "tip": [38, 9], "root": [38, 8], "seedL": [35, 8], "seedR": [39, 8] } },
+    { "takes": 8, "lean": 2, "eyes": [3, 0] },
+    { "takes": 3, "eyes": [1, 0] },
+    { "takes": 3, "look": "shut" },
+    { "takes": 4, "look": "open", "eyes": [3, 0] },
+    { "repeat": 2, "steps": [
+      { "takes": 2, "move": { "tip": [37, 9], "root": [37, 8], "seedL": [34, 8], "seedR": [38, 8] } },
+      { "takes": 2, "move": { "tip": [39, 9], "root": [39, 8], "seedL": [36, 8], "seedR": [40, 8] } }
+    ] },
+    { "takes": 2, "move": { "tip": [38, 9], "root": [38, 8], "seedL": [35, 8], "seedR": [39, 8] } },
+    { "takes": 5 },
+    { "takes": 3, "lean": 0, "dip": -2, "arms": [4, 4], "move": { "seedL": [34, 8], "seedR": [40, 8] } },
+    { "takes": 6, "dip": 0, "arms": [0, 0], "eyes": [3, 1] },
+    { "takes": 9, "eyes": [3, 2], "lean": 2, "move": { "tip": [38, 4], "root": [38, 5] } },
+    { "takes": 9, "eyes": [3, 3], "move": { "tip": [38, 2] } },
+    { "takes": 6 },
+    { "takes": 4, "lean": 0, "eyes": [1, 0] },
+    { "takes": 10, "look": "happy", "arms": [3, 3] }
+  ]
+}

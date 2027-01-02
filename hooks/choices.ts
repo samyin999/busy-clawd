@@ -5,7 +5,7 @@ import { holds, keeper } from './keeper'
 import type { Access } from './keeper'
 import { chosenFrom } from './repertoire'
 import type { Chosen } from './repertoire'
-import { terminal } from './terminal'
+import { isOfText } from './terminal'
 import { isTrying } from './trials'
 import type { Trial } from './trials'
 
@@ -33,7 +33,7 @@ function held($: EngineInterface): Access<Chosen, Ticking> {
 /** What is ticked, as far as he knows by now, for where nothing can be waited for. */
 export const chosenHere = (): Chosen => kept.known().now
 /** Whether something that is being tried out is ticked. Until it is, nothing is looked at for it. */
-export const isTried = (id: Trial): boolean => isTrying(id, chosenHere(), terminal.isHere)
+export const isTried = (id: Trial): boolean => isTrying(id, chosenHere(), isOfText())
 /** The same for a drawing, which waits for the store the first time. */
 export async function chosenNow($: EngineInterface): Promise<Chosen> {
   return kept.now(held($))

@@ -1,0 +1,23 @@
+{
+  "name": "Watches a loaf rise",
+  "when": "waiting",
+  "colors": { "k": "#4b3a36", "B": "#e0a050" },
+  "things": {
+    "oven": { "behind": true, "picture": ["yyyyyyyy", "qqqqqqqq", "qqkkkkqq", "qqkkkkqq", "qqkkkkqq", "qqqqqqqq"] },
+    "low": { "comes": "grows", "picture": ["BBBB"] },
+    "high": { "comes": "grows", "picture": ["BBBB", "BBBB"] },
+    "steam": { "comes": "grows", "picture": ["pp", "pp"] }
+  },
+  "steps": [
+    { "takes": 9, "eyes": [3, 0], "move": { "oven": [32, 0] } },
+    { "takes": 4, "move": { "low": [36, 4] } },
+    { "takes": 9, "lean": 3, "dip": 2, "eyes": [3, 1] },
+    { "takes": 8, "pace": "even", "move": { "high": [36, 4] } },
+    { "takes": 7, "lean": 0, "dip": 0, "eyes": [3, -1] },
+    { "takes": 5, "move": { "steam": [40, 24] } },
+    { "takes": 10, "pace": "even", "look": "shut", "move": { "steam": [40, 32] } },
+    { "takes": 4, "move": { "steam": "away" } },
+    { "takes": 14, "look": "happy", "arms": [0, 4] },
+    { "takes": 9, "look": "open", "arms": [0, 0], "eyes": [0, 0], "move": { "low": "away", "high": "away", "oven": "away" } }
+  ]
+}

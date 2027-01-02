@@ -1,0 +1,25 @@
+{
+  "name": "Sketches a self-portrait",
+  "when": "waiting",
+  "colors": { "1": "#efe2c0", "B": "#8f5c30", "x": "#d97757", "z": "#2b2522" },
+  "things": {
+    "easel": { "behind": true, "picture": ["BBBBBBBBBBBB", "B1111111111B", "B1111111111B", "B1111111111B", "B1111111111B", "B1111111111B", "BBBBBBBBBBBB", "BB........BB"] },
+    "body": { "behind": true, "comes": "grows", "picture": ["xxxxxxxx", "xxxxxxxx", "xxxxxxxx", "1x1xx1x1"] },
+    "eyes": { "behind": true, "comes": "grows", "picture": ["xxxxxxxx", "xxzxxzxx", "xxxxxxxx", "1x1xx1x1"] },
+    "pencil": { "picture": ["cc", "oo", "oo", ".k"] }
+  },
+  "steps": [
+    { "takes": 8, "eyes": [3, 0], "walk": -12, "move": { "easel": [24, 0] } },
+    { "takes": 6, "arms": [0, 4], "move": { "pencil": [16, 8] } },
+    { "takes": 7, "eyes": [3, -1] },
+    { "takes": 4, "walk": -8, "arms": [0, 7], "move": { "pencil": [20, 16] } },
+    { "takes": 4, "arms": [0, 4], "move": { "pencil": [20, 8] } },
+    { "takes": 6, "arms": [0, 7], "move": { "pencil": [20, 16], "body": [28, 8] } },
+    { "takes": 4, "arms": [0, 4], "move": { "pencil": [20, 8] } },
+    { "takes": 4, "arms": [0, 7], "move": { "pencil": [20, 16], "eyes": [28, 8] } },
+    { "takes": 6, "walk": -12, "arms": [0, 0], "move": { "pencil": "away" } },
+    { "takes": 10, "eyes": [3, 0] },
+    { "takes": 20, "look": "happy", "arms": [3, 3] },
+    { "takes": 8, "look": "open", "walk": 0, "arms": [0, 0], "eyes": [0, 0], "move": { "easel": "away", "body": "away", "eyes": "away" } }
+  ]
+}

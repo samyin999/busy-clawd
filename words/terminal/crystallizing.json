@@ -1,0 +1,21 @@
+{
+  "name": "Watches crystals grow",
+  "when": "waiting",
+  "colors": { "0": "#e0c6ff", "1": "#b07cf0", "2": "#7a42c8", "3": "#f2a0d0", "4": "#c94f98" },
+  "things": {
+    "left": { "comes": "grows", "picture": ["3...", "334.", "3344", "3344"] },
+    "mid": { "comes": "grows", "picture": ["..00..", ".1002.", "110022", "110022", "110022", "110022", "110022", "110022"] },
+    "right": { "comes": "grows", "picture": ["...4", ".344", "3344", "3344", "3344", "3344"] }
+  },
+  "steps": [
+    { "takes": 6, "walk": -12, "eyes": [3, 2] },
+    { "takes": 10, "pace": "even", "move": { "left": [20, 0] } },
+    { "takes": 7, "lean": 2 },
+    { "takes": 16, "pace": "even", "lean": 0, "eyes": [3, -2], "move": { "mid": [28, 0] } },
+    { "takes": 6 },
+    { "takes": 12, "pace": "even", "eyes": [3, 0], "move": { "right": [40, 0] } },
+    { "takes": 5, "look": "shut" },
+    { "takes": 20, "look": "happy", "arms": [5, 5] },
+    { "takes": 9, "look": "open", "walk": 0, "arms": [0, 0], "eyes": [0, 0], "move": { "left": "away", "mid": "away", "right": "away" } }
+  ]
+}

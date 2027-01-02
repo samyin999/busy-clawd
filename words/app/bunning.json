@@ -1,0 +1,49 @@
+{
+  "name": "Is the filling in a bun",
+  "when": "waiting",
+  "colors": { "s": "#d9a441", "S": "#b87a2a", "1": "#f6e3ac" },
+  "things": {
+    "lettuce": { "onHead": true, "comes": "above", "picture": [
+      "..GGGGGGGGGGGGGGGGGGGGGGGGGGGG..",
+      "GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
+      "GGGG..GGGGGG..GGGGGG..GGGGGG..GG"
+    ] },
+    "top": { "onHead": true, "comes": "above", "picture": [
+      "..........ssssssssssss..........",
+      "......ssssssssssssssssssss......",
+      "....ssss11ssssss11ssssss11ss....",
+      "...sssss11ssssss11ssssss11sss...",
+      "..ssssssssssssssssssssssssssss..",
+      ".ssss11ssssss11ssssss11ssssssss.",
+      ".ssss11ssssss11ssssss11ssssssss.",
+      "ssssssssssssssssssssssssssssssss",
+      "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS"
+    ] },
+    "bottom": { "picture": [
+      "11111111111111111111111111111111",
+      "ssssssssssssssssssssssssssssssss",
+      "ssssssssssssssssssssssssssssssss",
+      "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+      "..SSSSSSSSSSSSSSSSSSSSSSSSSSSS.."
+    ] }
+  },
+  "steps": [
+    { "takes": 7, "eyes": [0, 3], "move": { "bottom": [-4, 0] } },
+    { "takes": 6, "eyes": [0, 2] },
+    { "takes": 5, "eyes": [0, -3] },
+    { "takes": 8, "move": { "lettuce": [-4, 0] } },
+    { "takes": 6, "eyes": [0, -2] },
+    { "takes": 9, "eyes": [0, -3], "move": { "top": [-4, 3] } },
+    { "takes": 3, "dip": 3, "eyes": [0, 0] },
+    { "takes": 5, "dip": 0 },
+    { "takes": 5, "eyes": [-3, 0] },
+    { "takes": 6, "eyes": [3, 0] },
+    { "takes": 4, "eyes": [0, 0] },
+    { "takes": 5, "look": "happy", "dip": 1 },
+    { "takes": 5, "dip": 0 },
+    { "takes": 5, "dip": 1 },
+    { "takes": 5, "dip": 0 },
+    { "takes": 6, "look": "open", "eyes": [0, -2], "move": { "top": "away" } },
+    { "takes": 6, "eyes": [0, 0], "move": { "lettuce": "away", "bottom": "away" } }
+  ]
+}

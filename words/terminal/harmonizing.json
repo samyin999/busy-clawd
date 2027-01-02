@@ -1,0 +1,25 @@
+{
+  "name": "Sings a three-note chord",
+  "when": "waiting",
+  "colors": { "1": "#3f8fe0", "2": "#2fae7d", "3": "#a765d8" },
+  "things": {
+    "low": { "comes": "grows", "picture": ["...1..", "...111", "...1.1", "1111..", "1111.."] },
+    "mid": { "comes": "grows", "picture": ["...2..", "...222", "...2.2", "2222..", "2222.."] },
+    "high": { "comes": "grows", "picture": ["...3..", "...333", "...3.3", "3333..", "3333.."] }
+  },
+  "steps": [
+    { "takes": 6, "eyes": [-2, 0], "arms": [2, 2] },
+    { "takes": 7, "look": "shut", "dip": 1, "mouth": 3, "move": { "low": [-20, 8] } },
+    { "takes": 4, "dip": 0, "mouth": 0 },
+    { "takes": 7, "mouth": 3, "move": { "mid": [32, 8] } },
+    { "takes": 4, "mouth": 0 },
+    { "takes": 7, "dip": -2, "arms": [5, 5], "mouth": 3, "move": { "high": [8, 24] } },
+    { "takes": 5, "dip": 0, "mouth": 0, "arms": [0, 0], "look": "open", "eyes": [0, -2] },
+    { "repeat": 3, "steps": [
+      { "takes": 6, "look": "happy", "mouth": 3, "arms": [6, 6], "move": { "low": [-20, 16], "mid": [32, 16], "high": [8, 28] } },
+      { "takes": 6, "mouth": 1, "arms": [2, 2], "move": { "low": [-20, 8], "mid": [32, 8], "high": [8, 24] } }
+    ] },
+    { "takes": 8, "mouth": 0, "arms": [0, 0] },
+    { "takes": 6, "look": "open", "eyes": [0, 0], "move": { "low": "away", "mid": "away", "high": "away" } }
+  ]
+}

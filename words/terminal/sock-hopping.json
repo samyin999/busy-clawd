@@ -1,0 +1,24 @@
+{
+  "name": "Hops in striped socks",
+  "when": "waiting",
+  "colors": {},
+  "things": {
+    "big": { "picture": ["YYYY....", "bbbb....", "YYYY....", "bbbb....", "bbbbbbYY", "bbbbbbYY"] },
+    "sockL": { "picture": ["..YYYY", "bbbbbb"] },
+    "sockR": { "picture": ["YYYY..", "bbbbbb"] }
+  },
+  "steps": [
+    { "takes": 8, "eyes": [3, 1], "move": { "big": [32, 0] } },
+    { "takes": 6 },
+    { "takes": 7, "eyes": [0, 3], "move": { "sockL": [-4, 0], "sockR": [16, 0] } },
+    { "takes": 7 },
+    { "takes": 3, "eyes": [3, 0] },
+    { "repeat": 4, "steps": [
+      { "takes": 5, "pace": "even", "look": "happy", "jump": 8, "arms": [5, 5], "move": { "sockL": [-4, 0, 8], "sockR": [16, 0, 8] } },
+      { "takes": 2, "arms": [2, 2] },
+      { "takes": 5, "move": { "big": [32, 0, 8] } }
+    ] },
+    { "takes": 7, "arms": [0, 0] },
+    { "takes": 8, "look": "open", "eyes": [0, 0], "move": { "big": "away", "sockL": "away", "sockR": "away" } }
+  ]
+}

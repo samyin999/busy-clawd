@@ -1,6 +1,6 @@
 # busy-clawd
 
-A small Clawd who stands on Claude Code's message box and acts out what Claude is doing, in the desktop app, in the terminal and in VS Code. Nothing else about Claude Code changes.
+A small Clawd who stands on Claude Code's message box and acts out what Claude is doing, in the desktop app, in the terminal and in VS Code. Nothing else about Claude Code changes, except that the desktop app's “Working…” becomes a word such as “Baking…”, which [you can turn off](#he-acts-out-the-working-words).
 
 ![Clawd thinks, edits code, writes a reply, works beside three helpers, sends one a paper plane and celebrates](docs/response.gif)
 
@@ -140,7 +140,17 @@ claude plugin update busy-clawd
 
 </details>
 
-**[Click here](https://samyin999.github.io/busy-clawd/)** for a wiki of all his animations.
+## He acts out the working words
+
+![Clawd bakes a loaf, becomes a burger, a cocoon and then a butterfly, cries over an onion and herds a sheep, each drawn for the desktop app and for a terminal](docs/words.gif)
+
+While Claude thinks, its line says something like “Baking…” or “Onioning…”. In a long think he does just that, once for each answer. There are 132 of them, and **[here they all are](https://samyin999.github.io/busy-clawd/words/)**.
+
+The desktop app has no such words, so he puts one there where it would only say “Working…”. What it says about a step, such as “Running a command”, stays as it is.
+
+**Rather not?** Type `/clawd`, pick **Settings** and turn **Working words** off. Then that line stays as it was too.
+
+**[Click here](https://samyin999.github.io/busy-clawd/)** for a wiki of his other animations.
 
 ## The wardrobe
 
@@ -148,7 +158,7 @@ claude plugin update busy-clawd
 
 **Right-click him, or type `/clawd`.**
 
-- **Cosmetics:** 23 teams, and about 150 hats, clothes and accessories to mix yourself, in the desktop app and VS Code. They can change by the clock, or with the folder you are in. In a terminal he has four hats of his own: Santa, wizard, top hat and crown.
+- **Cosmetics:** 23 teams, and about 150 hats, clothes and accessories to mix yourself, in the desktop app and VS Code. They can change by the clock, or with the folder you are in. In a terminal he has four hats of his own: Santa, wizard, top hat and crown. Where he is [a real picture](#in-the-terminal-all-animations-redrawn), such as in kitty and Ghostty, he has everything.
 - **Animations:** tick the ones you like.
 - **Settings:** his size, how often he does things, how many minis he has and more.
 
@@ -170,11 +180,13 @@ Each one is a small file in `~/.claude/busy-clawd`. A folder in there is a colle
 
 ![In a terminal, Clawd thinks, runs a command, edits code beside a mini, sends it a paper plane, reads a letter from another session, writes a reply and celebrates](docs/terminal.gif)
 
+- **In kitty and Ghostty he looks just as he does in the desktop app,** with every costume, in the fullscreen layout. He finds out by himself whether your terminal can show pictures. iTerm2 3.5 or newer should do as well, but nobody has tried it yet: please say how it looks. One that can't gets the drawings above, made of characters.
+- **Another terminal that shows pictures the way kitty does?** Claude Code only trusts the ones it knows by name. Start it with `CLAUDE_CODE_FORCE_TERMINAL_IMAGES=1`, and he is a picture there as well. If you then see odd characters in his place, your terminal can't do it after all: leave that out again.
 - **Don't see him?** Type `/tui fullscreen`.
 - **In the way?** `/clawd off` sends him away, and `/clawd on` brings him back.
 - **Rather somewhere else?** `/clawd left`, `/clawd center` and `/clawd right` move him. In the desktop app he stays on the right. Minis sit on his left, or on his right after `/clawd left`. In the fullscreen layout, left and center take six rows above the message box if the window is at least 24 rows high, because beside it nothing gets further than 40 columns from the right end.
-- **Looks odd?** Type `/clawd` and change **Look in the terminal** under **Settings**.
-- **What he wears there** is from a short list of its own: a Santa hat, a wizard's hat, a top hat or a crown, for him and for each mini. What you picked in the desktop app stays there.
+- **Looks odd?** Type `/clawd` and change **Look in the terminal** under **Settings**: **Auto**, **Blocks**, **Quarters** or **Pixels**, which is the real picture.
+- **What he wears there,** if he is made of characters, is from a short list of its own: a Santa hat, a wizard's hat, a top hat or a crown, for him and for each mini. What you picked in the desktop app stays there.
 
 ## Good to know
 
@@ -202,13 +214,15 @@ Mods run code with your permissions, so here is the whole list:
 - that the conversation is being compacted, and whether that worked, or that another one takes its place, such as after `/clear`
 - how full your account's usage windows are and when they start over: after an error that says a limit was reached, and while he waits, when that time comes, after `/clear`, a reload or a message you stopped. Until then he follows your computer's clock, and whether it counts to 12 or 24
 - that the app lost his drawing, so that he can come back
-- what you picked in the wardrobe. He saves the names of those things, how large he is, how many minis there may be, where he stands in a terminal, whether he always moves, how often and for how long he does things, what he is made of in a terminal, whether he is there in its fullscreen layout and comes to its classic one, whether he is there in VS Code, which animations you ticked or unticked, and which way he last turned up and last waited for usage, and looks up nothing else. While he is on the screen he looks that up again every two seconds, as you may have changed it in another session
+- what you picked in the wardrobe. He saves the names of those things, how large he is, how many minis there may be, where he stands in a terminal, whether he always moves, how often and for how long he does things, what he is made of in a terminal, how many minis fit in there, whether he acts out working words, whether he is there in its fullscreen layout and comes to its classic one, whether he is there in VS Code, which animations you ticked or unticked, and which way he last turned up and last waited for usage, and looks up nothing else. While he is on the screen he looks that up again every two seconds, as you may have changed it in another session
 - which folder and which session this is, but only once you tick **Costumes by folder and session**: the folder's path (its repository's, if it is in one) and the session's id. He saves them with what you picked for them, on this computer only
 - what you scheduled there: the names of those things, their times, and what you skipped or changed by hand since. Only then does he follow your computer's clock. Until you pick something he also looks at the date, for his Santa hat
 - the ids of commands, monitors and workflows running in the background, how long a monitor may go on at most, and whether each one finished, failed or was stopped. When something there ends or has news, Claude Code writes itself a note, and only the id and the status at the top of it are looked at
 - the costumes and animations in `~/.claude/busy-clawd`: which files are in its folders for the app and VS Code, or for a terminal if you are in one, and what is in those that you made or changed. When a session starts he makes those folders and puts the costumes he comes with in them, with a short text on how to make one, and after an update he changes only the files you haven't touched. He looks at the list again with every message, every two seconds while he is on the screen, and when you open the wardrobe, and only opens a file again if it has changed. To find the folder he looks at where your home folder and Claude Code's settings are (`CLAUDE_CONFIG_DIR`, `USERPROFILE` and `HOME`). Such a file can only draw: it holds letters, colors and numbers, never code
 - when Claude writes or changes one of those files, and no other: he tells Claude what is wrong with it or how it looks, and puts a picture of it in `pictures` beside them.
 - how many loops and reminders are waiting when a response ends, and which of them come again. What they say comes along with that, and is never looked at
+- in the desktop app: the line beside Claude Code's spinner. Where it only says `Working` he puts another word there, and anything else it says stays as it is
+- in a terminal: whether it shows pictures, for which he has Claude Code show an empty one now and then until he knows, and how large a character is there
 - in a terminal: the working word beside Claude Code's spinner, such as `Noodling`, the name your terminal gives itself (`TERM`, `TERM_PROGRAM` and `VTE_VERSION`), whether colors are turned off there (`NO_COLOR` and `FORCE_COLOR`), where there is something above the message box, but never what it says, and, when you type `/clawd`, whether screen reader mode is on
 - in a terminal: whether `on`, `off`, `left`, `center` or `right` comes after `/clawd`
 - in VS Code: whether `on` or `off` comes after `/clawd`
@@ -263,6 +277,9 @@ claude plugin test .                  # all his tests, in a few minutes
 | `hooks/idles.ts` | the 27 idles |
 | `hooks/held.ts` | what he holds: how it falls when he lets go, and where it lies |
 | `hooks/thoughts.ts` | his thought bubble, and the six silly things he does with it |
+| `hooks/words.ts` | what he does for a working word such as “Baking” |
+| `hooks/wordbook.ts` | those 132, made by `words/pack.mjs` from the files in `words`: change them there |
+| `hooks/wordplay.ts` | whether he does any of that |
 | `hooks/arrivals.ts` | the nine ways he turns up |
 | `hooks/entrance.ts` | which of them it is, and that it is only once |
 | `hooks/falls.ts` | what he does when the app takes his drawing away |
@@ -316,6 +333,8 @@ claude plugin test .                  # all his tests, in a few minutes
 | `hooks/spent.ts`, `nap.ts`, `bar.ts`, `usage.ts` | out of usage: the three things he does, the clock, and waking up |
 | `hooks/clawd.tsx` | draws each frame and hears clicks |
 | `hooks/cells.ts` | turns a frame into characters for the terminal |
+| `hooks/picture.ts`, `png.ts` | him as a real picture in a terminal: whether it can show one, and the picture itself |
+| `hooks/crowd.ts` | how he and his minis fit in that |
 | `hooks/caps.ts` | what there is to wear in a terminal, and what each has to live up to |
 | `hooks/hatstand.ts` | what everyone has on there |
 | `hooks/terminal.ts` | which look goes with which terminal |
@@ -377,6 +396,6 @@ if (scene === 'idle' && between.used !== undefined) r(46, 48 - (100 - between.us
 
 ## Thanks
 
-The terminal version began as [azidancorp's fork](https://github.com/azidancorp/busy-clawd), and VS Code is by [XanderJennie-JPG](https://github.com/XanderJennie-JPG), with ideas from [dfn-itech](https://github.com/dfn-itech). Thanks also to [iamzenrobot](https://github.com/iamzenrobot), [sgvirtzman-ux](https://github.com/sgvirtzman-ux), [shiwng](https://github.com/shiwng) and [muhammadrauf786](https://github.com/muhammadrauf786).
+The terminal version began as [azidancorp's fork](https://github.com/azidancorp/busy-clawd), and VS Code is by [XanderJennie-JPG](https://github.com/XanderJennie-JPG), with ideas from [dfn-itech](https://github.com/dfn-itech). The working words were [Clintyroo](https://github.com/Clintyroo)'s idea, who also drew all 132 for the app, and the real pictures in kitty and Ghostty began as [ALinuxPerson's fork](https://github.com/ALinuxPerson/busy-clawd-kitty). Thanks also to [iamzenrobot](https://github.com/iamzenrobot), [sgvirtzman-ux](https://github.com/sgvirtzman-ux), [shiwng](https://github.com/shiwng) and [muhammadrauf786](https://github.com/muhammadrauf786).
 
 The code is [MIT](LICENSE). That doesn't cover the Clawd character or the Claude logo, which are Anthropic's.

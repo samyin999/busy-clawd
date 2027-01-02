@@ -1,0 +1,24 @@
+{
+  "name": "Warms chocolate just right",
+  "when": "waiting",
+  "colors": { "c": "#8f5230", "b": "#4f9be0", "l": "#c98652" },
+  "things": {
+    "bowl": { "picture": ["cccccccccccc", "ccbbccccbbcc", "bbbbbbbbbbbb", "..bbbbbbbb.."] },
+    "bar": { "behind": true, "picture": ["lclclclc", "cccccccc", "lclclclc", "cccccccc"] },
+    "meter": { "comes": "above", "behind": true, "picture": ["pppp", "pkkp", "pkkp", "pkkp", "pkkp", "prrp"] },
+    "red": { "comes": "grows", "behind": true, "picture": ["pppp", "pkkp", "prrp", "prrp", "prrp", "prrp"] }
+  },
+  "steps": [
+    { "takes": 8, "walk": -8, "eyes": [3, 1], "move": { "bowl": [24, 0], "bar": [28, 16] } },
+    { "takes": 6, "eyes": [3, -1] },
+    { "takes": 7 },
+    { "takes": 10, "pace": "even", "eyes": [3, 0], "move": { "bar": [28, 0] } },
+    { "takes": 7, "eyes": [3, -1], "move": { "meter": [36, 16] } },
+    { "takes": 7 },
+    { "takes": 8, "pace": "even", "move": { "red": [36, 16] } },
+    { "takes": 6 },
+    { "takes": 14, "look": "happy", "arms": [0, 5] },
+    { "takes": 6, "look": "open", "arms": [0, 0], "move": { "meter": "away", "red": "away" } },
+    { "takes": 8, "walk": 0, "eyes": [0, 0], "move": { "bowl": "away", "bar": "away" } }
+  ]
+}

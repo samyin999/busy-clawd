@@ -1,0 +1,28 @@
+{
+  "name": "Blanches a carrot",
+  "when": "waiting",
+  "colors": { "z": "#f39a1f", "s": "#a3adb8" },
+  "things": {
+    "carrot": { "comes": "above", "picture": ["g..g", "gggg", "zzzz", "zzzz", ".zz.", ".zz."] },
+    "pot": { "picture": ["KKKKKKKKKK", ".NNNNNNNN.", ".NNNNNNNN."] },
+    "bowl": { "picture": ["..ff..ff..", "bbbbbbbbbb", ".bbbbbbbb.", "..bbbbbb.."] },
+    "steam1": { "comes": "grows", "picture": [".ss.", "ssss"] },
+    "steam2": { "comes": "grows", "picture": [".ss.", "ssss"] }
+  },
+  "steps": [
+    { "takes": 6, "eyes": [3, 1], "move": { "pot": [28, 0] } },
+    { "takes": 5, "move": { "steam1": [40, 16] } },
+    { "takes": 6, "arms": [0, 8], "eyes": [3, -1], "move": { "carrot": [32, 16] } },
+    { "takes": 4, "pace": "faster", "arms": [0, 2], "eyes": [3, 1], "move": { "carrot": [32, 4], "steam1": [40, 24] } },
+    { "takes": 4, "move": { "steam1": "away", "steam2": [40, 16] } },
+    { "takes": 5, "move": { "steam2": [40, 28] } },
+    { "takes": 5, "arms": [0, 8], "eyes": [3, -1], "move": { "carrot": [32, 16], "steam2": "away" } },
+    { "takes": 5, "move": { "pot": "away" } },
+    { "takes": 5, "move": { "bowl": [28, 0] } },
+    { "takes": 3, "pace": "faster", "arms": [0, 2], "eyes": [3, 1], "move": { "carrot": [32, 4] } },
+    { "repeat": 4, "steps": [ { "takes": 2, "look": "shut", "lean": 2 }, { "takes": 2, "lean": -2 } ] },
+    { "takes": 5, "look": "open", "lean": 0, "arms": [0, 8], "eyes": [3, -1], "move": { "carrot": [32, 16] } },
+    { "takes": 10, "look": "happy", "eyes": [1, 0] },
+    { "takes": 6, "look": "open", "arms": [0, 0], "eyes": [0, 0], "move": { "carrot": "away", "bowl": "away" } }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "name": "Reads a very long scroll",
+  "when": "waiting",
+  "colors": { "s": "#e6c684", "S": "#b9803c", "D": "#7a4c26" },
+  "things": {
+    "partA": { "picture": ["ssssssss", "ssDDDDss"] },
+    "partB": { "picture": ["ssssssss", "ssDDDDss"] },
+    "partC": { "picture": ["ssssssss", "ssDDDDss"] },
+    "rod": { "picture": ["DDSSSSSSSSDD", "DDSSSSSSSSDD"] },
+    "roll": { "picture": ["DDSSSSSSSSDD", "DDSSSSSSSSDD"] }
+  },
+  "steps": [
+    { "takes": 6, "walk": -8 },
+    { "takes": 7, "eyes": [3, -1], "arms": [0, 7], "move": { "partA": [28, 32], "partB": [28, 32], "partC": [28, 32], "rod": [24, 32], "roll": [24, 32] } },
+    { "takes": 5 },
+    { "takes": 9, "pace": "faster", "eyes": [3, 3], "move": { "partA": [28, 24], "partB": [28, 16], "partC": [28, 8], "roll": [24, 0] } },
+    { "takes": 6 },
+    { "takes": 5, "eyes": [3, -3] },
+    { "takes": 14, "pace": "even", "eyes": [3, 3] },
+    { "takes": 5, "eyes": [3, 0] },
+    { "takes": 14, "look": "happy" },
+    { "takes": 8, "look": "open", "eyes": [3, -1], "move": { "partA": [28, 32], "partB": [28, 32], "partC": [28, 32], "roll": [24, 32] } },
+    { "takes": 7, "arms": [0, 0], "eyes": [0, 0], "move": { "partA": "away", "partB": "away", "partC": "away", "rod": "away", "roll": "away" } },
+    { "takes": 4, "walk": 0 }
+  ]
+}

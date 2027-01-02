@@ -1,0 +1,28 @@
+{
+  "name": "Ice turns into thin air",
+  "when": "waiting",
+  "colors": { "i": "#a9dcf5", "j": "#6fc0ee", "x": "#3a86c8", "s": "#a3b3c6" },
+  "things": {
+    "ice": { "picture": ["iiiiiiii", "jjijjjxx", "jijjjjxx", "jjjjjjxx"] },
+    "small": { "picture": ["iiii", "jjxx"] },
+    "puffA": { "comes": "grows", "picture": ["....ssss..", "..ssssssss", "ssssssssss", "..ssssss.."] },
+    "puffB": { "comes": "grows", "picture": ["....ssss..", "..ssssssss", "ssssssssss", "..ssssss.."] }
+  },
+  "steps": [
+    { "takes": 8, "eyes": [3, 1], "move": { "ice": [32, 0] } },
+    { "takes": 8 },
+    { "takes": 4, "eyes": [3, 0], "move": { "puffA": [28, 16] } },
+    { "takes": 7 },
+    { "takes": 3, "eyes": [3, 1], "move": { "small": [36, 0], "ice": "away" } },
+    { "takes": 6, "pace": "even", "eyes": [3, -3], "move": { "puffA": [28, 40] } },
+    { "takes": 4, "eyes": [3, 0], "move": { "puffA": "away", "puffB": [28, 8] } },
+    { "takes": 7 },
+    { "takes": 3, "move": { "small": "away" } },
+    { "takes": 8, "pace": "even", "eyes": [3, -3], "move": { "puffB": [28, 32] } },
+    { "takes": 4, "move": { "puffB": "away" } },
+    { "takes": 8, "eyes": [3, 3], "lean": 2 },
+    { "takes": 6, "eyes": [0, 0], "lean": 0, "arms": [6, 6] },
+    { "takes": 9, "look": "happy" },
+    { "takes": 4, "look": "open", "arms": [0, 0] }
+  ]
+}

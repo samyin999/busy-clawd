@@ -1,0 +1,24 @@
+{
+  "name": "Dances in quick blue shoes",
+  "when": "waiting",
+  "things": {
+    "one": { "picture": ["bbbb", "bbbb"] },
+    "two": { "picture": ["bbbb", "bbbb"] },
+    "box": { "picture": ["..KKKKKKKK..", "..K......K..", "vvvvvvvvvvvv", "vhhhvvvvhhhv", "vhhhvvvvhhhv", "vvvvvvvvvvvv"] },
+    "note": { "comes": "grows", "picture": ["..oooo", "..o..o", "..o...", "ooo..."] }
+  },
+  "steps": [
+    { "takes": 8, "walk": -8, "eyes": [3, 1], "move": { "box": [24, 0] } },
+    { "takes": 7, "eyes": [0, 3], "move": { "one": [-8, 0], "two": [8, 0] } },
+    { "takes": 5, "eyes": [0, 0], "move": { "note": [-24, 24] } },
+    { "repeat": 5, "steps": [
+      { "takes": 2, "look": "happy", "arms": [0, 8], "move": { "one": [-16, 0], "two": [8, 0], "note": [-24, 32] } },
+      { "takes": 3 },
+      { "takes": 2, "arms": [8, 0], "move": { "one": [-8, 0], "two": [16, 0], "note": [-24, 24] } },
+      { "takes": 3 }
+    ] },
+    { "takes": 3, "dip": 2, "arms": [0, 0], "move": { "two": [8, 0] } },
+    { "takes": 14, "dip": 0, "arms": [8, 8] },
+    { "takes": 8, "look": "open", "walk": 0, "arms": [0, 0], "move": { "note": "away", "one": "away", "two": "away", "box": "away" } }
+  ]
+}

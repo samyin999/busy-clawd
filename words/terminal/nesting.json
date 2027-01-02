@@ -1,0 +1,22 @@
+{
+  "name": "Gets a nest on his head",
+  "when": "waiting",
+  "colors": { "1": "#c08a4a", "2": "#3f97d6", "3": "#f5b335", "4": "#8cc8ee", "5": "#17202a", "s": "#8a5a32" },
+  "things": {
+    "nest": { "comes": "above", "onHead": true, "picture": ["11ss11ss11ss11ss", "ss11ss11ss11ss11", "....ssssssss...."] },
+    "bird": { "comes": "above", "onHead": true, "picture": ["......2222..", "......225533", "222222222222", "..22224444.."] }
+  },
+  "steps": [
+    { "takes": 7, "eyes": [0, -3] },
+    { "takes": 9, "pace": "faster", "move": { "nest": [-4, 0] } },
+    { "takes": 3, "dip": 1, "look": "shut" },
+    { "takes": 8, "dip": 0, "look": "open" },
+    { "takes": 10, "pace": "slower", "move": { "bird": [4, 12] } },
+    { "takes": 3, "dip": 1 },
+    { "takes": 7, "dip": 0 },
+    { "takes": 26, "look": "happy", "eyes": [0, 0] },
+    { "takes": 7, "look": "open", "eyes": [0, -3], "move": { "bird": "away" } },
+    { "takes": 7, "move": { "nest": "away" } },
+    { "takes": 3, "eyes": [0, 0] }
+  ]
+}

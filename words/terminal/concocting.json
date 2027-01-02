@@ -1,0 +1,30 @@
+{
+  "name": "Mixes red and blue",
+  "when": "waiting",
+  "colors": { "1": "#8fc3e0", "2": "#e8364f", "3": "#3f86f0", "4": "#9a5be0" },
+  "things": {
+    "red": { "picture": [".22.", "2222", "2222"] },
+    "blue": { "picture": [".33.", "3333", "3333"] },
+    "glass": { "picture": ["...111111...", "....1111....", "....1111....", "..11111111..", ".1111111111.", "111111111111"] },
+    "low": { "comes": "grows", "picture": ["............", "............", "............", "............", ".2222222222.", "222222222222"] },
+    "full": { "comes": "grows", "picture": ["............", "............", "....4444....", "..44444444..", ".4444444444.", "444444444444"] },
+    "puff": { "comes": "grows", "picture": ["..444444..", "4444444444", "4444444444", "..444444.."] }
+  },
+  "steps": [
+    { "takes": 7, "walk": -8, "eyes": [3, 0], "move": { "glass": [24, 0] } },
+    { "takes": 6, "eyes": [3, -1], "arms": [0, 7], "move": { "red": [16, 20] } },
+    { "takes": 4, "arms": [0, 4], "move": { "red": [32, 28, 4] } },
+    { "takes": 4, "pace": "faster", "arms": [0, 0], "eyes": [3, 1], "move": { "red": [32, 4] } },
+    { "takes": 3, "move": { "low": [24, 0], "red": [32, 0] } },
+    { "takes": 6, "eyes": [3, -1], "arms": [0, 7], "move": { "blue": [16, 20] } },
+    { "takes": 4, "arms": [0, 4], "move": { "blue": [32, 28, 4] } },
+    { "takes": 4, "pace": "faster", "arms": [0, 0], "eyes": [3, 1], "move": { "blue": [32, 4] } },
+    { "takes": 4, "move": { "full": [24, 0], "blue": [32, 0] } },
+    { "takes": 7, "lean": 1, "move": { "red": "away", "blue": "away" } },
+    { "takes": 4, "lean": 0, "jump": 3, "eyes": [3, -2], "move": { "puff": [28, 24] } },
+    { "takes": 8, "jump": 0, "pace": "even", "look": "shut", "move": { "puff": [28, 32] } },
+    { "takes": 3, "move": { "puff": [28, 48] } },
+    { "takes": 16, "look": "happy", "arms": [4, 4] },
+    { "takes": 8, "look": "open", "walk": 0, "arms": [0, 0], "eyes": [0, 0], "move": { "low": "away", "full": "away", "glass": "away" } }
+  ]
+}

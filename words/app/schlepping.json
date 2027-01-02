@@ -1,0 +1,68 @@
+{
+  "name": "Drags a stuffed suitcase",
+  "when": "waiting",
+  "things": {
+    "sock": { "behind": true, "picture": [
+      "uuuu....",
+      "uuuu....",
+      "YYYY....",
+      "YYYY....",
+      "uuuu....",
+      "uuuuuuu.",
+      "uuuuuuuu",
+      "uuuuuuuu"
+    ] },
+    "shut": { "picture": [
+      "..qqqqqqqqqqqqq.....",
+      "qqqqqqqqqqqqqqqqq...",
+      "ooqqqqqqqqqqqqqooyyy",
+      "ooqqqqqqqqqqqqqooyyy",
+      "ccccccYYYYYvvvvvv...",
+      "ccccccYYYYYvvvvvv...",
+      "qqcccqqYYqqqqvvvq...",
+      "qqqccqqYYqqqqqvvq...",
+      "qqqqqqqqqqqqqqqqq...",
+      "qqqqqqqqqqqqqqqqq...",
+      "ooqqqqqqqqqqqqqoo...",
+      "ooqqqqqqqqqqqqqoo..."
+    ] },
+    "open": { "comes": "grows", "picture": [
+      "ooq.................",
+      "ooq.................",
+      "qqq...cccc..........",
+      "qqq..cccccc.YYY.....",
+      "qqq.cccccccYYYYY....",
+      "qqq.ccccvvvvYYYY....",
+      "ooqcccvvvvvvvYYYY...",
+      "ooqvvvvvvvvvvvYYY...",
+      "qqqqqqqqqqqqqqqqq...",
+      "qqqqqqqqqqqqqqqqq...",
+      "qqqqqqqqqqqqqqqqq...",
+      "qqqqqqqqqqqqqqqqq...",
+      "ooqqqqqqqqqqqqqoo...",
+      "ooqqqqqqqqqqqqqoo..."
+    ] }
+  },
+  "steps": [
+    { "takes": 7, "eyes": [-3, 1], "move": { "shut": [-23, 0] } },
+    { "takes": 5, "eyes": [2, 0], "lean": 2, "feet": [0, 0, 2, 0] },
+    { "takes": 5, "walk": 4, "lean": 0, "dip": 1, "feet": [0, 0, 0, 0], "move": { "shut": [-19, 0] } },
+    { "takes": 5, "lean": 2, "dip": 0, "feet": [0, 0, 2, 0] },
+    { "takes": 5, "walk": 8, "lean": 0, "dip": 1, "feet": [0, 0, 0, 0], "move": { "shut": [-15, 0] } },
+    { "takes": 5, "lean": 2, "dip": 0, "feet": [0, 0, 2, 0] },
+    { "takes": 5, "walk": 12, "lean": 0, "dip": 1, "feet": [0, 0, 0, 0], "move": { "shut": [-11, 0] } },
+    { "takes": 6, "dip": 0, "move": { "sock": [-6, 1] } },
+    { "takes": 3, "eyes": [-3, 0], "move": { "open": [-11, 0] } },
+    { "takes": 2, "move": { "shut": "away" } },
+    { "takes": 8, "eyes": [0, -3], "move": { "sock": [20, 20, 16] } },
+    { "takes": 3, "dip": 2, "move": { "sock": [20, 18] } },
+    { "takes": 4, "dip": 0, "move": { "sock": [20, 20] } },
+    { "takes": 6, "eyes": [-3, 1] },
+    { "takes": 4, "eyes": [0, 0] },
+    { "takes": 8, "look": "happy" },
+    { "takes": 7, "look": "open", "eyes": [-3, 0], "move": { "sock": [-6, 1, 12] } },
+    { "takes": 4, "eyes": [0, 0], "move": { "sock": "away" } },
+    { "takes": 6, "walk": 6, "feet": [0, 2, 0, 2], "move": { "open": "away" } },
+    { "takes": 5, "walk": 0, "feet": [0, 0, 0, 0] }
+  ]
+}

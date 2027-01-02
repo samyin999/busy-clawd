@@ -1,0 +1,22 @@
+{
+  "name": "Skips among the flowers",
+  "when": "waiting",
+  "things": {
+    "pink": { "comes": "grows", "behind": true, "picture": ["..cc..", "cccccc", "ccoocc", "..cc..", "gggg..", "..gg.."] },
+    "violet": { "comes": "grows", "behind": true, "picture": ["..vv..", "vvvvvv", "vvoovv", "..vv..", "..gggg", "..gg.."] }
+  },
+  "steps": [
+    { "takes": 7, "eyes": [3, 0], "move": { "pink": [36, 0] } },
+    { "takes": 7, "eyes": [-3, 0], "move": { "violet": [-24, 0] } },
+    { "takes": 5, "eyes": [0, 0], "dip": 2 },
+    { "repeat": 2, "steps": [
+      { "takes": 5, "look": "happy", "dip": 0, "jump": 8, "walk": 4, "lean": 2, "arms": [7, 1], "feet": [0, 3, 0, 3] },
+      { "takes": 5, "jump": 8, "walk": 8, "lean": -2, "arms": [1, 7], "feet": [3, 0, 3, 0] },
+      { "takes": 5, "jump": 8, "walk": 0, "lean": -2, "arms": [7, 1], "feet": [0, 3, 0, 3] },
+      { "takes": 5, "jump": 8, "walk": -8, "lean": 2, "arms": [1, 7], "feet": [3, 0, 3, 0] }
+    ] },
+    { "takes": 5, "jump": 8, "walk": 0, "lean": 0, "arms": [0, 0], "feet": [0, 0, 0, 0] },
+    { "takes": 16, "arms": [5, 5] },
+    { "takes": 7, "look": "open", "arms": [0, 0], "move": { "pink": "away", "violet": "away" } }
+  ]
+}

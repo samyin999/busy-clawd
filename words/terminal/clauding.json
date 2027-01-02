@@ -1,0 +1,31 @@
+{
+  "name": "Meets another Clawd",
+  "when": "waiting",
+  "colors": { "x": "#d97757", "i": "#191918" },
+  "things": {
+    "twin": { "picture": ["..xxxxxxxxxxxx..", "..xixxxxxixxxx..", "xxxxxxxxxxxxxxxx", "..xxxxxxxxxxxx..", "..x.x.....x.x..."] },
+    "hand": { "comes": "grows", "picture": ["xx", "xx"] }
+  },
+  "steps": [
+    { "takes": 6, "walk": -12, "feet": [2, 0, 2, 0], "eyes": [3, 0] },
+    { "takes": 2, "feet": [0, 0, 0, 0] },
+    { "takes": 8, "move": { "twin": [18, 0] } },
+    { "takes": 7, "eyes": [3, 0] },
+    { "takes": 4, "arms": [0, 8] },
+    { "takes": 4, "arms": [0, 3] },
+    { "takes": 4, "arms": [0, 8] },
+    { "takes": 4, "arms": [0, 0] },
+    { "takes": 2, "move": { "hand": [18, 12] } },
+    { "takes": 4 },
+    { "takes": 2, "move": { "hand": "away" } },
+    { "takes": 3 },
+    { "takes": 2, "move": { "hand": [18, 12] } },
+    { "takes": 6, "look": "happy" },
+    { "takes": 4, "arms": [0, 8] },
+    { "takes": 16 },
+    { "takes": 2, "arms": [0, 0], "move": { "hand": "away" } },
+    { "takes": 7, "look": "open", "move": { "twin": "away" } },
+    { "takes": 6, "walk": 0, "feet": [2, 0, 2, 0], "eyes": [0, 0] },
+    { "takes": 2, "feet": [0, 0, 0, 0] }
+  ]
+}

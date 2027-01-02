@@ -1,0 +1,26 @@
+{
+  "name": "Presses an odd gadget",
+  "when": "waiting",
+  "colors": { "1": "#7a62c4", "2": "#5a459c" },
+  "things": {
+    "flag": { "picture": ["ll.........", "llGGGG.....", "llGGGGGGG..", "llGGGGGGGGG", "llGGGGGGGGG", "llGGGGGGG..", "llGGGG.....", "ll.........", "ll.........", "ll.........", "ll........."] },
+    "button": { "picture": ["YYYY", "YYYY", "YYYY", "YYYY", "YYYY", "YYYY", "YYYY", "YYYY", "YYYY", "YYYY", "YYYY"] },
+    "gadget": { "picture": [".11111111111111...", "1111111111111111..", "111111111qqqq111..", "11111111qqqqqq11ll", "11ww1111qqwwqq11ll", "11ww1111qqwwqq11..", "11111111qqqqqq11ll", "111111111qqqq111ll", "1111111111111111..", "2222222222222222..", "2222222222222222.."] }
+  },
+  "steps": [
+    { "takes": 8, "eyes": [3, 2], "move": { "gadget": [30, 0], "button": [32, 2], "flag": [35, 0] } },
+    { "takes": 6, "eyes": [3, 0], "lean": 2 },
+    { "takes": 6, "eyes": [1, 1], "lean": -1 },
+    { "takes": 4, "eyes": [0, -1], "lean": 0, "dip": -1, "arms": [5, 5] },
+    { "takes": 5 },
+    { "takes": 4, "arms": [0, 0], "dip": 0, "eyes": [3, 0] },
+    { "takes": 5, "walk": 5, "arms": [0, 6] },
+    { "takes": 4 },
+    { "takes": 3, "arms": [0, 3], "move": { "button": [32, 0] } },
+    { "takes": 3, "arms": [0, 6], "move": { "button": [32, 2], "flag": [35, 10] } },
+    { "takes": 4, "walk": 0, "arms": [0, 0], "eyes": [2, -2], "mouth": 2 },
+    { "takes": 6, "mouth": 0 },
+    { "takes": 4, "eyes": [1, 0] },
+    { "takes": 11, "look": "happy" }
+  ]
+}

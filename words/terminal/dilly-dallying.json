@@ -1,0 +1,27 @@
+{
+  "name": "Picks a flower's petals",
+  "when": "waiting",
+  "things": {
+    "stem": { "picture": ["....oooo....", "....oooo....", ".....gg.....", ".....gg.....", ".....gg.gg..", ".....gggg...", ".....gg.....", ".....gg....."] },
+    "left": { "comes": "grows", "picture": ["cccc", "cccc"] },
+    "right": { "comes": "grows", "picture": ["cccc", "cccc"] },
+    "top": { "comes": "grows", "picture": [".cc.", "cccc"] },
+    "low": { "comes": "grows", "picture": ["cccc", ".cc."] }
+  },
+  "steps": [
+    { "takes": 8, "walk": -12, "eyes": [3, 0], "move": { "stem": [20, 0] } },
+    { "takes": 5, "eyes": [3, -2], "move": { "left": [20, 24], "right": [36, 24], "top": [28, 32], "low": [28, 16] } },
+    { "takes": 7 },
+    { "takes": 4, "lean": 2, "arms": [0, 9] },
+    { "takes": 9, "lean": 0, "arms": [0, 0], "eyes": [3, 2], "move": { "left": [20, 0] } },
+    { "takes": 6, "eyes": [0, -3] },
+    { "takes": 4, "lean": 2, "arms": [0, 9], "eyes": [3, -2] },
+    { "takes": 9, "lean": 0, "arms": [0, 0], "eyes": [3, 2], "move": { "right": [36, 0] } },
+    { "takes": 6, "eyes": [0, -3] },
+    { "takes": 4, "lean": 2, "arms": [0, 9], "eyes": [3, -2] },
+    { "takes": 10, "lean": 0, "arms": [0, 0], "eyes": [3, 2], "move": { "top": [40, 0] } },
+    { "takes": 13, "look": "happy" },
+    { "takes": 3, "look": "open", "eyes": [3, 0], "move": { "low": "away" } },
+    { "takes": 9, "walk": 0, "look": "open", "eyes": [0, 0], "move": { "stem": "away", "left": "away", "top": "away", "right": "away" } }
+  ]
+}

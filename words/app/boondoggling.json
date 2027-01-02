@@ -1,0 +1,33 @@
+{
+  "name": "Plaits a very long lanyard",
+  "when": "waiting",
+  "things": {
+    "strandU": { "picture": ["uu", "uu", "uu", "uu", "uu", "uu"] },
+    "strandO": { "picture": ["oo", "oo", "oo", "oo", "oo", "oo"] },
+    "first": { "picture": ["uuuu..", "uuuuoo", "uuoooo", "..oooo", "uuoooo", "uuuuoo", "..oo..", ".uuoo."] },
+    "plaitA": { "comes": "grows", "picture": ["uuuu..", "uuuuoo", "uuoooo", "..oooo", "uuoooo", "uuuuoo"] },
+    "plaitB": { "comes": "grows", "picture": ["uuuu..", "uuuuoo", "uuoooo", "..oooo", "uuoooo", "uuuuoo"] },
+    "plaitC": { "comes": "grows", "picture": ["uuuu..", "uuuuoo", "uuoooo", "..oooo", "uuoooo", "uuuuoo"] }
+  },
+  "steps": [
+    { "takes": 8, "eyes": [3, 1], "move": { "first": [28, 0], "strandU": [28, 8], "strandO": [32, 8] } },
+    { "takes": 4, "arms": [2, 2], "move": { "strandU": [32, 8], "strandO": [28, 8] } },
+    { "takes": 4, "arms": [0, 0], "move": { "strandU": [28, 8], "strandO": [32, 8] } },
+    { "takes": 6, "arms": [2, 5], "eyes": [3, 0], "move": { "strandU": [32, 14], "strandO": [28, 14], "plaitA": [28, 8] } },
+    { "takes": 4, "arms": [0, 4], "move": { "strandU": [28, 14], "strandO": [32, 14] } },
+    { "takes": 4, "arms": [2, 5], "move": { "strandU": [32, 14], "strandO": [28, 14] } },
+    { "takes": 6, "arms": [0, 8], "eyes": [3, -1], "move": { "strandU": [28, 20], "strandO": [32, 20], "plaitB": [28, 14] } },
+    { "takes": 4, "arms": [2, 7], "move": { "strandU": [32, 20], "strandO": [28, 20] } },
+    { "takes": 4, "arms": [0, 8], "move": { "strandU": [28, 20], "strandO": [32, 20] } },
+    { "takes": 6, "arms": [2, 9], "eyes": [3, -2], "move": { "strandU": [32, 26], "strandO": [28, 26], "plaitC": [28, 20] } },
+    { "takes": 5, "arms": [0, 9], "eyes": [0, 0] },
+    { "takes": 9, "look": "happy" },
+    { "takes": 4, "look": "open", "eyes": [3, -2], "arms": [0, 5] },
+    { "takes": 3, "pace": "even", "eyes": [3, -1], "move": { "plaitC": "away", "strandU": [28, 20], "strandO": [32, 20] } },
+    { "takes": 3, "pace": "even", "eyes": [3, 0], "arms": [0, 2], "move": { "plaitB": "away", "strandU": [32, 14], "strandO": [28, 14] } },
+    { "takes": 3, "pace": "even", "eyes": [3, 1], "arms": [0, 0], "move": { "plaitA": "away", "strandU": [28, 8], "strandO": [32, 8] } },
+    { "takes": 4, "eyes": [3, 2], "move": { "first": "away", "strandU": "away", "strandO": "away" } },
+    { "takes": 5, "eyes": [0, 0] },
+    { "takes": 4, "look": "shut" }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "name": "Jumps to light speed",
+  "when": "waiting",
+  "things": {
+    "stars": {"comes": "above", "behind": true, "picture": ["........................................", "..............vv........................", "..............vv...............bb.......", "oo.............................bb.......", "oo......................................", "........................................", "........................................", "....................bb................vv", ".......bb...........bb................vv", ".......bb...............................", "..........................oo............", "..........................oo............"]},
+    "rayA": {"comes": "grows", "behind": true, "picture": ["bb", "bb", "bb", "bb", "bb", "bb", "bb", "bb", "bb", "bb", "bb", "bb"]},
+    "rayB": {"comes": "grows", "behind": true, "picture": ["....oo", "....oo", "....oo", "..oooo", "..oooo", "..oo..", "..oo..", "oooo..", "oooo..", "oo....", "oo....", "oo...."]},
+    "rayC": {"comes": "grows", "behind": true, "picture": ["........bbbb", "........bbbb", "......bbbb..", "......bbbb..", "....bbbb....", "....bbbb....", "..bbbb......", "..bbbb......", "bbbb........", "bbbb........"]},
+    "rayD": {"comes": "grows", "behind": true, "picture": ["........vvvvvv", "........vvvvvv", "....vvvvvv....", "....vvvvvv....", "vvvvvv........", "vvvvvv........"]},
+    "rayE": {"comes": "grows", "behind": true, "picture": ["vv....", "vv....", "vv....", "vvvv..", "vvvv..", "..vv..", "..vv..", "..vvvv", "..vvvv", "....vv", "....vv", "....vv"]},
+    "rayF": {"comes": "grows", "behind": true, "picture": ["bbbb........", "bbbb........", "..bbbb......", "..bbbb......", "....bbbb....", "....bbbb....", "......bbbb..", "......bbbb..", "........bbbb", "........bbbb"]},
+    "rayG": {"comes": "grows", "behind": true, "picture": ["oooooo........", "oooooo........", "....oooooo....", "....oooooo....", "........oooooo", "........oooooo"]}
+  },
+  "steps": [
+    {"takes": 10, "eyes": [0, -2], "move": {"stars": [-8, 26]}},
+    {"takes": 7, "eyes": [-2, -2]},
+    {"takes": 6, "eyes": [1, -2]},
+    {"takes": 6, "lean": 2, "dip": 2},
+    {"takes": 5, "pace": "faster", "lean": -2, "dip": -1, "arms": [5, 5], "eyes": [0, -2], "mouth": 3, "move": {"stars": "away", "rayA": [11, 24], "rayB": [20, 24], "rayC": [30, 20], "rayD": [30, 13], "rayE": [-2, 24], "rayF": [-18, 20], "rayG": [-20, 13]}},
+    {"takes": 24, "pace": "even", "lean": -3, "arms": [7, 7], "mouth": 4, "move": {"rayA": [11, 34], "rayB": [25, 34], "rayC": [36, 26], "rayD": [35, 15], "rayE": [-7, 34], "rayF": [-24, 26], "rayG": [-24, 15]}},
+    {"takes": 5, "lean": 2, "dip": 2, "arms": [0, 0], "mouth": 2, "move": {"rayA": "away", "rayB": "away", "rayC": "away", "rayD": "away", "rayE": "away", "rayF": "away", "rayG": "away"}},
+    {"takes": 8, "lean": 0, "dip": 0, "mouth": 0, "move": {"stars": [-8, 26]}},
+    {"takes": 5, "eyes": [0, 0]},
+    {"takes": 11, "look": "happy", "dip": -1},
+    {"takes": 7, "dip": 0, "move": {"stars": "away"}}
+  ]
+}

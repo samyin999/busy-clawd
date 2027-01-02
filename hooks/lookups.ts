@@ -9,7 +9,7 @@ import { learn, mindNow, report, startOver, tell } from './head'
 import { lookAtPicked } from './settings'
 import { isUnplaced } from './team'
 import type { Listed } from './team'
-import { terminal } from './terminal'
+import { isOfText } from './terminal'
 import { chooseAgain, countWait, isOutdated, isTime, lookAtUsage, spentNow, waitsFor } from './usage'
 
 /**
@@ -52,7 +52,7 @@ export async function sent($: EngineInterface, to?: string): Promise<void> {
 // ---- Usage ----
 
 /** Whether two more could stand beside him for a while: nobody else does, nor anything he left on. In a terminal nobody could make out what they drink. */
-const isRoomForTwo = (): boolean => !terminal.isHere && mindNow().team.working.length === 0 && mindNow().aside.running.length === 0
+const isRoomForTwo = (): boolean => !isOfText() && mindNow().team.working.length === 0 && mindNow().aside.running.length === 0
 /** Sees whether there is any usage, and tells him if that is news. */
 export async function checkUsage($: EngineInterface): Promise<void> {
   if (await lookAtUsage($, () => mindNow().isInTurn, isRoomForTwo())) report($, { is: 'usage', spent: spentNow() })

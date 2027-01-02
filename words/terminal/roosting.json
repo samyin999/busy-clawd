@@ -1,0 +1,20 @@
+{
+  "name": "Naps on a branch with a bird",
+  "when": "waiting",
+  "colors": { "l": "#4f9f45", "B": "#9a6a3c", "s": "#3f97c9" },
+  "things": {
+    "tree": { "behind": true, "picture": ["..llll..............", "llllllll............", "llllllll............", "llllllll............", "..BBBB..............", "..BBBB..............", "..BBBBBBBBBBBBBBBBBB", "..BBBBBBBBBBBBBBBBBB"] },
+    "branch": { "behind": true, "picture": ["BBBBBBBBBBBBBBBBBB", "BBBBBBBBBBBBBBBB.."] },
+    "bird": { "comes": "above", "picture": ["..ssss..", "..ssskoo", "ssssee..", "ssssee.."] }
+  },
+  "steps": [
+    { "takes": 7, "eyes": [0, 3], "dip": -3, "feet": [3, 3, 3, 3], "move": { "tree": [-24, 0], "branch": [12, 0] } },
+    { "takes": 8, "eyes": [3, -3] },
+    { "takes": 9, "eyes": [3, 0], "move": { "bird": [32, 8] } },
+    { "takes": 7, "eyes": [3, 0] },
+    { "takes": 7, "look": "happy" },
+    { "takes": 30, "look": "shut" },
+    { "takes": 7, "look": "open", "eyes": [3, -1], "move": { "bird": "away" } },
+    { "takes": 7, "dip": 0, "feet": [0, 0, 0, 0], "eyes": [0, 0], "move": { "tree": "away", "branch": "away" } }
+  ]
+}

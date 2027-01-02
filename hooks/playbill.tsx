@@ -14,7 +14,7 @@ import { asItCame, isTicked, tick, tickedOf, tickNone, tickOnly } from './repert
 import type { Chosen, Turn } from './repertoire'
 import type { Finds } from './search'
 import { asYours } from './stall'
-import { terminal } from './terminal'
+import { isOfText } from './terminal'
 
 /**
  * The Animations side of his wardrobe: everything he can do, by the kind of moment it is for, with a tick beside each. What there
@@ -58,7 +58,7 @@ export const amongFolds = (folds: Playbill, finds: Finds, goTo: (kind: string) =
   return { folds: found, more }
 }
 /** What it is called here. In a terminal it says so of one that he only does in the app. */
-const nameHere = ({ id, name, isInApp }: Turn): string => (isInApp === true && terminal.isHere ? `${name} (in the app)` : asYours(id, name))
+const nameHere = ({ id, name, isInApp }: Turn): string => (isInApp === true && isOfText() ? `${name} (in the app)` : asYours(id, name))
 function foldOf($: EngineInterface, shelf: Shelf, chosen: Chosen, isOpen: boolean, turnOver: (kind: string) => Promise<unknown>): Omit<Fold, 'moves'> {
   const { kind } = shelf
   const { id, title, when, turns } = kind

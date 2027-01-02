@@ -1,0 +1,25 @@
+{
+  "name": "Reads a very big newspaper",
+  "when": "waiting",
+  "things": {
+    "left": { "picture": ["yyyyyyyyyyyyyyyyyyyy", "yppppppppppppppppppy", "ypKKKKKKKKKKKKKKKKpy", "ypKKKKKKKKKKKKKKKKpy", "yppppppppppppppppppy", "ypyyyyyyyppyyyyyyypy", "ypyyyyyyyppyyyyyyypy", "yppppppppppppppppppy", "ypyyyyyyyppyyyyyyypy", "ypyyyyyyyppyyyyyyypy", "yppppppppppppppppppy", "yyyyyyyyyyyyyyyyyyyy"] },
+    "right": { "picture": ["yyyyyyyyyyyyyyyyyyyy", "yppppppppppppppppppy", "ypuuuuuuuuppyyyyyypy", "ypuuuuuuuuppyyyyyypy", "ypuuuuuuuupppppppppy", "ypuuuuuuuuppyyyyyypy", "ypuuuuuuuuppyyyyyypy", "yppppppppppppppppppy", "ypyyyyyyyyyyyyyyyypy", "ypyyyyyyyyyyyyyyyypy", "yppppppppppppppppppy", "yyyyyyyyyyyyyyyyyyyy"] }
+  },
+  "steps": [
+    { "takes": 8, "eyes": [0, 1], "move": { "left": [2, 0], "right": [2, 0] } },
+    { "takes": 4 },
+    { "takes": 8, "arms": [3, 3], "move": { "left": [-8, 0], "right": [12, 0] } },
+    { "takes": 5, "eyes": [-3, 0] },
+    { "takes": 10, "eyes": [3, 0] },
+    { "takes": 4, "eyes": [-3, 1] },
+    { "takes": 10, "eyes": [3, 1] },
+    { "takes": 5, "eyes": [0, 0] },
+    { "takes": 6, "arms": [7, 7], "move": { "left": [-8, 5], "right": [12, 5] } },
+    { "takes": 8 },
+    { "takes": 6, "arms": [3, 3], "move": { "left": [-8, 0], "right": [12, 0] } },
+    { "takes": 4 },
+    { "takes": 11, "look": "happy" },
+    { "takes": 6, "arms": [0, 0], "move": { "left": [2, 0], "right": [2, 0] } },
+    { "takes": 6, "look": "open", "move": { "left": "away", "right": "away" } }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "name": "Swoops like the bird",
+  "when": "waiting",
+  "colors": { "s": "#4a7fe0", "D": "#86aef5" },
+  "things": {
+    "bird": { "comes": "above", "picture": ["....DD........", "....DDDD......", "ss..DDDDssss..", "ssssDDDDssksoo", "..ssssssssss..", "....hhhhhh...."] }
+  },
+  "steps": [
+    { "takes": 7, "eyes": [-3, -3], "move": { "bird": [-24, 24] } },
+    { "takes": 7 },
+    { "takes": 5, "pace": "faster", "eyes": [0, -3], "dip": 4, "move": { "bird": [0, 16] } },
+    { "takes": 4, "pace": "even" },
+    { "takes": 6, "pace": "slower", "eyes": [3, -3], "move": { "bird": [20, 24] } },
+    { "takes": 6, "dip": 0 },
+    { "takes": 6, "move": { "bird": "away" } },
+    { "takes": 6, "eyes": [0, 0], "walk": -12, "feet": [2, 0, 2, 0] },
+    { "takes": 3, "feet": [0, 0, 0, 0], "dip": 2 },
+    { "takes": 11, "pace": "even", "look": "happy", "dip": 0, "walk": 12, "jump": 12, "arms": [7, 7], "feet": [3, 3, 3, 3] },
+    { "takes": 3, "dip": 2, "feet": [0, 0, 0, 0] },
+    { "takes": 9, "dip": 0, "arms": [5, 5] },
+    { "takes": 7, "look": "open", "walk": 0, "arms": [0, 0], "feet": [0, 2, 0, 2] },
+    { "takes": 3, "feet": [0, 0, 0, 0] }
+  ]
+}

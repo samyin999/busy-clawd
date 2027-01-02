@@ -1,0 +1,23 @@
+{
+  "name": "Becomes a burger",
+  "when": "waiting",
+  "colors": { "b": "#d9982b", "l": "#62b96c" },
+  "things": {
+    "bottom": { "picture": ["bbbbbbbbbbbbbbbb"] },
+    "leaf": { "comes": "above", "onHead": true, "picture": ["llllllllllllllll"] },
+    "top": { "comes": "above", "onHead": true, "picture": ["..bbbbbbbbbbbb..", "bbbbbbbbbbbbbbbb"] }
+  },
+  "steps": [
+    { "takes": 8, "eyes": [0, 2], "move": { "bottom": [-4, 0] } },
+    { "takes": 6, "eyes": [0, -3], "arms": [0, 0] },
+    { "takes": 10, "pace": "faster", "move": { "leaf": [-4, 0] } },
+    { "takes": 3, "dip": 1, "look": "shut" },
+    { "takes": 4, "dip": 0, "look": "open", "eyes": [0, -3] },
+    { "takes": 10, "pace": "faster", "move": { "top": [-4, 4] } },
+    { "takes": 3, "dip": 1, "look": "shut" },
+    { "takes": 4, "dip": 0, "look": "happy" },
+    { "takes": 22, "look": "happy" },
+    { "takes": 8, "look": "open", "eyes": [0, -2], "move": { "top": "away", "leaf": "away" } },
+    { "takes": 6, "eyes": [0, 0], "move": { "bottom": "away" } }
+  ]
+}

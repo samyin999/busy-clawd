@@ -1,0 +1,33 @@
+{
+  "name": "Goes down a cave on a rope",
+  "when": "waiting",
+  "colors": { "s": "#75839a", "S": "#55617a" },
+  "things": {
+    "rope": { "comes": "above", "behind": true, "picture": ["tt", "tt", "tt", "tt", "tt", "tt", "tt", "tt", "tt", "tt", "tt", "tt", "tt", "tt", "tt", "tt", "tt", "tt", "tt", "tt", "tt", "tt", "tt", "tt", "tt", "tt", "tt", "tt", "tt", "tt", "tt", "tt", "tt", "tt", "tt", "tt"] },
+    "beam": { "onHead": true, "comes": "grows", "picture": ["YYY........", "YYYYYYY....", "YYYYYYYYYYY", "YYYYYYYYYYY", "YYYYYYYYYYY", "YYYYYYYYYYY", "YYYYYYY....", "YYY........"] },
+    "bat": { "comes": "above", "picture": ["vv...v.v...vv", "vvvv.vvv.vvvv", "vvvvvYvYvvvvv", "vvvvvvvvvvvvv", "v..vvvvvvv..v", "....v...v...."] },
+    "L1": { "picture": ["GGGGGGGGGGGGGGG", "GGGGGGGGGGGGGGG", "GGGGssssGGGGsss", "sssssssssssssss", "sssssssssssssss", "sssssssssssssss", "sssssssssssss..", "sssssssssssss..", "sssSSSSssssss..", "sssSSSSssssss..", "sssssssssssss..", "sssssssssssss..", "sssssssssssss..", "sssssssssssssss", "sssssssssssssss", "sssssssssssssss", "sssssssssssssss", "sssssssssssssss", "sssssssSSSSssss", "sssssssSSSSssss", "sssssssssssssss", "sssssssssssss..", "sssssssssssss..", "sssssssssssss..", "sssssssssssss..", "sssssssssssss..", "sssssssssssss..", "sssssssssssss..", "sssSSSSssssss..", "sssSSSSsssssss.", "ssssssssssssss.", "ssssssssssssss.", "ssssssssssssss.", "ssssssssssssss.", "ssssssssssssss.", "ssssssssssssss."] },
+    "R1": { "picture": ["GGGGGGGGGGGGGGG", "GGGGGGGGGGGGGGG", "sssGGGGssssGGGG", "sssssssssssssss", "sssssssssssssss", "sssssssssssssss", "..sssssssssssss", "..sssssssssssss", "..ssssssSSSSsss", "..ssssssSSSSsss", "..sssssssssssss", "..sssssssssssss", "..sssssssssssss", "sssssssssssssss", "sssssssssssssss", "sssssssssssssss", "sssssssssssssss", "sssssssssssssss", "ssssSSSSsssssss", "ssssSSSSsssssss", "sssssssssssssss", "..sssssssssssss", "..sssssssssssss", "..sssssssssssss", "..sssssssssssss", "..sssssssssssss", "..sssssssssssss", "..sssssssssssss", "..ssssssSSSSsss", ".sssssssSSSSsss", ".ssssssssssssss", ".ssssssssssssss", ".ssssssssssssss", ".ssssssssssssss", ".ssssssssssssss", ".ssssssssssssss"] },
+    "L2": { "picture": ["ssssssssssssss.", "ssssssssssssss.", "ssssssssssssss.", "ssssssssssssss.", "ssssssssssssss.", "ssssssSSSSsss..", "ssssssSSSSsss..", "sssssssssssss..", "sssssssssssss..", "sssssssssssss..", "sssssssssssss..", "sssssssssssss..", "sssssssssssss..", "sssssssssssssss", "sssssssssssssss", "sssssssssssssss", "sssSSSSssssssss", "sssSSSSssssssss", "sssssssssssssss", "sssssssssssssss", "sssssssssssssss", "sssssssssssssss", "sssssssssssss..", "sssssssssssss..", "sssssssssssss..", "sssssssssssss..", "sssssssssssss..", "sssssssSSSSss..", "sssssssSSSSss..", "sssssssssssssss", "sssssssssssssss", "sssssssssssssss", "sssssssssssssss", "sssssssssssssss", "sssssssssssssss", "sssssssssssssss"] },
+    "R2": { "picture": [".ssssssssssssss", ".ssssssssssssss", ".ssssssssssssss", ".ssssssssssssss", ".ssssssssssssss", "..sssSSSSssssss", "..sssSSSSssssss", "..sssssssssssss", "..sssssssssssss", "..sssssssssssss", "..sssssssssssss", "..sssssssssssss", "..sssssssssssss", "sssssssssssssss", "sssssssssssssss", "sssssssssssssss", "ssssssssSSSSsss", "ssssssssSSSSsss", "sssssssssssssss", "sssssssssssssss", "sssssssssssssss", "sssssssssssssss", "..sssssssssssss", "..sssssssssssss", "..sssssssssssss", "..sssssssssssss", "..sssssssssssss", "..ssSSSSsssssss", "..ssSSSSsssssss", "sssssssssssssss", "sssssssssssssss", "sssssssssssssss", "sssssssssssssss", "sssssssssssssss", "sssssssssssssss", "sssssssssssssss"] },
+    "helmet": { "onHead": true, "comes": "above", "picture": [".......uuuuuuuu.......", ".....uuuuuuuuuuuu.....", "YYKK.uuuuuuuuuuuu.....", "YYKKuuuuuuuuuuuuuu....", "YYKKuuuuuuuuuuuuuu....", "YYKKuuuuuuuuuuuuuu....", "..uuuuuuuuuuuuuuuuuu..", "..uuuuuuuuuuuuuuuuuu.."] }
+  },
+  "steps": [
+    { "takes": 7, "eyes": [0, -3], "move": { "helmet": [1, 0] } },
+    { "takes": 6, "eyes": [3, -2], "move": { "rope": [26, 12] } },
+    { "takes": 4, "arms": [0, 9], "eyes": [1, 3] },
+    { "takes": 4, "dip": -3, "feet": [3, 3, 3, 3], "move": { "beam": [-10, 1] } },
+    { "takes": 11, "pace": "even", "arms": [0, 6], "eyes": [-2, 3], "move": { "L1": [-24, 0], "R1": [35, 0] } },
+    { "takes": 11, "pace": "even", "arms": [0, 9], "move": { "L1": [-24, 36], "R1": [35, 36], "L2": [-24, 0], "R2": [35, 0] } },
+    { "takes": 4, "dip": 0, "feet": [0, 0, 0, 0], "arms": [0, 7] },
+    { "takes": 6, "eyes": [-3, -2], "move": { "bat": [-24, 24] } },
+    { "takes": 6, "eyes": [-1, -3], "dip": 3, "move": { "bat": [-6, 26] } },
+    { "takes": 6, "eyes": [1, -3], "move": { "bat": [12, 32] } },
+    { "takes": 5, "pace": "faster", "move": { "bat": [18, 48] } },
+    { "takes": 4, "eyes": [0, 0], "dip": 4, "move": { "bat": "away" } },
+    { "takes": 6, "pace": "even", "eyes": [0, -3], "dip": -3, "feet": [3, 3, 3, 3], "arms": [0, 9], "move": { "L1": [-24, 0], "R1": [35, 0], "L2": "away", "R2": "away" } },
+    { "takes": 6, "pace": "even", "move": { "L1": "away", "R1": "away" } },
+    { "takes": 4, "dip": 1, "feet": [0, 0, 0, 0], "eyes": [0, 0] },
+    { "takes": 8, "look": "happy", "dip": 0, "arms": [0, 0], "move": { "rope": "away", "beam": "away" } }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "name": "Boops a floating button",
+  "when": "waiting",
+  "things": {
+    "button": { "comes": "above", "picture": ["..bbbbbb..", "bbuubbuubb", "bbbbbbbbbb", "bbuubbuubb", "..bbbbbb.."] }
+  },
+  "steps": [
+    { "takes": 10, "eyes": [3, -2], "move": { "button": [28, 8] } },
+    { "takes": 9, "eyes": [3, 0] },
+    { "takes": 4, "lean": -2, "arms": [0, 2] },
+    { "takes": 2, "pace": "faster", "lean": 2, "arms": [0, 5] },
+    { "takes": 5, "pace": "slower", "eyes": [3, -3], "move": { "button": [28, 24] } },
+    { "takes": 4, "lean": 0, "arms": [0, 0] },
+    { "takes": 10, "eyes": [3, 0], "move": { "button": [28, 8] } },
+    { "takes": 4, "lean": -2, "arms": [0, 2] },
+    { "takes": 2, "pace": "faster", "lean": 2, "arms": [0, 5] },
+    { "takes": 5, "pace": "slower", "eyes": [3, -3], "look": "happy", "move": { "button": [28, 24] } },
+    { "takes": 14, "lean": 0, "arms": [4, 4] },
+    { "takes": 7, "look": "open", "arms": [0, 0], "eyes": [0, 0], "move": { "button": "away" } }
+  ]
+}

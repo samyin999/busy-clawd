@@ -1,0 +1,27 @@
+{
+  "name": "A butterfly lands on him",
+  "when": "waiting",
+  "things": {
+    "folded": { "comes": "above", "picture": ["vv..vv", "vvoovv", "vvoovv", "vv..vv"] },
+    "wings": { "comes": "grows", "behind": true, "picture": ["vvvv......vvvv", "vvvvvv..vvvvvv", "vvccvvoovvccvv", "..vvvvoovvvv..", "..vvvv..vvvv.."] }
+  },
+  "steps": [
+    { "takes": 6, "eyes": [3, -2], "move": { "folded": [28, 16] } },
+    { "takes": 3, "move": { "wings": [20, 16] } },
+    { "takes": 5 },
+    { "takes": 3, "move": { "wings": "away" } },
+    { "takes": 5, "eyes": [2, -3], "move": { "folded": [20, 24] } },
+    { "takes": 3, "move": { "wings": [12, 24] } },
+    { "takes": 4 },
+    { "takes": 3, "move": { "wings": "away" } },
+    { "takes": 5, "eyes": [0, -3], "move": { "folded": [8, 20] } },
+    { "takes": 3, "look": "shut", "move": { "wings": [0, 20] } },
+    { "takes": 9, "look": "happy" },
+    { "takes": 3, "move": { "wings": "away" } },
+    { "takes": 3, "move": { "wings": [0, 20] } },
+    { "takes": 22 },
+    { "takes": 3, "look": "open", "eyes": [0, -3], "move": { "wings": "away" } },
+    { "takes": 6, "move": { "folded": "away" } },
+    { "takes": 4, "eyes": [0, 0] }
+  ]
+}

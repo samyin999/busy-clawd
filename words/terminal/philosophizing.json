@@ -1,0 +1,25 @@
+{
+  "name": "Lectures a marble bust",
+  "when": "waiting",
+  "colors": { "1": "#c9cdd6", "2": "#8a92a3", "3": "#2c3240", "4": "#5f687a", "o": "#e8a82e" },
+  "things": {
+    "bust": { "picture": ["....222222....", "..2222222222..", "..1131111311..", "..1111221111..", "..2222222222..", "....222222....", "11111111111111", "..4444444444.."] },
+    "lids": { "comes": "grows", "picture": ["1111111111"] },
+    "why": { "comes": "grows", "picture": ["oooooo", "oo..oo", "..oooo", "..oo..", "......", "..oo.."] }
+  },
+  "steps": [
+    { "takes": 8, "walk": -12, "eyes": [3, 0], "move": { "bust": [20, 0] } },
+    { "takes": 5, "arms": [0, 9] },
+    { "takes": 5, "move": { "why": [-4, 24] } },
+    { "repeat": 3, "steps": [
+      { "takes": 4, "lean": 1, "arms": [0, 5] },
+      { "takes": 4, "lean": 0, "arms": [0, 9] }
+    ] },
+    { "takes": 3, "move": { "lids": [24, 20] } },
+    { "takes": 7, "arms": [0, 4] },
+    { "takes": 18, "look": "happy", "arms": [0, 0] },
+    { "takes": 4, "look": "open", "move": { "lids": "away" } },
+    { "takes": 5, "move": { "why": "away" } },
+    { "takes": 7, "walk": 0, "eyes": [0, 0], "move": { "bust": "away" } }
+  ]
+}

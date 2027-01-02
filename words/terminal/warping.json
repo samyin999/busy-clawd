@@ -1,0 +1,26 @@
+{
+  "name": "Sends a ball through a warp",
+  "when": "waiting",
+  "colors": { "R": "#a06be8", "I": "#3c2a78", "B": "#f0b52a" },
+  "things": {
+    "right": { "behind": true, "comes": "grows", "picture": ["..RRRR..", "RRIIIIRR", "RRIIIIRR", "RRIIIIRR", "RRIIIIRR", "..RRRR.."] },
+    "left": { "behind": true, "comes": "grows", "picture": ["..RRRR..", "RRIIIIRR", "RRIIIIRR", "RRIIIIRR", "RRIIIIRR", "..RRRR.."] },
+    "ball": { "comes": "grows", "picture": [".BBBB.", "BBBBBB", ".BBBB."] },
+    "in": { "comes": "grows", "picture": ["BBBB", "BBBB"] }
+  },
+  "steps": [
+    { "takes": 7, "eyes": [3, 0], "move": { "right": [32, 0] } },
+    { "takes": 7, "eyes": [-3, 0], "move": { "left": [-24, 0] } },
+    { "takes": 5, "eyes": [0, -3], "arms": [5, 5], "move": { "ball": [6, 20] } },
+    { "takes": 7, "eyes": [2, -3] },
+    { "takes": 7, "eyes": [3, 0], "arms": [0, 7], "move": { "ball": [34, 8, 12] } },
+    { "takes": 2, "arms": [0, 0], "move": { "ball": "away", "in": [36, 8] } },
+    { "takes": 4, "move": { "in": "away" } },
+    { "takes": 7 },
+    { "takes": 5, "eyes": [-3, 0] },
+    { "takes": 5, "move": { "ball": [-22, 8] } },
+    { "takes": 7, "eyes": [0, -3], "arms": [5, 5], "move": { "ball": [6, 20, 12] } },
+    { "takes": 18, "look": "happy" },
+    { "takes": 7, "look": "open", "eyes": [0, 0], "arms": [0, 0], "move": { "ball": "away", "left": "away", "right": "away" } }
+  ]
+}

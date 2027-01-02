@@ -8,6 +8,8 @@ import { wornNow } from './closet'
 import type { Told } from './clawd'
 import { waitFor } from './clock'
 import { companyNow } from './company'
+import { crowdNow, wideIn } from './crowd'
+import type { Wide } from './crowd'
 import { dialsNow } from './dialled'
 import { sizeOf } from './dials'
 import { editorNow } from './editor'
@@ -20,6 +22,7 @@ import { seeWhatHeDoes } from './lookups'
 import { movementNow } from './movement'
 import { ownFor } from './own'
 import { LOWER, rowsFor } from './perch'
+import { nothing, PICTURE, pictureHere, pictureNow, PROBE } from './picture'
 import { HEIGHT, HELPER_WIDTH, MOST_HELPERS, PER_COLUMN, PER_ROW, WIDTH } from './scenes'
 import { filmAhead, filmFor } from './takes'
 import { standNow, spotOf } from './stand'
@@ -47,6 +50,44 @@ const roomFor = (messageBox: number, size: number): number => {
   const free = messageBox - WORDS - (WIDTH * size) / PER_COLUMN - 2
 
   return fitIn(free, (HELPER_WIDTH * size) / PER_COLUMN)
+}
+
+/** Where he is drawn in a terminal: how many columns there are for him and whoever is beside him, how many minis fit at full size, and whether those are to his right. */
+type Place = { free: number; room: number; isOnRight?: boolean | undefined }
+/**
+ * How he is there as a picture, if this terminal shows those: how many columns he takes up, what his drawing has to know of it, and what is
+ * put behind that. Where it doesn't, it is the same with nothing behind, and while nobody knows yet, with what finds out.
+ */
+async function pictured($: EngineInterface, e: RenderInput<'BesidePrompt', 'terminal'> | RenderInput<'AbovePrompt', 'terminal'>, { free, room, isOnRight }: Place): Promise<{ columns: number; is: { isPixels?: true; wide?: Wide }; behind?: RenderElement }> {
+  const here = await pictureHere($, e.requestId)
+  if (here === 'no') return { columns: columnsFor(room), is: {} }
+  const { Box, Image } = $.ui.resolve(e)
+  if (here === 'asking') {
+    return {
+      columns: columnsFor(room),
+      is: {},
+      behind: (
+        <Box position="absolute" right={0} bottom={0} width={1} height={1}>
+          <Image key={PROBE} source={{ png: nothing() }} columns={1} rows={1} alt=" " />
+        </Box>
+      ),
+    }
+  }
+  const wide = isOnRight !== true && (await crowdNow($)) === 'shrink' ? wideIn(free, room) : undefined
+  const columns = wide?.columns ?? columnsFor(room)
+  const picture = pictureNow(columns)
+
+  return {
+    columns,
+    is: { isPixels: true, ...(wide !== undefined && { wide }) },
+    ...(picture !== undefined && {
+      behind: (
+        <Box position="absolute" right={picture.right} bottom={picture.up} width={picture.columns} height={picture.rows}>
+          <Image key={PICTURE} source={{ png: picture.png }} columns={picture.columns} rows={picture.rows} alt=" " />
+        </Box>
+      ),
+    }),
+  }
 }
 
 /** Beside the message box, or nothing if there is no place for him there. */
@@ -78,16 +119,17 @@ export async function besidePrompt($: EngineInterface, e: RenderInput<'BesidePro
   const rows = isTerminal ? rowsFor(floatRows) : (HEIGHT * size) / PER_ROW
   if (fits === undefined || rows === undefined) return undefined
   const { right, room, isOnRight } = spotOf(side, { columns: floatColumns, his: columnsFor(0), mini: HELPER_WIDTH / ACROSS, room: fits, least: FROM_RIGHT })
-  const told = await toldNow($, isTerminal)
+  const picture = e.surface === 'terminal' ? await pictured($, e, { free: floatColumns - right, room, isOnRight }) : undefined
+  const told = await toldNow($, isTerminal && picture?.is.isPixels !== true)
   const way = await arrives($, told.chosen ?? {})
   await seeWhatHeDoes($)
-  const columns = isTerminal ? columnsFor(room) : ((WIDTH + room * HELPER_WIDTH) * size) / PER_COLUMN
-
+  const columns = picture?.columns ?? ((WIDTH + room * HELPER_WIDTH) * size) / PER_COLUMN
   // He stands on the message box's top edge at every window size, near its right end unless another place was picked in a terminal.
   return (
     <Box width={0} height={0}>
       <Box position="absolute" anchor="above" right={right} bottom={isTerminal ? -LOWER : 0} width={columns} height={rows}>
-        <Client key={nameOf(now)} module="./clawd.tsx" width={columns} height={rows} props={{ ...told, room, ...(isOnRight && { isOnRight }), ...(way !== undefined && { arrives: way }), ...(isTerminal && { rows, style: await styleHere($), ...(terminal.isPlain && { isPlain: true }) }) }} />
+        {picture?.behind}
+        <Client key={nameOf(now)} module="./clawd.tsx" width={columns} height={rows} props={{ ...told, room, ...(isOnRight && { isOnRight }), ...(way !== undefined && { arrives: way }), ...(isTerminal && { rows, style: await styleHere($), ...(terminal.isPlain && { isPlain: true }), ...picture?.is }) }} />
       </Box>
     </Box>
   )
@@ -111,13 +153,18 @@ export async function abovePrompt($: EngineInterface, e: RenderInput<'AbovePromp
   const fits = roomInClassic(e.props.bodyColumns, isClassic ? e.props.maxRows : (e.viewport?.rows ?? 0))
   if (fits === undefined || e.props.maxRows < ROWS) return undefined
   const { Box, Client } = $.ui.resolve(e)
-  const told = await toldNow($, true)
   const { right, room, isOnRight } = spotOf(side, { columns: e.props.bodyColumns, his: columnsFor(0), mini: HELPER_WIDTH / ACROSS, room: fits, least: 0 })
-  const columns = columnsFor(room)
+  // What the classic layout has drawn stays in the scrollback, and a picture would as well.
+  const picture = isClassic ? undefined : await pictured($, e, { free: e.props.bodyColumns - right, room, isOnRight })
+  const told = await toldNow($, picture?.is.isPixels !== true)
+  const columns = picture?.columns ?? columnsFor(room)
 
   return (
     <Box width={e.props.bodyColumns} height={ROWS} justifyContent="flex-end" paddingRight={right}>
-      <Client key={nameOf(now)} module="./clawd.tsx" width={columns} height={ROWS} props={{ ...told, room, ...(isOnRight && { isOnRight }), style: await styleHere($), ...(terminal.isPlain && { isPlain: true }), ...(isClassic && { isUp: here === 'here' }) }} />
+      <Box width={columns} height={ROWS}>
+      {picture?.behind}
+      <Client key={nameOf(now)} module="./clawd.tsx" width={columns} height={ROWS} props={{ ...told, room, ...(isOnRight && { isOnRight }), style: await styleHere($), ...(terminal.isPlain && { isPlain: true }), ...(isClassic && { isUp: here === 'here' }), ...picture?.is }} />
+      </Box>
     </Box>
   )
 }

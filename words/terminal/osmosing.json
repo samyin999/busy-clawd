@@ -1,0 +1,22 @@
+{
+  "name": "Lets a book soak in",
+  "when": "waiting",
+  "colors": { "1": "#2f6fe0", "3": "#c8ced9" },
+  "things": {
+    "book": { "behind": true, "comes": "above", "picture": ["111111111111", "113333333333", "111111111111"] }
+  },
+  "steps": [
+    { "takes": 6, "eyes": [0, -3] },
+    { "takes": 9, "move": { "book": [0, 20] } },
+    { "takes": 7, "eyes": [0, 0] },
+    { "takes": 8, "look": "shut" },
+    { "takes": 10, "pace": "even", "move": { "book": [0, 16] } },
+    { "takes": 10, "pace": "even", "move": { "book": [0, 12] } },
+    { "takes": 7, "pace": "even", "move": { "book": [0, 8] } },
+    { "takes": 5, "pace": "even", "move": { "book": [0, 4] } },
+    { "takes": 4, "look": "open", "eyes": [-3, -1] },
+    { "takes": 5, "eyes": [3, -1], "move": { "book": "away" } },
+    { "takes": 15, "look": "happy", "eyes": [0, 0], "arms": [5, 5] },
+    { "takes": 5, "look": "open", "arms": [0, 0] }
+  ]
+}

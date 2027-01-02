@@ -1,0 +1,33 @@
+{
+  "name": "Drums on a pot with a spoon",
+  "when": "waiting",
+  "colors": { "1": "#3d8fc4", "2": "#2a6a9a", "3": "#8fb3c9", "s": "#d3a35a" },
+  "things": {
+    "pot": { "picture": ["..111111111111..", "2211111111111122", "2.111111111111.2", "2211111111111122", "..111111111111..", "..111111111111..", "..111111111111..", "..222222222222..", "...2222222222..."] },
+    "lid": { "picture": [".....2222.....", ".....2222.....", ".333333333333.", "33333333333333"] },
+    "spoon": { "picture": [".....ssss", "sssssssss", "sssssssss", ".....ssss"] },
+    "ring": { "comes": "grows", "picture": ["...oo", "..ooo", "ooo..", "oo...", ".....", "..ooo", "..ooo"] }
+  },
+  "steps": [
+    { "takes": 5, "eyes": [-3, 2] },
+    { "takes": 7, "eyes": [3, 2], "move": { "pot": [30, 0], "lid": [31, 9] } },
+    { "takes": 5, "eyes": [3, 0], "arms": [0, 3], "move": { "spoon": [26, 11] } },
+    { "repeat": 2, "steps": [
+      { "takes": 5, "eyes": [3, -1], "arms": [2, 9], "move": { "spoon": [26, 17], "ring": "away" } },
+      { "takes": 2, "pace": "faster", "eyes": [3, 0], "arms": [0, 3], "move": { "spoon": [26, 11] } },
+      { "takes": 4, "move": { "ring": [45, 12] } }
+    ] },
+    { "takes": 3, "eyes": [1, 0], "arms": [0, 6], "move": { "spoon": [26, 14], "ring": "away" } },
+    { "repeat": 3, "steps": [
+      { "takes": 2, "look": "happy", "pace": "faster", "arms": [4, 3], "feet": [2, 0, 0, 0], "move": { "spoon": [26, 11] } },
+      { "takes": 2, "arms": [0, 6], "feet": [0, 0, 0, 0], "move": { "spoon": [26, 14] } }
+    ] },
+    { "takes": 6, "look": "open", "eyes": [3, -2], "arms": [5, 9], "dip": -2, "move": { "spoon": [26, 19] } },
+    { "takes": 2, "pace": "faster", "eyes": [3, 0], "arms": [0, 3], "dip": 1, "move": { "spoon": [26, 11] } },
+    { "takes": 2, "dip": 0, "eyes": [3, -2], "arms": [0, 5], "move": { "spoon": [26, 13], "ring": [45, 12] } },
+    { "takes": 7, "eyes": [3, 0], "arms": [0, 0], "move": { "lid": [31, 9, 9], "spoon": [26, 0] } },
+    { "takes": 4, "eyes": [0, 0], "move": { "ring": "away" } },
+    { "takes": 10, "look": "happy", "arms": [3, 3] },
+    { "takes": 6, "look": "open", "arms": [0, 0], "move": { "spoon": "away", "lid": "away", "pot": "away" } }
+  ]
+}

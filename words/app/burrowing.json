@@ -1,0 +1,35 @@
+{
+  "name": "Digs in, pops up over there",
+  "when": "waiting",
+  "things": {
+    "clodL": { "comes": "grows", "picture": [".ttt.", "ttttt", "ttttt", "TTTTT"] },
+    "clodR": { "comes": "grows", "picture": [".ttt.", "ttttt", "ttttt", "TTTTT"] },
+    "low": { "picture": ["........TTTTTTTTTTTTTTTTTTTTTTTT........", "....TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT....", "..TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT..", ".TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT.", "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"] },
+    "mid": { "picture": ["..........TTTTTTTTTTTTTTTTTTTT..........", ".......TTTTTTTTTTTTTTTTTTTTTTTTTT.......", ".....TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT.....", "....TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT....", "...TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT...", "...TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT...", "..TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT..", "..TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT..", ".TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT.", ".TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT.", "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT", "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"] },
+    "full": { "picture": ["............TTTTTTTTTTTTTTTT............", ".........TTTTTTTTTTTTTTTTTTTTTT.........", "......TTTTTTTTTTTTTTTTTTTTTTTTTTTT......", "......TTTTTTTTTTTTTTTTTTTTTTTTTTTT......", ".....TTTTTtttTTTTTTTTTTTTTTTTTTTTTT.....", ".....TTTTTtttTTTTTTTTTTTTTTTTTTTTTT.....", "....TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT....", "....TTTTTTTTTTTTTTTTTTTTTdddTTTTTTTT....", "...TTTTTTTTTTTTTTTTTTTTTTdddTTTTTTTTT...", "...TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT...", "..TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT..", "..TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT..", "..TTTTTTTdddTTTTTTTTTTTTTTTTTTTTTTTTTT..", ".TTTTTTTTdddTTTTTTTTTTTTTTTTTtttTTTTTTT.", ".TTTTTTTTTTTTTTTTTTTTTTTTTTTTtttTTTTTTT.", ".TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT.", "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT", "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT", "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"] },
+    "tuft": { "onHead": true, "comes": "grows", "picture": ["GG..GG..GG", "GG..GG..GG", ".GG.GG.GG.", ".GGGGGGGG.", "..GGGGGG..", "..GGGGGG.."] }
+  },
+  "steps": [
+    { "takes": 4, "eyes": [-3, 1] },
+    { "takes": 4, "walk": -5, "feet": [2, 0, 2, 0] },
+    { "takes": 4, "walk": -10, "feet": [0, 0, 0, 0] },
+    { "takes": 4, "eyes": [0, 3] },
+    { "takes": 5, "dip": 2, "arms": [6, 0], "move": { "low": [-18, 0] } },
+    { "takes": 1, "move": { "clodL": [-14, 0], "clodR": [13, 0] } },
+    { "takes": 5, "dip": 3, "arms": [0, 6], "move": { "clodL": [-24, 0, 12] } },
+    { "takes": 5, "arms": [6, 0], "move": { "mid": [-18, 0], "clodR": [24, 0, 12] } },
+    { "takes": 6, "dip": 4, "arms": [0, 0], "eyes": [0, 0], "move": { "full": [-18, 0] } },
+    { "takes": 5, "move": { "tuft": [7, 0], "low": "away", "mid": "away" } },
+    { "takes": 8, "walk": 2, "move": { "full": [-6, 0] } },
+    { "takes": 3 },
+    { "takes": 8, "walk": 12, "move": { "full": [4, 0] } },
+    { "takes": 5, "move": { "clodR": "away" } },
+    { "takes": 6, "dip": -3, "arms": [7, 7], "move": { "full": "away" } },
+    { "takes": 4, "dip": 0, "arms": [0, 0] },
+    { "takes": 6, "eyes": [0, -3] },
+    { "takes": 3, "eyes": [0, 0] },
+    { "takes": 7, "look": "happy" },
+    { "takes": 4, "walk": 6, "feet": [2, 0, 2, 0], "move": { "clodL": "away" } },
+    { "takes": 4, "walk": 0, "feet": [0, 0, 0, 0] }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "name": "Digs a channel to a glass",
+  "when": "waiting",
+  "colors": { "1": "#8b9fae", "2": "#3f9be0" },
+  "things": {
+    "drop": { "comes": "grows", "picture": ["2222", "2222", "2222"] },
+    "fill": { "comes": "grows", "picture": ["22222222", "22222222", "22222222", "22222222", "22222222", "22222222"] },
+    "shovel": { "picture": [".OO.", ".OO.", ".OO.", ".OO.", ".OO.", ".OO.", ".OO.", "llll", "llll", "llll", ".ll."] },
+    "bank": { "picture": ["GGGGGGGGGGGGGGGGGGGGGGGG", "gggggggggggggggggggggggg", "gggggggggggggggggggggggg", "TTTTTTTTTTTTTTTTTTTTTTTT", "TTddTTTTTTTTTTddTTTTTTTT", "TTddTTTTTTTTTTddTTTTTTTT", "TTTTTTTTddTTTTTTTTTTddTT", "TTTTTTTTddTTTTTTTTTTddTT", "TTTTTTTTTTTTTTTTTTTTTTTT"] },
+    "waterA": { "comes": "grows", "picture": ["22222222", "22222222", "22222222"] },
+    "waterB": { "comes": "grows", "picture": ["22222222", "22222222", "22222222"] },
+    "waterC": { "comes": "grows", "picture": ["22222222", "22222222", "22222222"] },
+    "glass": { "picture": ["11......11", "11......11", "11......11", "11......11", "11......11", "11......11", "11......11", "1111111111"] }
+  },
+  "steps": [
+    { "takes": 9, "eyes": [3, 2], "walk": -12, "move": { "bank": [14, 0], "glass": [39, 0] } },
+    { "takes": 6, "arms": [0, 5], "move": { "shovel": [15, 11] } },
+    { "takes": 3, "arms": [0, 0], "move": { "shovel": [15, 5] } },
+    { "takes": 4, "arms": [0, 5], "move": { "shovel": [15, 11], "waterA": [14, 6] } },
+    { "takes": 6, "walk": -4, "move": { "shovel": [23, 11] } },
+    { "takes": 3, "arms": [0, 0], "move": { "shovel": [23, 5] } },
+    { "takes": 4, "arms": [0, 5], "move": { "shovel": [23, 11], "waterB": [22, 6] } },
+    { "takes": 6, "walk": 4, "move": { "shovel": [31, 11] } },
+    { "takes": 3, "arms": [0, 0], "move": { "shovel": [31, 5] } },
+    { "takes": 4, "arms": [0, 5], "move": { "shovel": [31, 11], "waterC": [30, 6] } },
+    { "takes": 3, "arms": [0, 0], "move": { "drop": [35, 6], "shovel": [31, 5] } },
+    { "takes": 4, "eyes": [3, 3], "move": { "drop": [42, 1, 5] } },
+    { "takes": 8, "move": { "fill": [40, 1] } },
+    { "takes": 4, "eyes": [1, 0] },
+    { "takes": 12, "look": "happy" },
+    { "takes": 4, "look": "open", "move": { "waterA": "away", "waterB": "away", "waterC": "away", "shovel": "away" } }
+  ]
+}

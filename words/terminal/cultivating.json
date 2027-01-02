@@ -1,0 +1,27 @@
+{
+  "name": "Waters a flower",
+  "when": "waiting",
+  "things": {
+    "drop": { "comes": "grows", "picture": [".ff.", "ffff"] },
+    "more": { "comes": "grows", "picture": [".ff.", "ffff"] },
+    "can": { "picture": [".uuuu.....", ".u..u...uu", "uuuuuu.uu.", "uuuuuuuu..", "uuuuuu....", "uuuuuu...."] },
+    "sprout": { "comes": "grows", "picture": ["ggg..ggg", "..gggg.."] },
+    "flower": { "comes": "grows", "picture": ["rr.rr.rr", "rrrrrrrr", "rrrrrrrr", "..rrrr..", "...gg...", "...gg...", "gg.gg.gg", ".gggggg."] },
+    "soil": { "picture": ["TTTTTTTTTT", "TTTTTTTTTT"] }
+  },
+  "steps": [
+    { "takes": 8, "walk": -8, "eyes": [3, 1], "move": { "soil": [28, 0] } },
+    { "takes": 7, "arms": [0, 4], "eyes": [3, 0], "move": { "can": [20, 8] } },
+    { "takes": 4, "move": { "drop": [40, 20] } },
+    { "takes": 4, "pace": "faster", "eyes": [3, 1], "move": { "drop": [40, 0] } },
+    { "takes": 4, "eyes": [3, 0], "move": { "more": [40, 20] } },
+    { "takes": 4, "pace": "faster", "eyes": [3, 1], "move": { "more": [40, 0] } },
+    { "takes": 6, "move": { "sprout": [32, 8] } },
+    { "takes": 6, "eyes": [3, 1] },
+    { "takes": 6, "arms": [0, 0], "move": { "can": "away", "drop": "away", "more": "away" } },
+    { "takes": 10, "eyes": [3, -1], "move": { "flower": [32, 8] } },
+    { "takes": 6, "move": { "sprout": "away" } },
+    { "takes": 20, "look": "happy", "arms": [5, 5] },
+    { "takes": 9, "look": "open", "walk": 0, "arms": [0, 0], "eyes": [0, 0], "move": { "flower": "away", "soil": "away" } }
+  ]
+}

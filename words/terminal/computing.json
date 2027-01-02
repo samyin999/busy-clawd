@@ -1,0 +1,25 @@
+{
+  "name": "Watches a computer work",
+  "when": "waiting",
+  "colors": { "s": "#26333a" },
+  "things": {
+    "screen": { "picture": ["yyyyyyyyyyyy", "yyssssssssyy", "yyssssssssyy", "yyssssssssyy", "yyssssssssyy", "yyyyyyyyyyyy", "..yyyyyyyy.."] },
+    "a": { "comes": "grows", "picture": ["LLLLLL"] },
+    "b": { "comes": "grows", "picture": ["LLLL"] },
+    "smile": { "comes": "grows", "picture": ["........", "........", "........", ".LL..LL.", "........", ".L....L.", "..LLLL.."] }
+  },
+  "steps": [
+    { "takes": 9, "walk": -8, "eyes": [3, 0], "move": { "screen": [24, 0] } },
+    { "takes": 6, "lean": 1, "arms": [0, 2] },
+    { "takes": 3, "arms": [0, 0], "move": { "a": [28, 20] } },
+    { "takes": 5, "arms": [0, 2] },
+    { "takes": 3, "arms": [0, 0], "move": { "b": [28, 12] } },
+    { "takes": 7, "lean": 2 },
+    { "takes": 3, "look": "shut", "move": { "a": "away", "b": "away" } },
+    { "takes": 5, "look": "open", "lean": 0 },
+    { "takes": 4, "move": { "smile": [28, 8] } },
+    { "takes": 9, "eyes": [3, -1] },
+    { "takes": 18, "look": "happy", "arms": [4, 4] },
+    { "takes": 8, "walk": 0, "eyes": [0, 0], "move": { "smile": "away", "screen": "away" } }
+  ]
+}

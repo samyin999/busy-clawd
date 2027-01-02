@@ -1,0 +1,30 @@
+{
+  "name": "Writes a tune and hums it",
+  "when": "waiting",
+  "colors": {"1": "#c9b78c", "s": "#efe3c2", "S": "#a8875a"},
+  "things": {
+    "sheet": {"behind":true,"picture":["SSSSSSSSSSSSSSSSSSSSSS","SSSSSSSSSSSSSSSSSSSSSS","SSssssssssssssssssssSS","SSssssssssssssssssssSS","SS111111111111111111SS","SSssssssssssssssssssSS","SSssssssssssssssssssSS","SSssssssssssssssssssSS","SS111111111111111111SS","SSssssssssssssssssssSS","SSssssssssssssssssssSS","SSssssssssssssssssssSS","SS111111111111111111SS","SSssssssssssssssssssSS","SSssssssssssssssssssSS","SSssssssssssssssssssSS","SSSSSSSSSSSSSSSSSSSSSS","SSSSSSSSSSSSSSSSSSSSSS","..........SS..........","..........SS..........","..........SS..........","..........SS..........","......SSSSSSSSSS......"]},
+    "one": {"behind":true,"comes":"grows","picture":[".......",".......",".......",".......",".......",".......",".......",".......",".......",".......",".......",".......",".......",".......","...uu..","...uuu.","...uuuu","...uu.u","...uu..",".uuuu..","uuuuu..","uuuuu..",".uuu..."]},
+    "two": {"behind":true,"comes":"grows","picture":[".......",".......",".......",".......",".......",".......",".......",".......",".......",".......",".......",".......",".......",".......","...CC..","...CCC.","...CCCC","...CC.C","...CC..",".CCCC..","CCCCC..","CCCCC..",".CCC..."]},
+    "humOne": {"comes":"grows","picture":["...uu..","...uuu.","...uuuu","...uu.u","...uu..",".uuuu..","uuuuu..","uuuuu..",".uuu..."]},
+    "humTwo": {"comes":"grows","picture":["...CC..","...CCC.","...CCCC","...CC.C","...CC..",".CCCC..","CCCCC..","CCCCC..",".CCC..."]},
+    "quill": {"picture":["qqq.....","qqqq....","qqmqq...","qqmqqq..","qqmmqq..",".qqmqqq.",".qqmmqq.","..qqmqq.","..qqmq..","...qm...","....yy..","....yy..","....yy..",".....KK.",".....KK."]}
+  },
+  "steps": [
+    {"takes":8,"eyes":[3,0],"walk":-5,"move":{"sheet":[24,0]}},
+    {"takes":6,"eyes":[2,0],"arms":[0,2],"move":{"quill":[19,9]}},
+    {"takes":5,"eyes":[3,0],"arms":[0,4],"walk":-2,"move":{"quill":[22,11]}},
+    {"takes":5,"arms":[0,7],"move":{"quill":[22,14],"one":[27,11]}},
+    {"takes":5,"arms":[0,5],"walk":5,"move":{"quill":[29,12]}},
+    {"takes":5,"arms":[0,8],"move":{"quill":[29,15],"two":[36,12]}},
+    {"takes":6,"eyes":[2,0],"arms":[0,0],"walk":-3,"move":{"quill":"away"}},
+    {"takes":6,"eyes":[0,0]},
+    {"takes":4,"look":"happy","mouth":3,"lean":-2,"move":{"humOne":[-3,23],"one":[27,13]}},
+    {"takes":6,"mouth":1,"move":{"humOne":[-5,31],"one":[27,11]}},
+    {"takes":4,"mouth":3,"lean":2,"move":{"humTwo":[12,23],"two":[36,14]}},
+    {"takes":6,"mouth":1,"move":{"humTwo":[14,31],"two":[36,12]}},
+    {"takes":5,"mouth":0,"lean":0,"move":{"humOne":"away"}},
+    {"takes":5,"move":{"humTwo":"away"}},
+    {"takes":7,"walk":0}
+  ]
+}

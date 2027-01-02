@@ -1,0 +1,19 @@
+{
+  "name": "Loafs with a lollipop",
+  "when": "waiting",
+  "colors": { "s": "#b98a5e" },
+  "things": {
+    "lamp": { "behind": true, "picture": ["..KKKKKK..", "KKKKKKKKKK", "KKooooooKK", "KKooooooKK", "..KKKKKK..", "....KK....", "....KK....", "....KK....", "....KK...."] },
+    "lolly": { "behind": true, "picture": ["..ccrrcc..", "rrcccrrrcc", "rcccrrrccc", "cccrrrccrr", "..rrrccc..", "....ss....", "....ss...."] }
+  },
+  "steps": [
+    { "takes": 8, "eyes": [3, -1], "move": { "lamp": [28, 0] } },
+    { "takes": 6, "eyes": [1, 0], "lean": 3 },
+    { "takes": 9, "eyes": [-3, -1], "arms": [7, 0], "move": { "lolly": [-12, 16] } },
+    { "takes": 12 },
+    { "takes": 14, "look": "happy" },
+    { "takes": 8, "look": "open", "eyes": [-3, -1] },
+    { "takes": 20, "look": "shut" },
+    { "takes": 8, "look": "open", "eyes": [0, 0], "lean": 0, "walk": 0, "arms": [0, 0], "move": { "lolly": "away", "lamp": "away" } }
+  ]
+}

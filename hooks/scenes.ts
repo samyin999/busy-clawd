@@ -18,7 +18,7 @@ import type { Bed, Desk } from './nap'
 import { BLUE, body, CLAY, clicked, dressed, ease, eyes, GOLD, GRAY, GREEN, HAND, hand, HEIGHT, HELPER_WIDTH, INK, INSET, keys, LEFT, legs, LINE, miniEyes, MINT, MOST_HELPERS, paint, PALE, PAPER, pick, put, r, RED, stamp, STEP, stub, times, WIDTH, within } from './pixels'
 import type { Look as Eyes, Part } from './pixels'
 import type { Kind, Turn } from './repertoire'
-import { besideHat, SILLIES, thought } from './thoughts'
+import { besideHat, thought } from './thoughts'
 import type { Daft } from './thoughts'
 import { tinyAt } from './tiny'
 import type { Tiny } from './tiny'
@@ -33,6 +33,7 @@ import { attendsTo, holdNote, standsWith, stick } from './note'
 import type { Note } from './note'
 import { looksAt, phone, PHONE_LASTS } from './phone'
 import { atMouse, isTypingAt, mouseRest, mouseScreen, movedTo } from './mouse'
+import { sillyAt } from './words'
 
 export { HEIGHT, HELPER_WIDTH, MOST_HELPERS, PER_COLUMN, PER_ROW, WIDTH } from './pixels'
 export type { Part } from './pixels'
@@ -670,7 +671,7 @@ const shifted = (x: number, y: number, draw: () => void): void => {
  * He never goes out of sight for it: only his desk goes down behind the message box, quicker and quicker, and he comes off it and
  * onto his feet. From high up he goes down with it until he is on the ground.
  */
-const standsUp = ({ down, desk: left }: Rising, t: number, screen: (shown: Shown | undefined) => Pose['screen'], instead?: () => void): void => {
+const standsUp = ({ down, desk: left }: Rising, t: number, screen: (shown: Shown | undefined) => Pose['screen'], instead?: () => void, he: (togo: number) => void = togo => stand('open', 3 * togo)): void => {
   const togo = 1 - ease(t, 0, STANDS_UP)
   // Out of sight he may have been already, so that goes quickest at first.
   const under = down * (1 - t / STANDS_UP) ** 2
@@ -684,7 +685,7 @@ const standsUp = ({ down, desk: left }: Rising, t: number, screen: (shown: Shown
     if (!isBehind) desk.keys()
   })
   if (instead !== undefined) return shifted(0, under, instead)
-  shifted((place.middle - 24 + movedAt(left)) * togo, Math.min(0, head - 28 + sinks) + under, () => stand('open', 3 * togo))
+  shifted((place.middle - 24 + movedAt(left)) * togo, Math.min(0, head - 28 + sinks) + under, () => he(togo))
   if (isBehind) shifted(0, down + sinks, desk.keys)
 }
 
@@ -931,8 +932,8 @@ export type Between = {
   /** The message he is at, which plays over it all, and the planes in the air. */
   show?: Show | undefined
   planes?: readonly Plane[]
-  /** What silly thing he does instead of only thinking, how far into it he is, and how much he is still at it, from 1 to 0. */
-  silly?: { which: number; t: number; into: number } | undefined
+  /** What silly thing he does instead of only thinking, how far into it he is, and how much he is still at it, from 1 to 0. `up` is how far he is up from his desk, from 0 to 1, if he does it on his feet. */
+  silly?: { which: number; t: number; into: number; up?: number } | undefined
   /** What he has on, and what somebody in his place is at. */
   outfit?: Look
   acts?: Acting<HisMoment> | undefined
@@ -1033,8 +1034,14 @@ export const frame = (scene: Scene, t: number, seat: number, shown?: Shown, crew
   /** The same for where his thought hangs. In a terminal that is beside his left side, and so by his middle. */
   const hangs = (beat: number): number => moved(beat) - besideHat(moved(beat), moved(beat) + place.middle - 12, computerAt(computer).head)
   const thoughtAt = (beat: number, at: number, size: number): void => thought(hangs(beat), computerAt(computer).head, at, size)
-  const silly = between.silly && SILLIES[between.silly.which]
-  const { t: into = 0, into: still = 1 } = between.silly ?? {}
+  const silly = between.silly && sillyAt(between.silly.which, paint.isCoarse)
+  const { t: into = 0, into: still = 1, up = 1 } = between.silly ?? {}
+  /** All of him in the middle of something that he does on his feet, with what he has there. That is gone before his desk is back. */
+  const plays = (): void => {
+    Object.assign(paint, { into: still, around: still * up ** 2 })
+    silly?.plays?.(into)
+    Object.assign(paint, { into: 1, around: undefined })
+  }
   /** How far he has let go of what he holds, if that takes both his hands. */
   const free = (silly?.takesBoth?.(into) ?? 0) * still
   /** The same at his computer, where he may take a letter in both hands as well. */
@@ -1091,6 +1098,14 @@ export const frame = (scene: Scene, t: number, seat: number, shown?: Shown, crew
     if (scene === 'nap' && between.clock !== undefined) clock(between.clock, -12)
     if (scene === 'think' || scene === 'ponder') thought(0, Math.min(28, HEIGHT - instead.tall), t, aloft)
   } else if (notes !== undefined && !isAtComputer(scene)) standsWith(notes)
+  else if (silly?.plays !== undefined && scene === 'think') {
+    // He gets up as he does when someone says no, and sits down the same way backwards. His thought is away while he is up.
+    standsUp({ down: 0, desk: { computer, mouse: between.mouse, beat: hisBeat ?? 0, shown } }, up * STANDS_UP, left => covering((x, y, w, h) => resting(x, y, w, h, left)), undefined, togo => {
+      if (into > 0) plays()
+      else stand('open', 3 * togo)
+      if (up < 0.5) thought(-besideHat(0, 12, 28), 28, t, aloft * (1 - 2 * up))
+    })
+  }
   else if (isSitting(scene)) {
     const beat = hisBeat ?? 0
     const stares = scene === 'shielded' ? facing(t, leaving) : undefined
@@ -1137,7 +1152,12 @@ export const frame = (scene: Scene, t: number, seat: number, shown?: Shown, crew
   } else if (scene === 'ponder') {
     // On his feet with no computer yet, looking up at the thought and now and then away.
     const looks = t % 60 < 34 ? 2 : -1
-    if (silly === undefined) {
+    if (silly?.plays !== undefined) {
+      plays()
+      // His thought makes room for it, and comes back after it.
+      const away = Math.min(1, into / 3, Math.max(0, silly.lasts - into) / 3) * still
+      if (away < 1) thought(-besideHat(0, 12, 28), 28, t, aloft * (1 - away))
+    } else if (silly === undefined) {
       him(between.phone !== undefined ? looksAt(between.phone.t) : minds === undefined ? { ex: looks, ey: -1 } : { ex: minds.ex, ey: minds.ey, look: minds.look, squash: minds.dip, left: minds.arms, right: minds.arms })
       thought(-besideHat(0, 12, 28), 28, t, aloft)
     } else {

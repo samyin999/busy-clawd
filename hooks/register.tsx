@@ -3,7 +3,7 @@ import type { EngineInterface, On, Register } from 'claude-code'
 import type { Stand } from '../types'
 import { actForTool, FOLLOWED, STARTS_AGENTS, TO_SESSION } from './acts'
 import type { JobKind } from './aside'
-import { isTried } from './choices'
+import { chosenHere, isTried } from './choices'
 import { classicNow, goFirst, keepClassic } from './classic'
 import { isInEditor, keepEditor } from './editor'
 import { lookAtLastArrival } from './entrance'
@@ -11,15 +11,18 @@ import { comeBack, fall, isComingBack } from './falls'
 import { fullscreenNow, keepFullscreen } from './fullscreen'
 import { mindNow, pickUp, report, reportSoon, tell } from './head'
 import { checkUsage, HOW_CUT, lookAtFill, lookAtPlan, recount, sent, takeOver, waitForUsage, welcome } from './lookups'
-import { isTimeAsked } from './mind'
+import { isTimeAsked, wantsWord } from './mind'
 import { handOver, hearOwn, layOutHis } from './own'
 import { carryOn } from './places'
+import { takePicture } from './picture'
 import { lookAtFirst, lookAtPicked } from './settings'
 import { abovePrompt, besidePrompt, hisRowLast, inEditor, isReadOut } from './spots'
 import { keepStand, standTyped } from './stand'
 import { COMES, HERE_AGAIN, NO_PLACE, NOWHERE, READ_OUT, sentAwayFrom, STANDS, STAYS_AWAY, terminal, TYPE_IT } from './terminal'
 import { lookAtLast } from './usage'
 import { hangWardrobe, openWardrobe } from './window'
+import { wordplayNow } from './wordplay'
+import { wordsFor } from './words'
 
 /**
  * What he hears of Claude Code, put in his own words. Nothing is decided in here: `report` takes it to the mind, and what he
@@ -133,6 +136,10 @@ const hearWaiting = (on: On): void => {
 
 /** Which compaction this is, as two may overlap. */
 let round = 0
+/** What the app's line says where it has nothing to say, and the working word it has from him just now instead. */
+const NO_WORD = 'Working'
+let appWord: string | undefined
+const anyOf = (words: readonly string[]): string | undefined => words[Math.floor(Math.random() * words.length)]
 
 // No theme is set, so every color, panel and font stays the app's own.
 export const register: Register = on => {
@@ -262,6 +269,8 @@ export const register: Register = on => {
   on('turn.start', async ($, e, next) => {
     if (e.agentId === undefined) {
       report($, { is: 'comesUp' })
+      // Each response has a working word of its own in the app as well.
+      appWord = undefined
       // If nobody can say what time it is, it is taken to be long after the last one.
       report($, { is: 'begins', at: isTimeAsked(mindNow()) ? await $.clock.now().catch(() => undefined) : undefined })
       if (!isComingBack()) void comeBack($).catch(() => undefined)
@@ -356,14 +365,26 @@ export const register: Register = on => {
   // What the classic layout drew last stays in the terminal, so there he goes first.
   on('command.run', { command: ['exit', 'quit', 'tui'] }, ($, e, next) => (terminal.isClassic ? goFirst($, () => next(e)) : next(e)))
 
-  // Comes from his own drawing, and only ever says one of three things: he was right-clicked, he is on the screen, and somebody may
-  // have picked something else for him in another session, or he is to have something on that they made themselves and he hasn't got.
+  // Comes from his own drawing, and only ever says one of five things: how he looks now, where he is a picture, which silly thing he has begun with,
+  // he was right-clicked, he is on the screen, and somebody may have picked something else for him in another session, or he is to have something on that they made themselves and he hasn't got.
   on('ui.message', ($, e, next) => {
     const handed = handOver(e.data)
     if (handed !== undefined) return { props: handed }
+    const sent = takePicture($, e.requestId, e.data)
+    if (sent !== undefined) {
+      if (sent.isAsked) void answerRightClick($).catch(() => undefined)
+      if (sent.isLooking) void lookAtPicked($).catch(() => undefined)
+      if (sent.did !== undefined) report($, { is: 'did', which: sent.did })
+      return {}
+    }
     const said = JSON.stringify(e.data)
     if (said === '{"look":true}') {
       void lookAtPicked($).catch(() => undefined)
+      return {}
+    }
+    const { did } = Object(e.data) as { did?: unknown }
+    if (typeof did === 'number') {
+      report($, { is: 'did', which: did })
       return {}
     }
     if (said === '{"wardrobe":true}') void answerRightClick($).catch(() => undefined)
@@ -385,10 +406,26 @@ export const register: Register = on => {
   })
 
   // Only the word is looked at, and Claude Code draws its line just as it would.
-  on('ui.render', { component: 'Spinner', surface: 'terminal' }, ($, e, next) => {
-    reportSoon($, { is: 'word', word: e.props.word })
+  on('ui.render', { component: 'Spinner', surface: 'terminal' }, async ($, e, next) => {
+    reportSoon($, { is: 'word', word: (await wordplayNow($)) === 'on' ? e.props.word : '' })
 
     return next(e)
+  })
+
+  // The app has no working words: its line says what the step is, and "Working" where it has nothing to say. There it gets one of those
+  // that he has something to do for. It keeps that until he has acted it out, or else for the whole response.
+  on('ui.render', { component: 'Spinner', surface: 'desktop' }, async ($, e, next) => {
+    if (e.props.word !== NO_WORD || e.props.message !== null) return next(e)
+    if ((await wordplayNow($)) === 'off') {
+      reportSoon($, { is: 'word', word: '' })
+      return next(e)
+    }
+    const mind = mindNow()
+    if (appWord === undefined || wantsWord(mind)) appWord = anyOf(wordsFor(chosenHere()).filter(word => word !== appWord && !mind.did.includes(word))) ?? appWord
+    if (appWord === undefined) return next(e)
+    reportSoon($, { is: 'word', word: appWord })
+
+    return next({ ...e, props: { ...e.props, word: appWord } })
   })
 
   // Only says that a drawing of his failed. The app then draws this spot again by itself, without him.

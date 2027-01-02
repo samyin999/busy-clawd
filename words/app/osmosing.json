@@ -1,0 +1,26 @@
+{
+  "name": "Lets a book soak in",
+  "when": "waiting",
+  "colors": { "1": "#2f6fe0", "2": "#1f4fae", "3": "#d3dae6" },
+  "things": {
+    "book": { "comes": "grows", "picture": ["1111111111111111", "1111111111111111", "2233333333333333", "2233333333333333", "2233333333333333", "1111111111111111", "1111111111111111"] }
+  },
+  "steps": [
+    { "takes": 6, "eyes": [3, 3], "move": { "book": [28, 0] } },
+    { "takes": 6, "eyes": [3, 0], "arms": [0, 1], "move": { "book": [25, 13] } },
+    { "takes": 6, "eyes": [3, -3], "arms": [0, 9], "move": { "book": [24, 20] } },
+    { "takes": 6, "eyes": [0, -3], "arms": [0, 5], "move": { "book": [4, 20] } },
+    { "takes": 5, "eyes": [0, 0], "arms": [0, 0] },
+    { "takes": 12, "look": "shut" },
+    { "takes": 6, "look": "open", "eyes": [0, -3] },
+    { "takes": 4, "eyes": [0, 0] },
+    { "takes": 6, "look": "shut" },
+    { "takes": 16, "pace": "even", "move": { "book": "away" } },
+    { "takes": 4, "look": "open", "eyes": [-3, 0] },
+    { "takes": 6, "pace": "even", "eyes": [3, 0] },
+    { "takes": 2, "eyes": [-3, 1] },
+    { "takes": 6, "pace": "even", "eyes": [3, 1] },
+    { "takes": 3, "eyes": [0, 0] },
+    { "takes": 9, "look": "happy", "arms": [4, 4] }
+  ]
+}

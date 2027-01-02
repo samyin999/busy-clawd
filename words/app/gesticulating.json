@@ -1,0 +1,25 @@
+{
+  "name": "Explains a chart to nobody",
+  "when": "waiting",
+  "colors": { "s": "#dfe6ee" },
+  "things": {
+    "chart": { "picture": ["TTTTTTTTTTTTTTTTTT", "TTTTTTTTTTTTTTTTTT", "TTssssssssssssssTT", "TTssssssssssssssTT", "TTssssssssssssssTT", "TTssssssssssssssTT", "TTssssssssssssssTT", "TTsssssgggssssssTT", "TTsssssgggssssssTT", "TTsuuusgggssssssTT", "TTsuuusgggssssssTT", "TTsuuusgggssssssTT", "TTTTTTTTTTTTTTTTTT", "TTTTTTTTTTTTTTTTTT", "...TT........TT...", "...TT........TT...", "..TT..........TT..", "..TT..........TT.."] },
+    "bar": { "comes": "grows", "picture": ["vvv", "vvv", "vvv", "vvv", "vvv", "vvv", "vvv", "vvv"] }
+  },
+  "steps": [
+    { "takes": 8, "eyes": [3, 0], "move": { "chart": [31, 0] } },
+    { "takes": 5, "eyes": [0, 0], "arms": [2, 2], "mouth": 1 },
+    { "repeat": 2, "steps": [ { "takes": 4, "arms": [7, 1], "eyes": [-1, 0], "mouth": 3 }, { "takes": 4, "arms": [1, 7], "eyes": [1, 0], "mouth": 1 } ] },
+    { "takes": 6, "arms": [2, 4], "eyes": [3, 0], "mouth": 0 },
+    { "takes": 7, "arms": [9, 9], "eyes": [3, -1], "mouth": 4, "move": { "bar": [42, 6] } },
+    { "repeat": 2, "steps": [ { "takes": 3, "arms": [6, 9], "mouth": 1 }, { "takes": 3, "arms": [9, 6], "eyes": [0, 0], "mouth": 4 } ] },
+    { "takes": 6, "arms": [4, 4], "eyes": [0, 0], "mouth": 0 },
+    { "takes": 5, "eyes": [-3, 0] },
+    { "takes": 4 },
+    { "takes": 5, "eyes": [0, 0], "arms": [0, 0] },
+    { "takes": 4, "look": "shut" },
+    { "takes": 7, "look": "happy", "arms": [4, 4] },
+    { "takes": 4, "look": "open", "arms": [0, 0], "move": { "bar": "away" } },
+    { "takes": 6, "move": { "chart": "away" } }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "name": "Floats while a snail goes by",
+  "when": "waiting",
+  "colors": { "s": "#a8743f", "b": "#d9b25a" },
+  "things": {
+    "snail": { "picture": ["..ssss.b", "bbbbbbbb"] }
+  },
+  "steps": [
+    { "takes": 7, "look": "shut", "arms": [3, 3], "move": { "snail": [-24, 0] } },
+    { "takes": 5, "dip": 2 },
+    { "takes": 56, "pace": "even", "dip": 0, "jump": 12, "arms": [6, 6], "look": "open", "eyes": [0, 3], "move": { "snail": [32, 0] } },
+    { "takes": 12, "look": "happy", "arms": [0, 0] },
+    { "takes": 7, "look": "open", "eyes": [0, 0], "move": { "snail": "away" } }
+  ]
+}

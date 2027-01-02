@@ -1,0 +1,19 @@
+{
+  "name": "Reads a very big newspaper",
+  "when": "waiting",
+  "colors": { "1": "#c9ccd2", "2": "#3a4150", "3": "#3f7fc8", "4": "#8b92a0", "5": "#7d8595" },
+  "things": {
+    "paper": { "picture": ["11111111144111111111", "11222222144133333311", "11111111144133333311", "11555555144111111111"] }
+  },
+  "steps": [
+    { "takes": 4, "eyes": [0, 3] },
+    { "takes": 9, "eyes": [0, -2], "dip": -3, "move": { "paper": [-8, 0] } },
+    { "takes": 4, "eyes": [-3, -2] },
+    { "takes": 11, "pace": "even", "eyes": [3, -2] },
+    { "takes": 4, "eyes": [-3, -2] },
+    { "takes": 11, "pace": "even", "eyes": [3, -2] },
+    { "takes": 4, "eyes": [0, -2] },
+    { "takes": 20, "look": "happy" },
+    { "takes": 9, "look": "open", "dip": 0, "eyes": [0, 0], "move": { "paper": "away" } }
+  ]
+}

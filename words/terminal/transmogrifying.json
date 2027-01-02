@@ -1,0 +1,25 @@
+{
+  "name": "Duck in the box, dinosaur out",
+  "when": "waiting",
+  "colors": { "b": "#b98a52", "B": "#8a6234" },
+  "things": {
+    "duck": { "picture": ["..YYYY..", "ooYkYY..", "..YYYYYY", "..YYYYYY"] },
+    "dino": { "comes": "grows", "picture": ["GGGG......", "GkGG......", "..GG......", "..GG......", "..GGGGGG..", "..GGGGGGGG", "..GGGGGG..", "..GG..GG.."] },
+    "box": { "comes": "above", "picture": ["BBBBBBBBBB", "bbvvvvvvbb", "bbbbbbvvbb", "bbbbvvvvbb", "bbbbbbbbbb", "bbbbvvbbbb"] }
+  },
+  "steps": [
+    { "takes": 8, "walk": -8, "eyes": [3, 1], "move": { "duck": [32, 0] } },
+    { "takes": 8 },
+    { "takes": 7, "pace": "faster", "eyes": [3, 0], "move": { "box": [28, 0] } },
+    { "takes": 4, "move": { "duck": "away" } },
+    { "repeat": 3, "steps": [
+      { "takes": 2, "move": { "box": [30, 0] } },
+      { "takes": 2, "move": { "box": [28, 0] } }
+    ] },
+    { "takes": 4 },
+    { "takes": 7, "eyes": [3, -2], "move": { "box": "away", "dino": [28, 0] } },
+    { "takes": 11 },
+    { "takes": 16, "look": "happy", "arms": [4, 4] },
+    { "takes": 8, "look": "open", "walk": 0, "arms": [0, 0], "eyes": [0, 0], "move": { "dino": "away" } }
+  ]
+}

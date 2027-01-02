@@ -1,0 +1,26 @@
+{
+  "name": "Tracks his own footprints",
+  "when": "waiting",
+  "colors": { "l": "#b5e0ee", "b": "#3f78d8" },
+  "things": {
+    "trail": { "picture": ["bb....bb....", "...bb....bb."] },
+    "glass": { "picture": ["..oooooooo..", "oolllllllloo", "oolllllllloo", "oolllllllloo", "oolllllllloo", "..oooooooo..", "..TT........", "TT.........."] },
+    "found": { "comes": "grows", "picture": ["bblbblbb", "llbbbbll", "llbbbbll"] },
+    "left": { "picture": ["bbbb", "bbbb"] },
+    "right": { "picture": ["bbbb", "bbbb"] }
+  },
+  "steps": [
+    { "takes": 8, "walk": -4, "eyes": [3, 3], "move": { "trail": [24, 0] } },
+    { "takes": 6 },
+    { "takes": 9, "arms": [0, 1], "eyes": [3, 0], "move": { "glass": [24, 8] } },
+    { "takes": 5, "eyes": [3, -1], "move": { "found": [28, 20] } },
+    { "takes": 14 },
+    { "takes": 6, "eyes": [0, 3] },
+    { "takes": 6, "move": { "left": [-4, 0], "right": [12, 0] } },
+    { "takes": 9 },
+    { "takes": 7, "eyes": [3, -1] },
+    { "takes": 15, "look": "happy", "arms": [7, 1] },
+    { "takes": 3, "look": "open", "move": { "found": "away" } },
+    { "takes": 8, "walk": 0, "arms": [0, 0], "eyes": [0, 0], "move": { "glass": "away", "trail": "away", "left": "away", "right": "away" } }
+  ]
+}

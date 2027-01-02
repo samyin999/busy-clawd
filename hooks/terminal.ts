@@ -6,8 +6,10 @@ import type { Style } from './cells'
 import { HELPER_WIDTH, MOST_HELPERS } from './pixels'
 import { materialNow } from './style'
 
-/** What he knows about the terminal he is in, if he is in one: whether it has the classic layout, what goes with it best, and whether it shows no colors. */
-export const terminal: { isHere: boolean; isClassic: boolean; style?: Style; isPlain: boolean } = { isHere: false, isClassic: false, isPlain: false }
+/** What he knows about the terminal he is in, if he is in one: whether it has the classic layout, what goes with it best, whether he is a real picture in it, and whether it shows no colors. */
+export const terminal: { isHere: boolean; isClassic: boolean; isPictured: boolean; style?: Style; isPlain: boolean } = { isHere: false, isClassic: false, isPictured: false, isPlain: false }
+/** Whether he is made of characters here, and so has only what was drawn for that. As a picture he is who he is in the app, with all he does and wears there. */
+export const isOfText = (): boolean => terminal.isHere && !terminal.isPictured
 /** Whether Claude Code leaves out all colors: it goes by the same three. */
 const hasNoColors = (term: string | undefined, no: string | undefined, force: string | undefined): boolean =>
   force ? /^(0|false)$/.test(force) : Boolean(no) || term === 'dumb'
@@ -30,7 +32,8 @@ export async function styleHere($: EngineInterface): Promise<Style> {
   }
   const picked = await materialNow($)
 
-  return picked === 'auto' ? own : picked
+  // Wherever he can't be a picture, he is what goes with this terminal.
+  return picked === 'auto' || picked === 'pixels' ? own : picked
 }
 
 /** How far he stands from the right end of the message box, in columns. */

@@ -1,0 +1,25 @@
+{
+  "name": "Pulls up his bootstraps",
+  "when": "waiting",
+  "things": {
+    "straps": { "behind": true, "picture": ["oo..........................oo", "oo..........................oo", "oo..........................oo", "oo..........................oo", "oo..........................oo", "oo..........................oo", "oo..........................oo", "oo..........................oo", "oo..........................oo"] },
+    "boots": { "picture": ["..ttttttttttt........ttttttttttt..", "..TTTTTTTTTTT........TTTTTTTTTTT..", "..TTTTTTTTTTT........TTTTTTTTTTT..", ".TTTTTTTTTTTT........TTTTTTTTTTTT.", "TTTTTTTTTTTTT........TTTTTTTTTTTTT", "ddddddddddddd........ddddddddddddd"] }
+  },
+  "steps": [
+    { "takes": 7, "eyes": [0, 3], "move": { "boots": [-5, 0] } },
+    { "takes": 6, "look": "happy", "eyes": [0, 0], "move": { "straps": [-3, 0] } },
+    { "takes": 4, "look": "open", "eyes": [0, 3], "dip": 3 },
+    { "takes": 4, "dip": -2, "arms": [4, 4], "eyes": [0, -2], "move": { "straps": [-3, 6] } },
+    { "takes": 3, "dip": 2, "arms": [0, 0], "eyes": [0, 3], "move": { "straps": [-3, 0] } },
+    { "takes": 7, "dip": 0 },
+    { "takes": 4, "dip": 3, "look": "shut", "eyes": [0, 0] },
+    { "takes": 4, "dip": -2, "arms": [4, 4], "move": { "straps": [-3, 6] } },
+    { "repeat": 3, "steps": [ { "takes": 2, "lean": 1 }, { "takes": 2, "lean": -1 } ] },
+    { "takes": 8, "lean": 0, "look": "open", "dip": -3, "arms": [6, 6], "feet": [3, 3, 3, 3], "move": { "boots": [-5, 3], "straps": [-3, 9] } },
+    { "takes": 6, "eyes": [0, 3] },
+    { "takes": 6, "look": "happy", "eyes": [0, 0], "arms": [5, 5], "feet": [2, 2, 2, 2], "move": { "boots": [-5, 2], "straps": [-3, 8] } },
+    { "takes": 6, "arms": [6, 6], "feet": [3, 3, 3, 3], "move": { "boots": [-5, 3], "straps": [-3, 9] } },
+    { "takes": 2, "pace": "faster", "look": "shut", "dip": 3, "arms": [0, 0], "feet": [0, 0, 0, 0], "move": { "boots": [-5, 0], "straps": [-3, 0] } },
+    { "takes": 8, "dip": 0, "look": "happy" }
+  ]
+}

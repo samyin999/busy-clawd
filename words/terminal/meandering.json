@@ -1,0 +1,25 @@
+{
+  "name": "Wanders along a winding path",
+  "when": "waiting",
+  "colors": { "s": "#c9a063" },
+  "things": {
+    "low": { "comes": "grows", "behind": true, "picture": ["............ssss", "ssssssssssssss.."] },
+    "mid": { "comes": "grows", "behind": true, "picture": ["ssss............", "..ssssssssssss.."] },
+    "top": { "comes": "grows", "behind": true, "picture": ["..........ssss", "..ssssssssss.."] },
+    "flag": { "comes": "grows", "behind": true, "picture": ["rrrrr", "rrrrr", "TT...", "TT..."] }
+  },
+  "steps": [
+    { "takes": 7, "walk": -12, "eyes": [3, 2] },
+    { "takes": 6, "eyes": [3, 3], "move": { "low": [16, 0] } },
+    { "takes": 6, "eyes": [3, 1], "move": { "mid": [16, 8] } },
+    { "takes": 6, "eyes": [3, -1], "move": { "top": [16, 16] } },
+    { "takes": 6, "eyes": [3, -3], "move": { "flag": [36, 24] } },
+    { "takes": 12 },
+    { "takes": 10, "look": "happy" },
+    { "takes": 5, "look": "open", "eyes": [3, 0], "walk": -4, "lean": 2, "feet": [2, 0, 2, 0], "move": { "top": "away", "flag": "away" } },
+    { "takes": 5, "walk": -8, "lean": -2, "feet": [0, 2, 0, 2], "eyes": [-3, 0], "move": { "mid": "away" } },
+    { "takes": 5, "walk": 4, "lean": 2, "feet": [2, 0, 2, 0], "eyes": [3, 0], "move": { "low": "away" } },
+    { "takes": 5, "walk": 0, "lean": 0, "feet": [0, 0, 0, 0], "eyes": [0, 0] },
+    { "takes": 8, "look": "happy" }
+  ]
+}

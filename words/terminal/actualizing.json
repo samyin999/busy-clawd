@@ -1,0 +1,20 @@
+{
+  "name": "Makes a dotted box real",
+  "when": "waiting",
+  "things": {
+    "dots": { "picture": ["yy..yy..yy", "..........", "yy......yy", "..........", "yy..yy..yy"] },
+    "box": { "comes": "grows", "picture": ["bbbboobbbb", "bbbboobbbb", "oooooooooo", "bbbboobbbb", "bbbboobbbb"] },
+    "bow": { "comes": "above", "picture": ["oooo..oooo", "..oooooo.."] }
+  },
+  "steps": [
+    { "takes": 8, "eyes": [3, 1], "move": { "dots": [28, 0] } },
+    { "takes": 9, "eyes": [3, 0] },
+    { "takes": 5, "arms": [0, 6] },
+    { "takes": 14, "pace": "even", "move": { "box": [28, 0] } },
+    { "takes": 4, "arms": [0, 0] },
+    { "takes": 6, "eyes": [3, -2], "move": { "bow": [28, 20] } },
+    { "takes": 6 },
+    { "takes": 16, "look": "happy", "arms": [4, 4] },
+    { "takes": 8, "look": "open", "arms": [0, 0], "eyes": [0, 0], "move": { "box": "away", "dots": "away", "bow": "away" } }
+  ]
+}

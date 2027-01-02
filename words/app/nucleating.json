@@ -1,0 +1,32 @@
+{
+  "name": "Watches soda start to fizz",
+  "when": "waiting",
+  "things": {
+    "glass": {"picture": [".........LLLLL..", ".........LLLLL..", ".........LL.....", ".........LL.....", ".........LL.....", "ff.......LL...ff", "ff.......LL...ff", "ff.......LL...ff", "ff.......LL...ff", "ffvvvvvvvvvvvvff", "ffvvvvvvvvvvvvff", "ffvvvvvvvvvvvvff", "ffvvvvvvvvvvvvff", "ffvvvvvvvvvvvvff", "ffvvvvvvvvvvvvff", "ffvvvvvvvvvvvvff", "ffvvvvvvvvvvvvff", "ffvvvvvvvvvvvvff", "ffvvvvvvvvvvvvff", "ffvvvvvvvvvvvvff", "ffvvvvvvvvvvvvff", "ffvvvvvvvvvvvvff", "ffvvvvvvvvvvvvff", "ffffffffffffffff", "ffffffffffffffff"]},
+    "one": {"comes": "grows", "picture": [".ww.", "wwww", "wwww", ".ww."]},
+    "s1": {"comes": "grows", "picture": ["www", "www", "www"]},
+    "s2": {"comes": "grows", "picture": ["ww", "ww"]},
+    "s3": {"comes": "grows", "picture": ["ww", "ww"]},
+    "s4": {"comes": "grows", "picture": ["www", "www", "www"]},
+    "s5": {"comes": "grows", "picture": ["ww", "ww"]},
+    "s6": {"comes": "grows", "picture": ["www", "www", "www"]}
+  },
+  "steps": [
+    {"takes": 9, "eyes": [3, 0], "move": {"glass": [32, 0]}},
+    {"takes": 6, "eyes": [3, 2], "lean": 2},
+    {"takes": 7, "move": {"one": [38, 2]}},
+    {"takes": 5, "eyes": [3, 3]},
+    {"takes": 10, "eyes": [3, -1], "move": {"one": [38, 12]}},
+    {"takes": 3, "move": {"one": "away"}},
+    {"takes": 5, "pace": "even", "eyes": [3, 2], "move": {"s1": [35, 2], "s2": [42, 2]}},
+    {"takes": 5, "pace": "even", "lean": 0, "move": {"s1": [35, 13], "s2": [42, 14], "s3": [39, 2], "s4": [42, 2]}},
+    {"takes": 5, "pace": "even", "eyes": [3, -1], "move": {"s1": "away", "s2": "away", "s3": [39, 14], "s4": [42, 13], "s5": [35, 2], "s6": [38, 2]}},
+    {"takes": 5, "pace": "even", "eyes": [3, 1], "move": {"s1": [35, 2], "s2": [42, 2], "s3": "away", "s4": "away", "s5": [35, 14], "s6": [38, 13]}},
+    {"takes": 5, "pace": "even", "eyes": [3, -1], "move": {"s1": [35, 13], "s2": [42, 14], "s3": [39, 2], "s4": [42, 2], "s5": "away", "s6": "away"}},
+    {"takes": 5, "pace": "even", "eyes": [3, 1], "move": {"s1": "away", "s2": "away", "s3": [39, 14], "s4": [42, 13], "s5": [35, 2], "s6": [38, 2]}},
+    {"takes": 5, "pace": "even", "eyes": [1, 0], "move": {"s1": [35, 2], "s2": [42, 2], "s3": "away", "s4": "away", "s5": [35, 14], "s6": [38, 13]}},
+    {"takes": 5, "pace": "even", "look": "happy", "move": {"s1": [35, 13], "s2": [42, 14], "s3": [39, 2], "s4": [42, 2], "s5": "away", "s6": "away"}},
+    {"takes": 5, "pace": "even", "move": {"s1": "away", "s2": "away", "s3": [39, 14], "s4": [42, 13]}},
+    {"takes": 5, "pace": "even", "move": {"s3": "away", "s4": "away"}}
+  ]
+}

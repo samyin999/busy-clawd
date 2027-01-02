@@ -1,0 +1,24 @@
+{
+  "name": "Wishes a gift into being",
+  "when": "waiting",
+  "colors": { "1": "#9a94b8" },
+  "things": {
+    "ghost": { "onHead": true, "behind": true, "comes": "grows", "picture": [".111..111.", "...1111...", "1111111111", "1111111111", "1111111111"] },
+    "gift": { "onHead": true, "behind": true, "comes": "grows", "picture": [".ooo..ooo.", "...oooo...", "vvvvoovvvv", "vvvvoovvvv", "vvvvoovvvv"] },
+    "sparkL": { "comes": "grows", "picture": ["..oo..", "oooooo", "..oo.."] },
+    "sparkR": { "comes": "grows", "picture": ["..oo..", "oooooo", "..oo.."] }
+  },
+  "steps": [
+    { "takes": 6, "eyes": [0, -3] },
+    { "takes": 6, "look": "shut", "arms": [6, 6] },
+    { "takes": 5, "move": { "sparkL": [-16, 24] } },
+    { "takes": 5, "move": { "sparkR": [28, 24] } },
+    { "takes": 8, "move": { "ghost": [4, 0] } },
+    { "takes": 8 },
+    { "takes": 10, "pace": "even", "move": { "gift": [4, 0] } },
+    { "takes": 4, "move": { "ghost": "away", "sparkL": "away", "sparkR": "away" } },
+    { "takes": 7, "look": "open", "eyes": [0, -3] },
+    { "takes": 16, "look": "happy", "arms": [9, 9] },
+    { "takes": 5, "look": "open", "arms": [0, 0], "eyes": [0, 0], "move": { "gift": "away" } }
+  ]
+}

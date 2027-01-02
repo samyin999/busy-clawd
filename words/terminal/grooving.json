@@ -1,0 +1,26 @@
+{
+  "name": "Sways in his headphones",
+  "when": "waiting",
+  "colors": { "1": "#3d6fd6", "2": "#37a866", "3": "#a765d8" },
+  "things": {
+    "phones": { "comes": "above", "picture": ["..ffffffffffff..", "ff............ff", "1111........1111", "1111........1111", "1111........1111"] },
+    "noteA": { "comes": "grows", "picture": [".2222222", ".22...22", "222..222", "222..222"] },
+    "noteB": { "comes": "grows", "picture": [".3333333", ".33...33", "333..333", "333..333"] }
+  },
+  "steps": [
+    { "takes": 8, "eyes": [0, -3], "arms": [4, 4], "move": { "phones": [-4, 8] } },
+    { "takes": 5, "eyes": [0, 0], "arms": [0, 0] },
+    { "takes": 6, "look": "shut", "walk": 4, "move": { "phones": [0, 8], "noteA": [32, 16] } },
+    { "takes": 5, "dip": 1 },
+    { "takes": 7, "walk": -4, "dip": 0, "move": { "phones": [-8, 8], "noteA": [32, 24], "noteB": [-24, 16] } },
+    { "takes": 5, "dip": 1 },
+    { "takes": 7, "walk": 4, "dip": 0, "move": { "phones": [0, 8], "noteA": [32, 16], "noteB": [-24, 24] } },
+    { "takes": 5, "dip": 1 },
+    { "takes": 7, "walk": -4, "dip": 0, "move": { "phones": [-8, 8], "noteA": [32, 24], "noteB": [-24, 16] } },
+    { "takes": 5, "dip": 1 },
+    { "takes": 6, "walk": 0, "dip": 0, "move": { "phones": [-4, 8], "noteA": "away", "noteB": "away" } },
+    { "takes": 14, "look": "happy" },
+    { "takes": 8, "look": "open", "eyes": [0, -3], "arms": [5, 5], "move": { "phones": "away" } },
+    { "takes": 3, "arms": [0, 0], "eyes": [0, 0] }
+  ]
+}

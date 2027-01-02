@@ -1,0 +1,29 @@
+{
+  "name": "Gives a small bird a ride",
+  "when": "waiting",
+  "things": {
+    "leaf": { "comes": "above", "onHead": true, "picture": ["LL...", "GLLL.", ".GGLL"] },
+    "body": { "comes": "above", "onHead": true, "picture": ["........uu", "bbbbbbbuuu", "bbbuuuuuu.", "wbbbuuuu..", "wwwwwww...", "...o..o..."] },
+    "head": { "comes": "above", "onHead": true, "picture": ["..bbbb", "..bkbb", "oobbbb", "..bbbb"] }
+  },
+  "steps": [
+    { "takes": 5, "eyes": [-1, -3] },
+    { "takes": 6, "pace": "even", "move": { "leaf": [2, 10] } },
+    { "takes": 4, "pace": "even", "eyes": [0, -3], "move": { "leaf": [7, 0] } },
+    { "takes": 4 },
+    { "takes": 9, "eyes": [2, -3], "move": { "body": [15, 0], "head": [12, 5] } },
+    { "takes": 4 },
+    { "takes": 3, "move": { "head": [12, 1] } },
+    { "takes": 3 },
+    { "takes": 4, "move": { "head": [12, 5], "leaf": [8, 5] } },
+    { "takes": 4, "eyes": [0, 0] },
+    { "takes": 5, "look": "happy", "walk": -5, "feet": [2, 0, 2, 0] },
+    { "takes": 4, "feet": [0, 0, 0, 0] },
+    { "takes": 5, "walk": 0, "feet": [0, 2, 0, 2] },
+    { "takes": 5, "feet": [0, 0, 0, 0] },
+    { "takes": 6, "look": "open", "eyes": [0, -3] },
+    { "takes": 9, "arms": [0, 6], "pace": "faster", "move": { "body": "away", "head": "away", "leaf": "away" } },
+    { "takes": 4 },
+    { "takes": 6, "arms": [0, 0], "eyes": [0, 0] }
+  ]
+}

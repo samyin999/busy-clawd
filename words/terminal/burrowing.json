@@ -1,0 +1,28 @@
+{
+  "name": "Digs in, pops up over there",
+  "when": "waiting",
+  "colors": {},
+  "things": {
+    "trail": { "behind": true, "picture": ["TTTTTTTTTTTTTTTTTT"] },
+    "mound": { "picture": ["..TTTTTTTTTTTTTTTT..", "TTTTTTTTTTTTTTTTTTTT"] },
+    "clodL": { "comes": "grows", "picture": ["TTTT", "TTTT"] },
+    "clodR": { "comes": "grows", "picture": ["TTTT", "TTTT"] }
+  },
+  "steps": [
+    { "takes": 6, "walk": -12, "feet": [2, 0, 2, 0] },
+    { "takes": 3, "feet": [0, 0, 0, 0], "eyes": [0, 3] },
+    { "takes": 5, "dip": 2, "arms": [5, 5], "move": { "mound": [-20, 0] } },
+    { "takes": 2, "move": { "clodL": [-12, 0], "clodR": [4, 0] } },
+    { "takes": 8, "arms": [0, 0], "move": { "clodL": [-24, 0, 24], "clodR": [28, 0, 24] } },
+    { "takes": 3, "eyes": [0, 0], "move": { "clodL": "away", "clodR": "away" } },
+    { "takes": 5, "dip": 4, "move": { "trail": [-20, 0] } },
+    { "takes": 16, "pace": "even", "walk": 12, "eyes": [3, 0], "move": { "mound": [4, 0] } },
+    { "takes": 3, "eyes": [0, 0] },
+    { "takes": 5, "dip": -2, "jump": 8, "look": "happy", "arms": [7, 7] },
+    { "takes": 5, "dip": 0, "jump": 0 },
+    { "takes": 12, "arms": [3, 3] },
+    { "takes": 6, "look": "open", "arms": [0, 0], "move": { "mound": "away", "trail": "away" } },
+    { "takes": 8, "walk": 0, "feet": [2, 0, 2, 0] },
+    { "takes": 3, "feet": [0, 0, 0, 0] }
+  ]
+}

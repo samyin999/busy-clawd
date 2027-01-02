@@ -1,0 +1,26 @@
+{
+  "name": "Runs from a ghost",
+  "when": "waiting",
+  "colors": { "l": "#4f9f45", "G": "#a99be0", "E": "#a39a8c" },
+  "things": {
+    "bush": { "picture": ["..ll..............", "llllll............", "llllllllllllllllll", "llllllllllllllllll"] },
+    "ghost": { "behind": true, "picture": ["..GGGG..", "GGGGGGGG", "GkkGGkkG", "GGGGGGGG", "GGGkkGGG", "GGGkkGGG", "GGGGGGGG", "GG.GG.GG"] },
+    "dust": { "comes": "grows", "picture": ["...EEEE...", ".EEEEEEEE.", "EEEEEEEEEE", "EEEEEEEEEE"] }
+  },
+  "steps": [
+    { "takes": 7, "walk": 4, "eyes": [0, 0], "move": { "bush": [-24, 0] } },
+    { "takes": 6, "move": { "ghost": [32, 0] } },
+    { "takes": 5, "eyes": [3, 0] },
+    { "takes": 3, "jump": 4, "arms": [9, 9] },
+    { "takes": 2, "jump": 0, "arms": [0, 0], "eyes": [-3, 0] },
+    { "takes": 3, "pace": "even", "walk": -4, "feet": [3, 0, 3, 0], "move": { "dust": [16, 0] } },
+    { "takes": 3, "pace": "even", "walk": -12, "feet": [0, 0, 0, 0] },
+    { "takes": 3, "dip": 4 },
+    { "takes": 5, "move": { "dust": "away" } },
+    { "takes": 14, "eyes": [2, 0] },
+    { "takes": 7, "move": { "ghost": "away" } },
+    { "takes": 7, "eyes": [3, 0] },
+    { "takes": 12, "look": "happy" },
+    { "takes": 8, "look": "open", "dip": 0, "walk": 0, "eyes": [0, 0], "move": { "bush": "away" } }
+  ]
+}

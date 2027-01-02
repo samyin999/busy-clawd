@@ -1,0 +1,28 @@
+{
+  "name": "Has three ideas",
+  "when": "waiting",
+  "colors": { "2": "#f7c62f" },
+  "things": {
+    "one": { "comes": "grows", "picture": [".yyyy.", "yyyyyy", "yyyyyy", ".yyyy.", ".KKKK."] },
+    "two": { "comes": "grows", "picture": [".yyyy.", "yyyyyy", "yyyyyy", ".yyyy.", ".KKKK."] },
+    "three": { "comes": "grows", "picture": [".222222.", "22222222", "22222222", "..2222..", "..KKKK.."] },
+    "rays": { "comes": "grows", "picture": ["..22............22..", "....................", "22................22", "....................", "..22............22.."] }
+  },
+  "steps": [
+    { "takes": 6, "eyes": [-2, -2] },
+    { "takes": 6, "eyes": [-3, -3], "move": { "one": [-14, 24] } },
+    { "takes": 9 },
+    { "takes": 4, "look": "shut", "move": { "one": "away" } },
+    { "takes": 6, "look": "open", "eyes": [3, -3], "move": { "two": [26, 24] } },
+    { "takes": 9 },
+    { "takes": 4, "look": "shut", "move": { "two": "away" } },
+    { "takes": 6, "look": "open", "dip": 2, "eyes": [0, 0] },
+    { "takes": 4, "dip": 0, "eyes": [0, -3], "arms": [7, 7], "move": { "three": [4, 24] } },
+    { "takes": 4, "look": "happy", "move": { "rays": [-8, 24] } },
+    { "takes": 8 },
+    { "takes": 3, "arms": [4, 4], "move": { "rays": "away" } },
+    { "takes": 4, "arms": [7, 7], "move": { "rays": [-8, 24] } },
+    { "takes": 14 },
+    { "takes": 6, "look": "open", "eyes": [0, 0], "arms": [0, 0], "move": { "rays": "away", "three": "away" } }
+  ]
+}

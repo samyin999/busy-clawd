@@ -1,0 +1,25 @@
+{
+  "name": "Caramel runs down a pudding",
+  "when": "waiting",
+  "colors": { "u": "#f0c95a", "b": "#9c4a14", "s": "#8a96a8" },
+  "things": {
+    "pudding": { "behind": true, "picture": ["....uuuuuu....", "..uuuuuuuuuu..", "..uuuuuuuuuu..", "..uuuuuuuuuu..", "ssssssssssssss"] },
+    "top": { "comes": "grows", "picture": ["..bbbbbb..", "bbbbbbbbbb"] },
+    "drips": { "comes": "grows", "picture": ["bbuubbuubb", "uuuubbuuuu"] },
+    "drop": { "comes": "grows", "picture": ["..bb..", "bbbbbb", "bbbbbb"] }
+  },
+  "steps": [
+    { "takes": 8, "walk": -8, "eyes": [3, 0], "move": { "pudding": [20, 0] } },
+    { "takes": 6, "eyes": [3, -3] },
+    { "takes": 6, "pace": "even", "move": { "drop": [28, 32] } },
+    { "takes": 5 },
+    { "takes": 5, "pace": "faster", "eyes": [3, -1], "move": { "drop": [28, 16] } },
+    { "takes": 2, "dip": 1, "move": { "top": [24, 12], "drop": "away" } },
+    { "takes": 7, "dip": 0, "eyes": [3, 0] },
+    { "takes": 3, "move": { "drips": [24, 4] } },
+    { "takes": 9, "eyes": [3, 1] },
+    { "takes": 5, "look": "happy", "arms": [0, 5] },
+    { "takes": 20 },
+    { "takes": 8, "look": "open", "arms": [0, 0], "eyes": [0, 0], "walk": 0, "move": { "drips": "away", "top": "away", "pudding": "away" } }
+  ]
+}

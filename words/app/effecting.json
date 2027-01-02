@@ -1,0 +1,30 @@
+{
+  "name": "Tips a domino, rings a bell",
+  "when": "waiting",
+  "things": {
+    "bell": { "picture": ["...OO...", "..oooo..", ".oooooo.", ".oooooo.", ".oooooo.", "oooooooo", "OOOOOOOO", "...OO..."] },
+    "up1": { "picture": ["uuu", "uuu", "ufu", "uuu", "uuu", "uuu", "uuu", "ufu", "uuu", "uuu", "uuu"] },
+    "up2": { "picture": ["qqq", "qqq", "qmq", "qqq", "qqq", "qqq", "qqq", "qmq", "qqq", "qqq", "qqq"] },
+    "tip1": { "picture": ["....uuu", "....uuu", "...uuuu", "...uuu.", "..uuuu.", "..uuu..", ".uuuu..", ".uuu...", "uuuu...", "uuu...."] },
+    "low1": { "picture": ["......uuu", "....uuuuu", "..uuuuuu.", "uuuuuu...", "uuuu.....", "uu......."] },
+    "tip2": { "picture": ["......qq", ".....qqq", "....qqqq", "...qqqq.", "..qqqq..", ".qqqq...", "qqqq....", "qqq....."] },
+    "ring": { "comes": "grows", "picture": ["oo..oo..oo", "oo..oo..oo", ".oo.oo.oo.", ".oo....oo."] }
+  },
+  "steps": [
+    { "takes": 8, "eyes": [3, 1], "move": { "up1": [30, 0], "up2": [36, 0], "bell": [41, 0] } },
+    { "takes": 6, "eyes": [3, 2] },
+    { "takes": 6, "arms": [0, 5], "lean": -1, "eyes": [2, 0] },
+    { "takes": 4 },
+    { "takes": 3, "pace": "faster", "arms": [0, 1], "lean": 2, "eyes": [3, 1] },
+    { "takes": 2, "move": { "tip1": [30, 0], "up1": "away" } },
+    { "takes": 6, "lean": 0, "arms": [0, 0], "eyes": [3, 2] },
+    { "takes": 2, "move": { "tip2": [36, 0], "up2": "away", "low1": [31, 0], "tip1": "away" } },
+    { "takes": 2, "eyes": [3, 0], "move": { "bell": [41, 2], "ring": [40, 11] } },
+    { "takes": 2, "arms": [2, 2], "move": { "bell": [40, 0] } },
+    { "repeat": 3, "steps": [ { "takes": 2, "move": { "bell": [41, 1], "ring": "away" } }, { "takes": 2, "move": { "bell": [40, 0], "ring": [40, 11] } } ] },
+    { "takes": 3, "eyes": [0, 0], "move": { "bell": [41, 0] } },
+    { "takes": 10, "look": "happy", "arms": [6, 6], "move": { "ring": "away" } },
+    { "takes": 5, "look": "open", "arms": [0, 0], "eyes": [3, 1] },
+    { "takes": 6, "eyes": [0, 0], "move": { "low1": "away", "tip2": "away", "bell": "away" } }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "name": "Loses to the wind",
+  "when": "waiting",
+  "colors": { "1": "#d8433b", "2": "#f0b04a", "s": "#7fb2cc" },
+  "things": {
+    "gustA": { "comes": "grows", "behind": true, "picture": ["...sssssss", "..........", "sssssss..."] },
+    "gustB": { "comes": "grows", "behind": true, "picture": ["...sssssss", "..........", "sssssss..."] },
+    "stick": { "picture": ["KK", "KK", "KK", "KK", "KK"] },
+    "top": { "comes": "grows", "picture": ["....112211....", "..2211221122..", "11221122112211"] },
+    "flipped": { "comes": "grows", "picture": ["11..........11", "1122......2211", "..2211..1122..", "....112211...."] }
+  },
+  "steps": [
+    { "takes": 8, "eyes": [3, -2], "arms": [0, 5], "move": { "stick": [24, 8], "top": [12, 28] } },
+    { "takes": 8, "look": "happy" },
+    { "takes": 3, "look": "open", "eyes": [3, 0], "move": { "gustA": [30, 8] } },
+    { "takes": 9, "pace": "even", "lean": -2, "look": "shut", "move": { "gustA": [-24, 8], "gustB": [30, 16] } },
+    { "takes": 5, "pace": "even", "lean": -3, "move": { "gustA": "away", "gustB": [4, 16] } },
+    { "takes": 6, "pace": "even", "move": { "gustB": [-24, 16], "top": "away", "flipped": [12, 24] } },
+    { "takes": 3, "move": { "gustB": "away" } },
+    { "takes": 6, "look": "open", "lean": 0, "eyes": [3, -3] },
+    { "takes": 10 },
+    { "takes": 6, "eyes": [0, 0] },
+    { "takes": 4, "look": "shut" },
+    { "takes": 4, "look": "open" },
+    { "takes": 4, "dip": 2, "move": { "flipped": "away" } },
+    { "takes": 4, "dip": 0, "move": { "top": [12, 28] } },
+    { "takes": 10, "look": "happy" },
+    { "takes": 7, "look": "open", "arms": [0, 0], "move": { "top": "away", "stick": "away" } }
+  ]
+}

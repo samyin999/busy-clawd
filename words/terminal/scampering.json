@@ -1,0 +1,30 @@
+{
+  "name": "Dashes off with an acorn",
+  "when": "waiting",
+  "colors": { "B": "#7d4f2b", "n": "#d09a45" },
+  "things": {
+    "puffR": { "comes": "grows", "picture": ["..yyyy..", "yyyyyyyy"] },
+    "puffL": { "comes": "grows", "picture": ["..yyyy..", "yyyyyyyy"] },
+    "acorn": { "onHead": true, "comes": "above", "picture": [".....BB.....", "..BBBBBBBB..", "BBBBBBBBBBBB", ".nnnnnnnnnn.", ".nnnnnnnnnn.", "..nnnnnnnn.."] }
+  },
+  "steps": [
+    { "takes": 5, "eyes": [0, -3] },
+    { "takes": 7, "arms": [9, 9], "move": { "acorn": [0, 0] } },
+    { "takes": 5, "eyes": [3, 0] },
+    { "takes": 2, "pace": "even", "walk": 4, "feet": [3, 0, 3, 0], "move": { "puffR": [-16, 0] } },
+    { "takes": 2, "pace": "even", "walk": 8, "feet": [0, 3, 0, 3] },
+    { "takes": 2, "pace": "even", "walk": 12, "feet": [0, 0, 0, 0] },
+    { "takes": 8, "eyes": [3, 0], "move": { "puffR": "away" } },
+    { "takes": 8, "eyes": [-3, 0] },
+    { "takes": 2, "pace": "even", "walk": 6, "feet": [0, 3, 0, 3], "move": { "puffL": [32, 0] } },
+    { "takes": 2, "pace": "even", "walk": 0, "feet": [3, 0, 3, 0] },
+    { "takes": 2, "pace": "even", "walk": -6, "feet": [0, 3, 0, 3] },
+    { "takes": 2, "pace": "even", "walk": -12, "feet": [0, 0, 0, 0] },
+    { "takes": 8, "eyes": [-3, 0], "move": { "puffL": "away" } },
+    { "takes": 7, "eyes": [3, 0] },
+    { "takes": 2, "pace": "even", "walk": -6, "feet": [3, 0, 3, 0] },
+    { "takes": 2, "pace": "even", "walk": 0, "feet": [0, 0, 0, 0], "eyes": [0, 0] },
+    { "takes": 16, "look": "happy" },
+    { "takes": 7, "look": "open", "arms": [0, 0], "move": { "acorn": "away" } }
+  ]
+}

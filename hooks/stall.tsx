@@ -4,7 +4,7 @@ import { isOwn } from './format'
 import { plain } from './json'
 import { layOutHis, packNameOf } from './own'
 import type { KindOfFile, Own } from './own'
-import { terminal } from './terminal'
+import { isOfText } from './terminal'
 
 /**
  * What the window says about what people made themselves: where the files go, with a button that makes that folder and copies its path, and
@@ -15,7 +15,7 @@ export { isOwn } from './format'
 /** Names from a file are only ever shown as text, and marked with the pack they are from wherever they are among others. */
 export const asYours = (id: string, name: string): string => (isOwn(id) ? `${name} (${packNameOf(id)})` : name)
 /** What somebody has on that has no file here: it is gone, or it was picked in the other place. It is as if there was nothing in that slot, so it had better be said. */
-export const gone = (id: string): string => `${plain(id.slice(id.indexOf(':') + 1))}, which has no file in ${terminal.isHere ? 'costumes-cli' : 'costumes-desktop'}`
+export const gone = (id: string): string => `${plain(id.slice(id.indexOf(':') + 1))}, which has no file in ${isOfText() ? 'costumes-cli' : 'costumes-desktop'}`
 /** What is one's own hangs in front, where it is found. */
 export const yoursFirst = <T,>(all: readonly (readonly [id: string, T])[]): readonly (readonly [id: string, T])[] => [...all.filter(([id]) => isOwn(id)), ...all.filter(([id]) => !isOwn(id))]
 

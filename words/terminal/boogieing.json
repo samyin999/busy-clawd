@@ -1,0 +1,24 @@
+{
+  "name": "Dances under a disco ball",
+  "when": "waiting",
+  "things": {
+    "ball": { "comes": "above", "picture": ["..KKppKKpp..", "KKppKKppKKpp", "ppKKppKKppKK", "KKppKKppKKpp", "ppKKppKKppKK", "..ppKKppKK.."] },
+    "spotsL": { "comes": "grows", "behind": true, "picture": ["cccc....", "cccc....", "........", "........", "....ffff", "....ffff"] },
+    "spotsR": { "comes": "grows", "behind": true, "picture": ["....LLLL", "....LLLL", "........", "........", "cccc....", "cccc...."] }
+  },
+  "steps": [
+    { "takes": 5, "eyes": [0, -3] },
+    { "takes": 9, "move": { "ball": [0, 24] } },
+    { "takes": 5, "move": { "spotsL": [-24, 0], "spotsR": [32, 16] } },
+    { "takes": 4, "eyes": [2, 0], "dip": 2 },
+    { "repeat": 3, "steps": [
+      { "takes": 4, "dip": -1, "lean": 2, "arms": [1, 8], "eyes": [3, -1], "move": { "spotsL": [-24, 16], "spotsR": [32, 0] } },
+      { "takes": 5 },
+      { "takes": 4, "dip": 1, "lean": -2, "arms": [8, 1], "eyes": [-3, -1], "move": { "spotsL": [-24, 0], "spotsR": [32, 16] } },
+      { "takes": 5 }
+    ] },
+    { "takes": 4, "dip": 0, "lean": 0, "arms": [7, 7], "look": "happy", "eyes": [0, 0] },
+    { "takes": 8 },
+    { "takes": 7, "look": "open", "arms": [0, 0], "move": { "ball": "away", "spotsL": "away", "spotsR": "away" } }
+  ]
+}

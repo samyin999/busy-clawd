@@ -1,0 +1,28 @@
+{
+  "name": "Sails a toy boat",
+  "when": "waiting",
+  "things": {
+    "river": { "picture": ["bbbbbbbbbbbbbbbb", "bbbbbbbbbbbbbbbb"] },
+    "ripple": { "comes": "grows", "picture": ["ffff....ffff", "............"] },
+    "boat": { "comes": "above", "picture": ["....YY....", "....YYYY..", "....YYYY..", "....YYYYYY", "rrrrrrrrrr", ".rrrrrrrr."] }
+  },
+  "steps": [
+    { "takes": 3, "eyes": [3, 1], "walk": -6, "feet": [2, 0, 2, 0] },
+    { "takes": 3, "walk": -12, "feet": [0, 0, 0, 0] },
+    { "takes": 6, "move": { "river": [16, 0] } },
+    { "takes": 8, "eyes": [3, 0], "arms": [0, 3], "move": { "boat": [16, 8] } },
+    { "takes": 4, "arms": [0, 0], "move": { "ripple": [16, 0] } },
+    { "takes": 14, "pace": "even", "move": { "ripple": [24, 0], "boat": [22, 8] } },
+    { "takes": 2, "move": { "ripple": "away" } },
+    { "takes": 2, "move": { "ripple": [16, 0] } },
+    { "takes": 14, "pace": "even", "look": "happy", "move": { "ripple": [24, 0], "boat": [28, 8] } },
+    { "takes": 5, "arms": [0, 8] },
+    { "takes": 5, "arms": [0, 3] },
+    { "takes": 5, "arms": [0, 8] },
+    { "takes": 5, "arms": [0, 3] },
+    { "takes": 2, "look": "open", "arms": [0, 0], "move": { "ripple": "away" } },
+    { "takes": 6, "move": { "boat": "away", "river": "away" } },
+    { "takes": 3, "eyes": [0, 0], "walk": -6, "feet": [0, 2, 0, 2] },
+    { "takes": 3, "walk": 0, "feet": [0, 0, 0, 0] }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "name": "Ticks the box",
+  "when": "waiting",
+  "things": {
+    "box": { "picture": ["KKKKKKKKKK", "KK......KK", "KK......KK", "KK......KK", "KK......KK", "KKKKKKKKKK"] },
+    "done": { "comes": "grows", "picture": ["gggggggggg", "ggggggghhg", "gggggghhgg", "ghhgghhggg", "gghhhhgggg", "ggghhggggg"] }
+  },
+  "steps": [
+    { "takes": 9, "walk": -4, "eyes": [3, 0], "move": { "box": [28, 0] } },
+    { "takes": 9, "eyes": [3, 1] },
+    { "takes": 6, "eyes": [0, 0] },
+    { "takes": 6, "eyes": [3, 0], "arms": [0, 7], "lean": -2 },
+    { "takes": 2, "pace": "faster", "arms": [0, 1], "lean": 3 },
+    { "takes": 3, "move": { "done": [28, 0] } },
+    { "takes": 8, "lean": 0, "arms": [0, 0], "eyes": [3, 0] },
+    { "takes": 4, "look": "happy", "dip": 2 },
+    { "takes": 5, "jump": 8, "dip": 0, "arms": [6, 6] },
+    { "takes": 22 },
+    { "takes": 8, "look": "open", "walk": 0, "arms": [0, 0], "eyes": [0, 0], "move": { "box": "away", "done": "away" } }
+  ]
+}

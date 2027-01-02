@@ -1,0 +1,28 @@
+{
+  "name": "Scurries after a mouse",
+  "when": "waiting",
+  "colors": { "M": "#8a8f9c", "n": "#e79aa8", "x": "#26262b" },
+  "things": {
+    "left": { "behind": true, "picture": ["..MMMM......", "..MnnMMMMM..", ".MxMMMMMMM..", "MMMMMMMMMMnn"] },
+    "right": { "behind": true, "picture": ["......MMMM..", "..MMMMMnnM..", "..MMMMMMMxM.", "nnMMMMMMMMMM"] }
+  },
+  "steps": [
+    { "takes": 7, "eyes": [3, 0], "move": { "left": [24, 0] } },
+    { "takes": 8, "eyes": [3, 1] },
+    { "takes": 6, "pace": "even", "eyes": [-3, 1], "move": { "left": [-24, 0] } },
+    { "takes": 2, "pace": "even", "lean": -2, "walk": -2, "feet": [3, 0, 3, 0] },
+    { "takes": 2, "pace": "even", "walk": -4, "feet": [0, 3, 0, 3], "move": { "left": "away" } },
+    { "takes": 2, "pace": "even", "walk": -6, "feet": [3, 0, 3, 0] },
+    { "takes": 2, "pace": "even", "walk": -8, "feet": [0, 3, 0, 3] },
+    { "takes": 3, "lean": 0, "walk": -8, "feet": [0, 0, 0, 0] },
+    { "takes": 7, "eyes": [3, 1], "move": { "right": [16, 0] } },
+    { "takes": 4 },
+    { "takes": 2, "pace": "even", "lean": 2, "walk": -5, "feet": [3, 0, 3, 0], "move": { "right": [18, 0] } },
+    { "takes": 2, "pace": "even", "walk": -2, "feet": [0, 3, 0, 3], "move": { "right": [20, 0] } },
+    { "takes": 2, "pace": "even", "walk": 1, "feet": [3, 0, 3, 0], "move": { "right": [22, 0] } },
+    { "takes": 2, "pace": "even", "walk": 4, "feet": [0, 3, 0, 3], "move": { "right": [24, 0] } },
+    { "takes": 3, "lean": 0, "walk": 0, "feet": [0, 0, 0, 0] },
+    { "takes": 18, "look": "happy" },
+    { "takes": 7, "look": "open", "eyes": [0, 0], "move": { "right": "away" } }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "name": "Stamps boxes on a belt",
+  "when": "waiting",
+  "colors": { "1": "#d9a866", "2": "#8f6532", "5": "#7d8a9a", "6": "#4f5b6a", "7": "#1fa35a" },
+  "things": {
+    "box": { "picture": ["22222222", "11111111", "11111111", "11111111"] },
+    "mark": { "picture": ["7777", "7777"] },
+    "belt": { "picture": ["5555555555555555", "6655665566556655"] },
+    "stamp": { "comes": "above", "picture": ["..2222..", "..2222..", "77777777", "77777777"] }
+  },
+  "steps": [
+    { "takes": 7, "eyes": [3, 1], "walk": -12, "move": { "belt": [16, 0], "stamp": [32, 32] } },
+    { "repeat": 2, "steps": [
+      { "takes": 6, "eyes": [3, 1], "move": { "box": [16, 8] } },
+      { "takes": 7, "pace": "even", "move": { "box": [32, 8] } },
+      { "takes": 4, "pace": "faster", "dip": 2, "move": { "stamp": [32, 12] } },
+      { "takes": 3, "move": { "mark": [36, 12] } },
+      { "takes": 4, "dip": 0, "move": { "stamp": [32, 32] } },
+      { "takes": 6 },
+      { "takes": 5, "move": { "box": "away", "mark": "away" } }
+    ] },
+    { "takes": 11, "look": "happy", "eyes": [0, 0], "arms": [4, 4] },
+    { "takes": 7, "look": "open", "arms": [0, 0], "walk": 0, "move": { "stamp": "away", "belt": "away" } }
+  ]
+}

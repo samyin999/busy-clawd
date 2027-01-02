@@ -1,0 +1,24 @@
+{
+  "name": "Thinks until his brain grows",
+  "when": "waiting",
+  "colors": { "c": "#f08fb0", "D": "#b8406f" },
+  "things": {
+    "small": { "comes": "grows", "onHead": true, "picture": [".ccDDcc.", "cccDDccc", "cccccccc"] },
+    "big": { "comes": "grows", "onHead": true, "picture": ["...ccccDDcccc...", ".cccDDcDDcDDccc.", "cDDccDcDDcDccDDc", "cccDDccDDccDDccc", "..cccccccccccc.."] }
+  },
+  "steps": [
+    { "takes": 6, "eyes": [0, -3] },
+    { "takes": 6, "move": { "small": [4, 0] } },
+    { "takes": 8 },
+    { "takes": 6, "look": "shut", "dip": 2, "arms": [3, 3] },
+    { "takes": 3, "dip": 3 },
+    { "takes": 3, "dip": 2 },
+    { "takes": 3, "dip": 3 },
+    { "takes": 4, "dip": 0, "look": "open", "eyes": [0, -3], "arms": [0, 0], "move": { "big": [-4, 0] } },
+    { "takes": 2, "move": { "small": "away" } },
+    { "takes": 10 },
+    { "takes": 5, "look": "happy", "arms": [6, 6] },
+    { "takes": 20 },
+    { "takes": 8, "look": "open", "arms": [0, 0], "eyes": [0, 0], "move": { "big": "away" } }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "name": "Ambles by in a cowboy hat",
+  "when": "waiting",
+  "things": {
+    "cactus": { "behind": true, "picture": [
+      "......ggg......",
+      ".....ggGgg.....",
+      ".....ggGgg.....",
+      ".....ggGgg.....",
+      ".....ggGgg..ggg",
+      "ggg..ggGgg..ggg",
+      "ggg..ggGgg..ggg",
+      "ggg..ggGgg..ggg",
+      "ggg..ggGggggggg",
+      "ggg..ggGggggggg",
+      "ggggggggggggg..",
+      "gggggggggg.....",
+      ".ggggggGgg.....",
+      ".....ggGgg.....",
+      ".....ggGgg.....",
+      ".....ggGgg.....",
+      ".....ggGgg.....",
+      ".....ggGgg.....",
+      ".....ggGgg.....",
+      ".....ggGgg.....",
+      ".....ggGgg.....",
+      ".....ggGgg.....",
+      ".....ggGgg.....",
+      ".....ggGgg....."
+    ] },
+    "hat": { "onHead": true, "comes": "above", "picture": [
+      "..........TTTT....TTTT..........",
+      ".........TTTTTTTTTTTTTT.........",
+      ".........TTTTTTTTTTTTTT.........",
+      ".........TTTTTTTTTTTTTT.........",
+      ".........TTTTTTTTTTTTTT.........",
+      "TT.......TTTTTTTTTTTTTT.......TT",
+      "TTT......oooooooooooooo......TTT",
+      ".TTTT....oooooooooooooo....TTTT.",
+      "..TTTTTTTTTTTTTTTTTTTTTTTTTTTT..",
+      "....TTTTTTTTTTTTTTTTTTTTTTTT...."
+    ] }
+  },
+  "steps": [
+    { "takes": 7, "eyes": [0, -3], "move": {"hat": [-4, 0]} },
+    { "takes": 4, "eyes": [2, 0], "dip": 1 },
+    { "takes": 5, "dip": 0, "move": {"cactus": [35, 0]} },
+    { "takes": 6, "pace": "even", "lean": 2, "feet": [2, 0, 2, 0], "move": {"cactus": [28, 0]} },
+    { "takes": 6, "pace": "even", "lean": -2, "feet": [0, 2, 0, 2], "move": {"cactus": [22, 0]} },
+    { "takes": 6, "pace": "even", "lean": 2, "feet": [2, 0, 2, 0], "move": {"cactus": [15, 0]} },
+    { "takes": 6, "pace": "even", "lean": -2, "feet": [0, 2, 0, 2], "move": {"cactus": [9, 0]} },
+    { "takes": 6, "pace": "even", "lean": 2, "feet": [2, 0, 2, 0], "move": {"cactus": [2, 0]} },
+    { "takes": 6, "pace": "even", "lean": -2, "feet": [0, 2, 0, 2], "move": {"cactus": [-4, 0]}, "eyes": [-2, 0] },
+    { "takes": 6, "pace": "even", "lean": 2, "feet": [2, 0, 2, 0], "move": {"cactus": [-11, 0]} },
+    { "takes": 6, "pace": "even", "lean": -2, "feet": [0, 2, 0, 2], "move": {"cactus": [-17, 0]}, "eyes": [1, 0] },
+    { "takes": 6, "pace": "even", "lean": 2, "feet": [2, 0, 2, 0], "move": {"cactus": [-24, 0]} },
+    { "takes": 5, "lean": 0, "feet": [0, 0, 0, 0], "eyes": [0, 0], "move": {"cactus": "away"} },
+    { "takes": 4, "look": "happy", "arms": [0, 9] },
+    { "takes": 9 },
+    { "takes": 4, "arms": [0, 0] },
+    { "takes": 6, "move": {"hat": "away"} }
+  ]
+}

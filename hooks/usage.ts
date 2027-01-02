@@ -7,7 +7,7 @@ import { holds, keeper } from './keeper'
 import { fits, isTicked, pick } from './repertoire'
 import type { Turn } from './repertoire'
 import { isTwelve, SPENT } from './spent'
-import { terminal } from './terminal'
+import { isOfText } from './terminal'
 
 /**
  * Whether the account is out of usage, what he does meanwhile, and when to look whether there is some again. The timer for
@@ -35,12 +35,12 @@ export async function lookAtLast($: EngineInterface): Promise<void> {
 async function possible($: EngineInterface, isRoom: boolean): Promise<(turn: Turn) => boolean> {
   const hasTwo = isRoom && (await companyNow($)) >= 2
 
-  return turn => fits(terminal.isHere)(turn) && (turn.id !== 'bar' || hasTwo)
+  return turn => fits(isOfText())(turn) && (turn.id !== 'bar' || hasTwo)
 }
 async function choose($: EngineInterface, isRoom: boolean): Promise<string> {
   const how = pick(SPENT, await chosenNow($), last.known().now, await possible($, isRoom))?.id ?? 'slump'
   // In a terminal there is nothing to take turns with, and nobody in the app is to miss theirs for that.
-  if (!terminal.isHere) void last.keep(holds($, 'spent'), how)
+  if (!isOfText()) void last.keep(holds($, 'spent'), how)
 
   return how
 }

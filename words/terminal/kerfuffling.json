@@ -1,0 +1,31 @@
+{
+  "name": "Fights a pigeon for a crumb",
+  "when": "waiting",
+  "colors": { "P": "#6f7f9c", "1": "#e0b060", "2": "#c0b5a6", "3": "#978b7c" },
+  "things": {
+    "bread": { "picture": ["1111", "1111"] },
+    "pigeon": { "picture": ["..PPPP...", "ooPhPP...", "..vvPPPPP", "..vvPPPPP", "..PPPPPP.", "....CC..."] },
+    "mine": { "comes": "grows", "picture": ["1111", "1111"] },
+    "his": { "comes": "grows", "picture": ["1111", "1111"] },
+    "cloud": { "comes": "grows", "picture": ["...2222.222..", ".22222222222.", "2233322223332", "2322222232222", "2222233322222", ".22223222222."] },
+    "starA": { "comes": "grows", "picture": ["..oo..", "oooooo", ".oooo.", ".o..o."] },
+    "starB": { "comes": "grows", "picture": ["..oo..", "oooooo", ".oooo.", ".o..o."] }
+  },
+  "steps": [
+    { "takes": 6, "walk": -4, "eyes": [3, 1], "move": { "bread": [24, 0] } },
+    { "takes": 7, "move": { "pigeon": [32, 0] } },
+    { "takes": 8, "eyes": [3, 0] },
+    { "takes": 3, "look": "shut", "move": { "cloud": [24, 0] } },
+    { "repeat": 3, "steps": [
+      { "takes": 2, "arms": [7, 0], "move": { "cloud": [20, 0], "starA": [20, 24], "starB": "away", "bread": "away" } },
+      { "takes": 4 },
+      { "takes": 2, "arms": [0, 7], "move": { "cloud": [24, 0], "starB": [36, 24], "starA": "away" } },
+      { "takes": 4 }
+    ] },
+    { "takes": 3, "arms": [0, 0], "move": { "starB": "away", "mine": [-16, 8], "his": [24, 0] } },
+    { "takes": 5, "look": "open", "eyes": [3, 1], "move": { "cloud": "away" } },
+    { "takes": 6, "eyes": [3, 0] },
+    { "takes": 14, "look": "happy" },
+    { "takes": 8, "walk": 0, "look": "open", "eyes": [0, 0], "move": { "pigeon": "away", "his": "away", "mine": "away" } }
+  ]
+}

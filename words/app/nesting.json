@@ -1,0 +1,31 @@
+{
+  "name": "Gets a nest on his head",
+  "when": "waiting",
+  "colors": { "s": "#a9713c", "S": "#7d4f28", "1": "#cf9a5a", "2": "#3f97d6", "3": "#f5b335", "4": "#bfe2f5", "5": "#17202a" },
+  "things": {
+    "bird": { "comes": "above", "onHead": true, "picture": ["....2222....", "...222222...", "...22255233.", "22.222552333", "222222222...", "2222224444..", ".222244444..", "..22444444..", "...444444...", "....4444...."] },
+    "twigA": { "comes": "above", "onHead": true, "picture": ["SS..SSSSSSSSSSSS", "SSSSSSSSSSSS..SS"] },
+    "twigB": { "comes": "above", "onHead": true, "picture": ["11..............11", "..1111111111111111", "1111111111111111.."] },
+    "twigC": { "comes": "above", "onHead": true, "picture": ["ss................ss", "ssssssssssssssssss..", "..ssssssssssssssssss"] }
+  },
+  "steps": [
+    { "takes": 6, "eyes": [0, -3] },
+    { "takes": 6, "pace": "faster", "move": { "twigA": [4, 0] } },
+    { "takes": 2, "dip": 1, "look": "shut", "eyes": [0, 0] },
+    { "takes": 6, "dip": 0, "look": "open", "eyes": [0, -3] },
+    { "takes": 6, "pace": "faster", "move": { "twigB": [3, 2] } },
+    { "takes": 2, "dip": 1, "look": "shut", "eyes": [0, 0] },
+    { "takes": 6, "dip": 0, "look": "open", "eyes": [0, -3] },
+    { "takes": 6, "pace": "faster", "move": { "twigC": [2, 4] } },
+    { "takes": 2, "dip": 1, "look": "shut", "eyes": [0, 0] },
+    { "takes": 6, "dip": 0, "look": "open", "eyes": [1, -3] },
+    { "takes": 6, "pace": "slower", "move": { "bird": [6, 11] } },
+    { "takes": 6, "move": { "bird": [6, 4] } },
+    { "takes": 3, "dip": 1 },
+    { "takes": 4, "dip": 0, "eyes": [0, 0] },
+    { "takes": 4, "look": "happy" },
+    { "repeat": 2, "steps": [ { "takes": 3, "move": { "bird": [6, 6] } }, { "takes": 3, "move": { "bird": [6, 4] } } ] },
+    { "takes": 6 },
+    { "takes": 7, "look": "open", "eyes": [0, -3], "move": { "bird": "away", "twigA": "away", "twigB": "away", "twigC": "away" } }
+  ]
+}

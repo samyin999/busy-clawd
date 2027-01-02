@@ -1,0 +1,57 @@
+{
+  "name": "Skips in a daisy crown",
+  "when": "waiting",
+  "colors": { "1": "#b9c5f6" },
+  "things": {
+    "crown": { "onHead": true, "comes": "above", "picture": [
+      "..11......11......11..",
+      ".1111....1111....1111.",
+      "11oo11gg11oo11gg11oo11",
+      "11oo11gg11oo11gg11oo11",
+      ".1111....1111....1111.",
+      "..11......11......11.."
+    ] },
+    "flowerR": { "comes": "grows", "behind": true, "picture": [
+      "..cc..",
+      "cccccc",
+      "ccoocc",
+      "ccoocc",
+      "cccccc",
+      "..cc..",
+      "..gg..",
+      "..gg..",
+      "gggg.."
+    ] },
+    "flowerL": { "comes": "grows", "behind": true, "picture": [
+      "..vv..",
+      "vvvvvv",
+      "vvoovv",
+      "vvoovv",
+      "vvvvvv",
+      "..vv..",
+      "..gg..",
+      "..gg..",
+      "..gggg"
+    ] }
+  },
+  "steps": [
+    { "takes": 8, "eyes": [0, -3], "move": { "crown": [1, 0] } },
+    { "takes": 4, "eyes": [0, 0], "dip": 1 },
+    { "takes": 5, "look": "happy", "dip": 0 },
+    { "takes": 5, "look": "open", "eyes": [2, 0], "jump": 5, "walk": 4, "lean": 2, "arms": [6, 1], "feet": [0, 3, 0, 3] },
+    { "takes": 5, "jump": 5, "walk": 8, "lean": -2, "arms": [1, 6], "feet": [3, 0, 3, 0] },
+    { "takes": 5, "jump": 5, "walk": 12, "lean": 1, "arms": [6, 1], "feet": [0, 3, 0, 3] },
+    { "takes": 4, "feet": [0, 0, 0, 0], "lean": 0, "arms": [3, 3], "eyes": [3, 1], "move": { "flowerR": [43, 0] } },
+    { "takes": 4, "eyes": [-2, 0] },
+    { "takes": 5, "jump": 5, "walk": 7, "lean": -2, "arms": [1, 6], "feet": [3, 0, 3, 0] },
+    { "takes": 5, "jump": 5, "walk": 2, "lean": 2, "arms": [6, 1], "feet": [0, 3, 0, 3] },
+    { "takes": 5, "jump": 5, "walk": -3, "lean": -2, "arms": [1, 6], "feet": [3, 0, 3, 0] },
+    { "takes": 5, "jump": 5, "walk": -8, "lean": 1, "arms": [6, 1], "feet": [0, 3, 0, 3] },
+    { "takes": 4, "feet": [0, 0, 0, 0], "lean": 0, "arms": [3, 3], "eyes": [-3, 1], "move": { "flowerL": [-21, 0] } },
+    { "takes": 4, "eyes": [1, 0] },
+    { "takes": 5, "jump": 5, "walk": -4, "lean": 2, "arms": [6, 1], "feet": [0, 3, 0, 3] },
+    { "takes": 5, "jump": 5, "walk": 0, "lean": 0, "arms": [6, 6], "eyes": [0, 0], "feet": [0, 0, 0, 0] },
+    { "takes": 9, "look": "happy", "arms": [3, 3] },
+    { "takes": 7, "arms": [0, 0], "move": { "crown": "away", "flowerR": "away", "flowerL": "away" } }
+  ]
+}

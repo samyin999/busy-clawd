@@ -1,0 +1,38 @@
+{
+  "name": "Throws a vase on a wheel",
+  "when": "waiting",
+  "things": {
+    "lump": {"picture": ["..........", "..........", "..........", "..........", "..........", "..........", "..........", "..qqqqqq..", ".qqqqqqqq.", "qqqqqqqqqq", "qqqqqqqqqq", "qqqqqqqqqq"]},
+    "tall": {"picture": ["..........", "..........", "..........", "..qqqqqq..", ".qqqqqqqq.", ".qqqqqqqq.", ".qqqqqqqq.", ".qqqqqqqq.", ".qqqqqqqq.", ".qqqqqqqq.", ".qqqqqqqq.", ".qqqqqqqq."]},
+    "vase": {"picture": [".qqqqqqqq.", "..qqqqqq..", "...qqqq...", "...qqqq...", "..qqqqqq..", ".qqqqqqqq.", "qqqqqqqqqq", "qqqqqqqqqq", "qqqqqqqqqq", ".qqqqqqqq.", "..qqqqqq..", "..qqqqqq.."]},
+    "rim": {"picture": ["................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "llllllllllllllll", "llllllllllllllll", "llllllllllllllll", "................", "................", "................", "................"]},
+    "ma": {"picture": ["....", "....", "....", "....", "....", "....", "....", "....", "....", "....", "....", "....", "uuuu", "uuuu", "uuuu"]},
+    "mb": {"picture": ["....", "....", "....", "....", "....", "....", "....", "....", "....", "....", "....", "....", "uuuu", "uuuu", "uuuu"]},
+    "base": {"picture": ["................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", ".yyyyyyyyyyyyyy.", ".yyyyyyyyyyyyyy.", ".yyyyyyyyyyyyyy.", ".yyyyyyyyyyyyyy."]}
+  },
+  "steps": [
+    {"takes": 7, "eyes": [3, 2], "move": {"rim": [31, 0], "base": [31, 0], "ma": [32, 4], "mb": [42, 0]}},
+    {"takes": 6, "eyes": [3, 1], "move": {"lump": [34, 7]}},
+    {"takes": 4, "pace": "even", "walk": 4, "lean": 2, "arms": [0, 0], "move": {"ma": [42, 4], "mb": [32, 0]}},
+    {"takes": 1, "pace": "even", "move": {"ma": [42, 0], "mb": [32, 4]}},
+    {"takes": 3, "pace": "even", "arms": [0, 1], "move": {"mb": [42, 4], "ma": [32, 0]}},
+    {"takes": 1, "pace": "even", "move": {"mb": [42, 0], "ma": [32, 4]}},
+    {"takes": 5, "pace": "even", "arms": [0, 3], "eyes": [3, 0], "move": {"ma": [42, 4], "mb": [32, 0], "tall": [34, 7]}},
+    {"takes": 1, "pace": "even", "move": {"ma": [42, 0], "mb": [32, 4]}},
+    {"takes": 3, "pace": "even", "arms": [0, 1], "move": {"mb": [42, 4], "ma": [32, 0], "lump": "away"}},
+    {"takes": 1, "pace": "even", "move": {"mb": [42, 0], "ma": [32, 4]}},
+    {"takes": 3, "pace": "even", "arms": [0, 2], "move": {"ma": [42, 4], "mb": [32, 0]}},
+    {"takes": 1, "pace": "even", "move": {"ma": [42, 0], "mb": [32, 4]}},
+    {"takes": 3, "pace": "even", "arms": [0, 4], "move": {"mb": [42, 4], "ma": [32, 0]}},
+    {"takes": 1, "pace": "even", "move": {"mb": [42, 0], "ma": [32, 4]}},
+    {"takes": 6, "pace": "even", "arms": [0, 7], "eyes": [3, -1], "move": {"ma": [42, 4], "mb": [32, 0], "vase": [34, 7]}},
+    {"takes": 1, "pace": "even", "move": {"ma": [42, 0], "mb": [32, 4]}},
+    {"takes": 3, "pace": "even", "arms": [0, 5], "move": {"mb": [42, 4], "ma": [32, 0], "tall": "away"}},
+    {"takes": 1, "pace": "even", "move": {"mb": [42, 0], "ma": [32, 4]}},
+    {"takes": 3, "pace": "even", "arms": [0, 6], "move": {"ma": [42, 4], "mb": [32, 0]}},
+    {"takes": 1, "pace": "even", "move": {"ma": [42, 0], "mb": [32, 4]}},
+    {"takes": 6, "pace": "slower", "walk": 0, "lean": 0, "arms": [0, 0], "eyes": [3, 0], "move": {"mb": [38, 4]}},
+    {"takes": 4, "eyes": [0, 0]},
+    {"takes": 12, "look": "happy", "arms": [2, 2]}
+  ]
+}

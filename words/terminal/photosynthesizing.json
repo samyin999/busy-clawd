@@ -1,0 +1,23 @@
+{
+  "name": "Grows a leaf in the sun",
+  "when": "waiting",
+  "colors": { "1": "#fcc42e", "2": "#f08a1c", "3": "#45a845" },
+  "things": {
+    "sun": { "comes": "above", "picture": ["2...22...2", "..111111..", "2211111122", "2211111122", "..111111..", "2...22...2"] },
+    "bud": { "comes": "grows", "onHead": true, "picture": ["3333", "..33"] },
+    "leaf": { "comes": "grows", "onHead": true, "picture": ["333..333..", "3333333333", "..333333..", "....33....", "....33...."] }
+  },
+  "steps": [
+    { "takes": 6, "eyes": [3, -3] },
+    { "takes": 10, "pace": "slower", "move": { "sun": [28, 24] } },
+    { "takes": 9, "look": "happy", "arms": [3, 3] },
+    { "takes": 6, "move": { "bud": [8, 0] } },
+    { "takes": 9 },
+    { "takes": 8, "arms": [5, 5], "move": { "leaf": [4, 0] } },
+    { "takes": 1, "move": { "bud": "away" } },
+    { "takes": 8, "look": "open", "eyes": [0, -3], "arms": [0, 0] },
+    { "takes": 14, "look": "happy", "eyes": [0, 0] },
+    { "takes": 8, "look": "open", "eyes": [3, -2], "move": { "sun": "away" } },
+    { "takes": 6, "eyes": [0, 0], "move": { "leaf": "away" } }
+  ]
+}

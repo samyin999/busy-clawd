@@ -1,0 +1,29 @@
+{
+  "name": "Paints one brush stroke",
+  "when": "waiting",
+  "colors": { "s": "#a8703c", "S": "#4a3222" },
+  "things": {
+    "sheet": { "picture": [".............", ".............", "wwwwwwwwwwwww", "wwwwwwwwwwwww", "wwwwwwwwwwwww", "wwwwwwwwwwwww", "wwwwwwwwwwwww", "wwwwwwwwwwwww", "wwwwwwwwwwwww", "wwwwwwwwwwwww", "wwwwwwwwwwwww", "wwwwwwwwwwwww", "wwwwwwwwwwwww"] },
+    "low": { "picture": ["..........", "..........", "..........", "..........", "..........", "..........", "..........", "..........", "..........", "..uuuuuuuu", "uuuuuuuuu.", "uuuuuuu..."] },
+    "mid": { "picture": ["......", "......", "......", "......", "......", "......", "..uuuu", ".uuuuu", "uuuuuu"] },
+    "top": { "picture": ["....", "....", "....", "..uu", ".uuu", "uuuu"] },
+    "easel": { "picture": ["sssssssssssssssss", "sssssssssssssssss", "ss.............ss", "ss.............ss", "ss.............ss", "ss.............ss", "ss.............ss", "ss.............ss", "ss.............ss", "ss.............ss", "ss.............ss", "ss.............ss", "ss.............ss", "sssssssssssssssss", "sssssssssssssssss", "ssSSSSSSSSSSSSSss", "ssSSSSSSSSSSSSSss", "ssSSSSSSSSSSSSSss", "ssSSSSSSSSSSSSSss", "ssSSSSSSSSSSSSSss", "ssSSSSSSSSSSSSSss"] },
+    "brush": { "picture": ["..........uuu.", "ooooooooKKuuuu", "ooooooooKKuuuu", "..........uuu."] }
+  },
+  "steps": [
+    { "takes": 9, "eyes": [3, 0], "move": { "easel": [33, 0], "sheet": [35, 8] } },
+    { "takes": 7, "eyes": [2, 1], "arms": [0, 1], "walk": -4, "move": { "brush": [23, 9] } },
+    { "takes": 5, "eyes": [3, 1], "arms": [0, 2], "walk": -3, "move": { "brush": [24, 10] } },
+    { "takes": 6, "eyes": [3, 0], "arms": [0, 1], "walk": 3, "move": { "brush": [30, 9], "low": [36, 9] } },
+    { "takes": 4, "eyes": [3, -1], "arms": [0, 4], "walk": 4, "move": { "brush": [31, 12], "mid": [41, 12] } },
+    { "takes": 4, "eyes": [3, -2], "arms": [0, 7], "walk": 5, "move": { "brush": [32, 15], "top": [43, 15] } },
+    { "takes": 8, "eyes": [2, 0], "arms": [0, 1], "walk": -6, "move": { "brush": [21, 9] } },
+    { "takes": 5, "arms": [0, 0], "move": { "brush": "away" } },
+    { "takes": 6, "eyes": [3, -1] },
+    { "takes": 4, "eyes": [1, 1], "dip": 3 },
+    { "takes": 4, "eyes": [1, -1], "dip": 0 },
+    { "takes": 4, "eyes": [1, 1], "dip": 3 },
+    { "takes": 4, "eyes": [0, 0], "dip": 0 },
+    { "takes": 12, "look": "happy" }
+  ]
+}

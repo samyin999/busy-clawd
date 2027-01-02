@@ -1,0 +1,29 @@
+{
+  "name": "Pounces on a red dot",
+  "when": "waiting",
+  "colors": { "s": "#e5152b" },
+  "things": { "dot": { "comes": "grows", "behind": true, "picture": [".ssss.", "ssssss", ".ssss."] } },
+  "steps": [
+    { "takes": 5, "eyes": [3, 2], "move": { "dot": [32, 0] } },
+    { "takes": 4 },
+    { "takes": 2, "move": { "dot": [36, 0] } },
+    { "takes": 3 },
+    { "takes": 2, "move": { "dot": [32, 0] } },
+    { "takes": 5, "dip": 4, "lean": -2 },
+    { "repeat": 2, "steps": [
+      { "takes": 2, "lean": 0, "feet": [0, 0, 2, 0] },
+      { "takes": 2, "lean": -2, "feet": [2, 0, 0, 0] }
+    ] },
+    { "takes": 6, "dip": 1, "lean": 2, "walk": 12, "feet": [0, 0, 0, 0], "jump": 8 },
+    { "takes": 4, "lean": 0, "eyes": [0, 3], "dip": 4, "move": { "dot": "away" } },
+    { "takes": 7, "look": "happy" },
+    { "takes": 4, "look": "open", "dip": 0, "eyes": [-3, 2], "move": { "dot": [-12, 0] } },
+    { "takes": 12 },
+    { "takes": 4, "move": { "dot": "away" } },
+    { "takes": 5, "eyes": [0, 0] },
+    { "takes": 3, "walk": 8, "feet": [2, 0, 2, 0] },
+    { "takes": 3, "walk": 4, "feet": [0, 2, 0, 2] },
+    { "takes": 3, "walk": 0, "feet": [0, 0, 0, 0] },
+    { "takes": 9, "look": "happy" }
+  ]
+}

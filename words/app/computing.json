@@ -1,0 +1,57 @@
+{
+  "name": "Feeds a card to a mainframe",
+  "when": "waiting",
+  "things": {
+    "tape": { "picture": ["YYYYYY", "YYkkYY", "YYkkYY", "YYYYYY", "YYkkYY", "YYkkYY", "YYYYYY", "YYkkYY", "YYkkYY", "YYYYYY", "YYkkYY", "YYkkYY", "YYYYYY", "YYkkYY", "YYkkYY", "YYYYYY"] },
+    "card": { "picture": ["ooooo..", "oooooo.", "okkokko", "okkokko", "ooooooo", "ooooooo"] },
+    "machine": { "picture": [
+      "..uuuuuuuuuuuuuuuu",
+      "..uuuuuuuuuuuuuuuu",
+      "..uulllluuuulllluu",
+      "..ulllllluullllllu",
+      "..ullkklluullkkllu",
+      "..ullkklluullkkllu",
+      "..ulllllluullllllu",
+      "..uulllluuuulllluu",
+      "..uuuuuuuuuuuuuuuu",
+      "..uuuuuuuuuuuuuuuu",
+      "..unnnnnnnnnnnnnnu",
+      "..unnNNnnNNnnNNnnu",
+      "yyunnNNnnNNnnNNnnu",
+      "yyunnnnnnnnnnnnnnu",
+      "yyunnnnnnnnnnnnnnu",
+      "yyunnNNnnNNnnNNnnu",
+      "yyunnNNnnNNnnNNnnu",
+      "yyunnnnnnnnnnnnnnu",
+      "yyuuuuuuuuuuuuuuuu",
+      "yyuuuuuuuuuuuuuuuu",
+      "..uuuuuuuuuuuuuuuu",
+      "..uuuuuuuuuuuuuuuu",
+      "..uuuuuuuuuuuuuuuu",
+      "..uuuuuuuuuuuuuuuu",
+      "..uuuuuuuuuuuuuuuu",
+      "..uuuuuuuuuuuuuuuu"
+    ] },
+    "one": { "comes": "grows", "picture": ["LL......LL", "LL......LL", "..........", "..........", "....YY....", "....YY...."] },
+    "two": { "comes": "grows", "picture": ["....cc....", "....cc....", "..........", "..........", "LL......LL", "LL......LL"] }
+  },
+  "steps": [
+    { "takes": 9, "eyes": [3, 0], "move": { "machine": [32, 0], "tape": [40, 8] } },
+    { "takes": 7, "eyes": [3, 2], "arms": [0, 0], "move": { "card": [25, 8] } },
+    { "takes": 5, "eyes": [3, 0], "lean": -1 },
+    { "takes": 7, "lean": 3, "move": { "card": [33, 8] } },
+    { "takes": 3, "lean": 0, "move": { "card": "away" } },
+    { "repeat": 3, "steps": [
+      { "takes": 3, "eyes": [3, -1], "move": { "one": [37, 9], "two": "away" } },
+      { "takes": 3, "move": { "two": [37, 9], "one": "away" } }
+    ] },
+    { "takes": 3, "pace": "even", "eyes": [3, -2], "move": { "one": [37, 9], "two": "away", "tape": [40, 12] } },
+    { "takes": 3, "pace": "even", "move": { "two": [37, 9], "one": "away", "tape": [40, 16] } },
+    { "takes": 3, "pace": "even", "eyes": [3, -3], "move": { "one": [37, 9], "two": "away", "tape": [40, 20] } },
+    { "takes": 3, "pace": "even", "move": { "two": [37, 9], "one": "away", "tape": [40, 24] } },
+    { "takes": 6, "move": { "two": "away" } },
+    { "takes": 4, "eyes": [0, 0] },
+    { "takes": 12, "look": "happy", "arms": [5, 5] },
+    { "takes": 6, "look": "open", "arms": [0, 0], "eyes": [1, 0], "move": { "tape": [40, 8] } }
+  ]
+}

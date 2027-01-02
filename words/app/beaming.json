@@ -1,0 +1,30 @@
+{
+  "name": "Smiles until he shines",
+  "when": "waiting",
+  "things": {
+    "up": { "comes": "grows", "behind": true, "picture": ["........YY........", "........YY........", "YY......YY......YY", "YY......YY......YY", "YY......YY......YY", "YY......YY......YY", "YY......YY......YY"] },
+    "cornerL": { "comes": "grows", "behind": true, "picture": ["oo....", "ooo...", ".ooo..", "..ooo.", "...ooo", "....oo"] },
+    "cornerR": { "comes": "grows", "behind": true, "picture": ["....oo", "...ooo", "..ooo.", ".ooo..", "ooo...", "oo...."] },
+    "sideL": { "comes": "grows", "behind": true, "picture": ["YYYYYY", "YYYYYY"] },
+    "sideR": { "comes": "grows", "behind": true, "picture": ["YYYYYY", "YYYYYY"] },
+    "smile": { "comes": "grows", "picture": ["ii....ii", "iiiiiiii", ".iiiiii."] },
+    "grin": { "comes": "grows", "picture": ["iiiiiiiiiiii", "iwwwwwwwwwwi", "iwwwwwwwwwwi", ".iiwwwwwwii.", "...iiiiii..."] }
+  },
+  "steps": [
+    { "takes": 6, "eyes": [2, -2] },
+    { "takes": 6, "eyes": [0, 0] },
+    { "takes": 4, "look": "happy", "move": { "smile": [8, 7] } },
+    { "takes": 6, "move": { "up": [3, 8], "cornerL": [4, 8], "cornerR": [14, 8], "sideL": [2, 15], "sideR": [16, 15] } },
+    { "takes": 4, "move": { "grin": [6, 5], "smile": "away" } },
+    { "takes": 7, "pace": "slower", "arms": [2, 2], "move": { "up": [3, 22], "cornerL": [-8, 21], "cornerR": [26, 21], "sideL": [-9, 16], "sideR": [27, 16] } },
+    { "repeat": 4, "steps": [
+      { "takes": 5, "move": { "up": [3, 25], "cornerL": [-10, 23], "cornerR": [28, 23], "sideL": [-12, 16], "sideR": [30, 16] } },
+      { "takes": 5, "move": { "up": [3, 22], "cornerL": [-8, 21], "cornerR": [26, 21], "sideL": [-9, 16], "sideR": [27, 16] } }
+    ] },
+    { "takes": 7, "arms": [0, 0], "move": { "smile": [8, 7], "up": [3, 8], "cornerL": [4, 8], "cornerR": [14, 8], "sideL": [2, 15], "sideR": [16, 15] } },
+    { "takes": 2, "move": { "grin": "away" } },
+    { "takes": 2, "move": { "up": "away", "cornerL": "away", "cornerR": "away", "sideL": "away", "sideR": "away" } },
+    { "takes": 6 },
+    { "takes": 4, "look": "open", "move": { "smile": "away" } }
+  ]
+}

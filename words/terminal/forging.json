@@ -1,0 +1,28 @@
+{
+  "name": "Hammers out a sword",
+  "when": "waiting",
+  "colors": { "s": "#7d8799", "l": "#a9b4c6" },
+  "things": {
+    "anvil": { "picture": ["ssssssssss", "...ssss...", "..ssssss.."] },
+    "bar": { "comes": "grows", "picture": ["aaaaaaaa"] },
+    "hammer": { "picture": [".....llll", "TTTTTllll", ".....llll"] },
+    "spark": { "comes": "grows", "picture": ["YY......YY", "..YY..YY.."] },
+    "sword": { "comes": "grows", "picture": ["..ll..", "..ll..", "..ll..", "..ll..", "..ll..", "..ll..", "oooooo", "..TT.."] }
+  },
+  "steps": [
+    { "takes": 7, "eyes": [3, 1], "move": { "anvil": [28, 0] } },
+    { "takes": 4, "move": { "bar": [30, 12] } },
+    { "takes": 6, "eyes": [3, -1], "arms": [0, 9], "move": { "hammer": [22, 24] } },
+    { "repeat": 2, "steps": [
+      { "takes": 2, "pace": "faster", "eyes": [3, 1], "arms": [0, 5], "dip": 1, "move": { "hammer": [22, 16] } },
+      { "takes": 2, "look": "shut", "move": { "spark": [28, 16] } },
+      { "takes": 3, "look": "open", "dip": 0 },
+      { "takes": 5, "eyes": [3, -1], "arms": [0, 9], "move": { "hammer": [22, 24], "spark": "away" } }
+    ] },
+    { "takes": 5, "arms": [0, 0], "eyes": [3, 1], "move": { "hammer": "away" } },
+    { "takes": 4, "move": { "bar": "away", "sword": [32, 12] } },
+    { "takes": 6, "eyes": [3, -2], "arms": [0, 5] },
+    { "takes": 20, "look": "happy" },
+    { "takes": 8, "look": "open", "eyes": [0, 0], "arms": [0, 0], "move": { "sword": "away", "anvil": "away" } }
+  ]
+}

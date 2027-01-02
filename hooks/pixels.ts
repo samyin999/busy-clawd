@@ -38,7 +38,8 @@ type Window = { left: number; top: number; right: number; bottom: number }
  * The drawing under way. `origin` is where the art's own left edge is: Clawd's, or a helper's. `drop` is how far down
  * it has slipped behind the message box, which hides what is below its edge. `isBlinking` shuts eyes that are open.
  * `window` is all that shows of it for now, if not everything. `into` is how much he is still in the middle of
- * passing the time: 1 while he is, falling to 0 as he puts it away. `lean` is how far he leans toward his screen, off his
+ * passing the time: 1 while he is, falling to 0 as he puts it away. `around` is the same for the things he has around him,
+ * where those have to be gone sooner. `lean` is how far he leans toward his screen, off his
  * feet, `shrug` how far his arms are up, `raised` how much further each of them is, `dip` how far his head has gone down, and
  * `turned` how far his front has gone round to one side. `head` is where the top
  * left of him was last drawn, `moved` how far that was from where he was told to be, `arms` where that of each of his arms was, and `lid` the top of a laptop he sits behind. `fit` is
@@ -50,7 +51,7 @@ type Window = { left: number; top: number; right: number; bottom: number }
  * hands are `isAside` behind a laptop: down at its sides, and not at the end of his arms. `isLetGo` is
  * there while he is drawn without what he holds.
  */
-export const paint: { parts: Part[]; origin: number; drop: number; isBlinking: boolean; window?: Window | undefined; into: number; lean: number; toMinis: number; shrug: number; raised: readonly [left: number, right: number]; dip: number; turned: number; moved: readonly [number, number]; head: readonly [number, number]; arms: readonly [left: readonly [number, number], right: readonly [number, number]]; lid?: number | undefined; fit?: readonly [number, number] | undefined; isCoarse: boolean; isCoarsest: boolean; wider: number; sunk?: readonly [collar: number, down: number] | undefined; isAside?: boolean; isLetGo?: boolean } = {
+export const paint: { parts: Part[]; origin: number; drop: number; isBlinking: boolean; window?: Window | undefined; into: number; around?: number | undefined; lean: number; toMinis: number; shrug: number; raised: readonly [left: number, right: number]; dip: number; turned: number; moved: readonly [number, number]; head: readonly [number, number]; arms: readonly [left: readonly [number, number], right: readonly [number, number]]; lid?: number | undefined; fit?: readonly [number, number] | undefined; isCoarse: boolean; isCoarsest: boolean; wider: number; sunk?: readonly [collar: number, down: number] | undefined; isAside?: boolean; isLetGo?: boolean } = {
   parts: [],
   origin: LEFT,
   drop: 0,

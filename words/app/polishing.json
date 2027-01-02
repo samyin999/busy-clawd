@@ -1,0 +1,36 @@
+{
+  "name": "Buffs a gem to a sparkle",
+  "when": "waiting",
+  "colors": { "1": "#3aa0ea", "2": "#1f6fc0", "3": "#8fd4fa", "7": "#7d7a78", "6": "#96928e", "P": "#8a4fb8", "Q": "#6d3a96", "Z": "#f2c22e", "z": "#c9951a", "S": "#f5b81c" },
+  "things": {
+    "gem": { "picture": ["...33333111...", "..3333311111..", ".333333111111.", "11111111111111", "11222111122211", ".122211112221.", "..1221111221..", "...12111121...", "....111111....", ".....1111....."] },
+    "dustL": { "picture": ["..............", "...6667.......", "..666677......", ".66667777.....", ".6667777......", "...777........", "..............", "..............", "..............", ".............."] },
+    "dustR": { "picture": ["..............", "..............", "........6666..", ".......666677.", ".......6677777", "......66777...", ".......7777...", "........77....", "..............", ".............."] },
+    "cushion": { "picture": [".PPPPPPPPPPPPPP.", "PPPPPPPPPPPPPPPP", "QQQQQQQQQQQQQQQQ", ".QQQQQQQQQQQQQQ."] },
+    "cloth": { "picture": ["..ZZZZZZZ", ".ZZZZZZZz", "ZZZZZZZzz", "ZZZZZZzzZ", "ZZZZZzzZZ", "ZZZZzzZZZ", "ZZZzzZZ..", "ZZzz....."] },
+    "sparkle": { "comes": "grows", "picture": ["...SS...", "...SS...", "..SSSS..", "SSSwwSSS", "SSSwwSSS", "..SSSS..", "...SS...", "...SS..."] }
+  },
+  "steps": [
+    { "takes": 7, "eyes": [3, 1], "move": { "gem": [30, 3], "dustL": [30, 3], "dustR": [30, 3], "cushion": [29, 0] } },
+    { "takes": 6, "eyes": [3, 0], "lean": 2 },
+    { "takes": 5, "lean": 0, "arms": [0, 2], "move": { "cloth": [26, 6] } },
+    { "repeat": 2, "steps": [
+      { "takes": 4, "lean": 1, "arms": [0, 6], "move": { "cloth": [27, 10] } },
+      { "takes": 4, "lean": 3, "arms": [0, 1], "move": { "cloth": [29, 5] } }
+    ] },
+    { "takes": 4, "arms": [0, 6], "lean": 2, "move": { "cloth": [28, 10], "dustL": "away" } },
+    { "takes": 4, "arms": [0, 5], "walk": 3, "lean": 2, "move": { "cloth": [33, 9] } },
+    { "repeat": 2, "steps": [
+      { "takes": 4, "lean": 3, "arms": [0, 1], "move": { "cloth": [34, 5] } },
+      { "takes": 4, "lean": 1, "arms": [0, 6], "move": { "cloth": [32, 10] } }
+    ] },
+    { "takes": 4, "lean": 3, "arms": [0, 1], "move": { "cloth": [34, 5], "dustR": "away" } },
+    { "takes": 6, "walk": 0, "lean": 0, "arms": [0, 0], "move": { "cloth": [22, 0] } },
+    { "takes": 4, "eyes": [3, 0], "move": { "cloth": "away" } },
+    { "takes": 3, "move": { "sparkle": [39, 9] } },
+    { "takes": 6, "eyes": [1, 0] },
+    { "takes": 3, "look": "happy", "arms": [3, 3], "move": { "sparkle": "away" } },
+    { "takes": 8 },
+    { "takes": 6, "look": "open", "arms": [0, 0], "move": { "gem": "away", "cushion": "away" } }
+  ]
+}

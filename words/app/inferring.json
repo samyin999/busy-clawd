@@ -1,0 +1,32 @@
+{
+  "name": "Tracks his own footprints",
+  "when": "waiting",
+  "colors": {"1":"#dff3fb"},
+  "things": {
+    "trail": {"behind":true,"picture":["uuu......uuu......uuu....","uuu......uuu......uuu....",".........................","....uuu......uuu......uuu","....uuu......uuu......uuu"]},
+    "paintL": {"picture":["uu..uu","uu..uu"]},
+    "paintR": {"picture":["uu..uu","uu..uu"]},
+    "glass": {"picture":["........oooooo....","......oooooooooo..",".....ooo111111ooo.",".....oo11111111oo.","....oo1111111111oo","TTTToo1111111111oo","TTTToo1111111111oo","TTTToo1111111111oo","....oo1111111111oo","....oo1111111111oo",".....oo11111111oo.",".....ooo111111ooo.","......oooooooooo..","........oooooo...."]},
+    "print": {"comes":"grows","picture":["..uu.uu..","..uu.uu..","uu.....uu","uu.uuu.uu","..uuuuu..","..uuuuu..","...uuu..."]}
+  },
+  "steps": [
+    {"takes":5,"eyes":[3,3],"move":{"trail":[25,0]}},
+    {"takes":6},
+    {"takes":7,"arms":[0,-2],"eyes":[3,1],"move":{"glass":[26,0]}},
+    {"takes":4,"walk":3,"feet":[2,0,2,0],"eyes":[3,2],"move":{"glass":[29,0]}},
+    {"takes":4,"walk":6,"feet":[0,2,0,2],"move":{"glass":[32,0]}},
+    {"takes":3,"feet":[0,0,0,0],"move":{"print":[38.5,4]}},
+    {"takes":10,"eyes":[3,1]},
+    {"takes":4,"walk":3,"feet":[0,2,0,2],"eyes":[3,2],"move":{"glass":[29,0],"print":[35.5,4]}},
+    {"takes":4,"walk":0,"feet":[0,0,0,0],"move":{"glass":[26,0],"print":[32.5,4]}},
+    {"takes":4,"eyes":[0,3],"move":{"paintL":[2,0],"paintR":[16,0]}},
+    {"takes":5,"eyes":[-2,3],"feet":[3,3,0,0],"move":{"paintL":[2,3]}},
+    {"takes":6},
+    {"takes":4,"feet":[0,0,0,0],"move":{"paintL":[2,0]}},
+    {"takes":5,"eyes":[3,1]},
+    {"takes":4,"eyes":[0,0]},
+    {"takes":3,"look":"happy","arms":[4,-2],"move":{"print":"away"}},
+    {"takes":12,"arms":[4,0],"move":{"glass":"away"}},
+    {"takes":5,"look":"open","arms":[0,0],"move":{"trail":"away","paintL":"away","paintR":"away"}}
+  ]
+}

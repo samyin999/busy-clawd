@@ -1,0 +1,18 @@
+{
+  "name": "Pushes a pram",
+  "when": "waiting",
+  "colors": { "1": "#4f93ea", "2": "#f2c090", "3": "#8f96a5", "4": "#2a5cae", "5": "#3a2418" },
+  "things": {
+    "pram": { "picture": ["......1111..", "..2222111111", "332525111111", "444444444444", "444444444444", "333344443333", "3333....3333"] }
+  },
+  "steps": [
+    { "takes": 7, "walk": -12 },
+    { "takes": 8, "eyes": [3, 0], "move": { "pram": [16, 0] } },
+    { "takes": 5, "eyes": [3, 1] },
+    { "takes": 8, "pace": "even", "walk": -8, "lean": 1, "feet": [2, 0, 2, 0], "move": { "pram": [20, 0] } },
+    { "takes": 8, "pace": "even", "walk": -4, "feet": [0, 2, 0, 2], "move": { "pram": [24, 0] } },
+    { "takes": 4, "lean": 0, "feet": [0, 0, 0, 0] },
+    { "takes": 18, "look": "happy" },
+    { "takes": 7, "look": "open", "eyes": [0, 0], "walk": 0, "move": { "pram": "away" } }
+  ]
+}

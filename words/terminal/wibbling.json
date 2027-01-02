@@ -1,0 +1,24 @@
+{
+  "name": "Wobbles along with a jelly",
+  "when": "waiting",
+  "colors": { "J": "#e2589c", "U": "#f5b83d", "P": "#8fa3b8", "Z": "#c01f34" },
+  "things": {
+    "plate": { "picture": ["PPPPPPPPPPPP", "..PPPPPPPP.."] },
+    "low": { "picture": ["JJJJJJJJJJ", "JJJJJJJJJJ"] },
+    "high": { "picture": [".UUUUUU.", "UUUUUUUU"] },
+    "cherry": { "picture": ["ZZ"] }
+  },
+  "steps": [
+    { "takes": 8, "eyes": [3, 0], "walk": -8, "move": { "plate": [24, 0], "low": [26, 8], "high": [28, 16], "cherry": [34, 24] } },
+    { "takes": 5 },
+    { "takes": 4, "move": { "low": [28, 8], "high": [32, 16], "cherry": [40, 24] } },
+    { "takes": 5, "move": { "low": [24, 8], "high": [24, 16], "cherry": [28, 24] } },
+    { "repeat": 4, "steps": [
+      { "takes": 5, "lean": 3, "arms": [3, 0], "move": { "low": [28, 8], "high": [32, 16], "cherry": [40, 24] } },
+      { "takes": 5, "lean": -3, "arms": [0, 3], "move": { "low": [24, 8], "high": [24, 16], "cherry": [28, 24] } }
+    ] },
+    { "takes": 5, "lean": 0, "arms": [0, 0], "look": "happy", "move": { "low": [26, 8], "high": [28, 16], "cherry": [34, 24] } },
+    { "takes": 14 },
+    { "takes": 8, "look": "open", "eyes": [0, 0], "walk": 0, "move": { "plate": "away", "low": "away", "high": "away", "cherry": "away" } }
+  ]
+}

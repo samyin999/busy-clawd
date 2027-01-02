@@ -1,0 +1,25 @@
+{
+  "name": "A flower looks back at him",
+  "when": "waiting",
+  "colors": { "1": "#2b1a10" },
+  "things": {
+    "flower": { "picture": [".vvvv..vvvv.", "vvoooooooovv", "vvoooooooovv", "vvvvvvvvvvvv", ".vvvv..vvvv.", "....gg......", "ggg.ggg.....", ".ggggggggggg", "....gg..ggg."] },
+    "looks": { "comes": "grows", "picture": ["........", "........", "........", "........", "........", "........", "........", "1oo1oooo", "oooooooo"] },
+    "blinks": { "comes": "grows", "picture": ["oooooooo", "oooooooo"] }
+  },
+  "steps": [
+    { "takes": 9, "walk": -8, "eyes": [3, 0], "move": { "flower": [24, 0] } },
+    { "takes": 6, "eyes": [3, -1], "lean": 2 },
+    { "takes": 14 },
+    { "takes": 4, "move": { "looks": [28, 24] } },
+    { "takes": 7 },
+    { "takes": 4, "lean": 0, "jump": 3, "eyes": [1, 0] },
+    { "takes": 4, "look": "shut", "jump": 0 },
+    { "takes": 7, "look": "open", "eyes": [3, -1], "lean": 1 },
+    { "takes": 2, "move": { "blinks": [28, 24] } },
+    { "takes": 2, "move": { "blinks": "away" } },
+    { "takes": 7 },
+    { "takes": 18, "look": "happy", "lean": 0, "arms": [0, 4] },
+    { "takes": 9, "look": "open", "walk": 0, "arms": [0, 0], "eyes": [0, 0], "move": { "looks": "away", "flower": "away" } }
+  ]
+}

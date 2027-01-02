@@ -1,0 +1,26 @@
+{
+  "name": "Draws a friend",
+  "when": "waiting",
+  "things": {
+    "low": { "comes": "grows", "picture": ["..bbbbbbbb..", "..b.b..b.b.."] },
+    "high": { "comes": "grows", "picture": ["..bbbbbbbb..", "..bb.bb.bb..", "bbbbbbbbbbbb"] },
+    "pencil": { "picture": ["CCoooooohh..", "CCoooooohhKK"] }
+  },
+  "steps": [
+    { "takes": 8, "walk": -12, "eyes": [3, 1], "arms": [0, 0], "move": { "pencil": [16, 8] } },
+    { "takes": 6, "eyes": [3, 2], "move": { "pencil": [8, 0] } },
+    { "takes": 7, "pace": "even", "move": { "low": [24, 0], "pencil": [24, 0] } },
+    { "takes": 5, "eyes": [3, 0], "arms": [0, 2], "move": { "pencil": [8, 8] } },
+    { "takes": 7, "pace": "even", "move": { "high": [24, 8], "pencil": [24, 8] } },
+    { "takes": 7, "arms": [0, 0], "move": { "pencil": "away" } },
+    { "takes": 6, "eyes": [3, 0] },
+    { "takes": 5, "look": "happy" },
+    { "repeat": 2, "steps": [
+      { "takes": 3, "arms": [7, 7], "move": { "low": [24, 8], "high": [24, 16] } },
+      { "takes": 4, "arms": [0, 0], "move": { "low": [24, 0], "high": [24, 8] } }
+    ] },
+    { "takes": 14 },
+    { "takes": 4, "look": "open", "eyes": [3, 1], "move": { "high": "away" } },
+    { "takes": 7, "walk": 0, "eyes": [0, 0], "move": { "low": "away" } }
+  ]
+}

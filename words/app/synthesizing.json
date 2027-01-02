@@ -1,0 +1,34 @@
+{
+  "name": "Turns a knob, notes pop out",
+  "when": "waiting",
+  "colors": { "1": "#6c5ac8", "2": "#4d3d9c", "3": "#ef5fa7", "4": "#2fb58a", "5": "#3f9be8", "z": "#e8a91c" },
+  "things": {
+    "synth": { "behind": true, "picture": [".1111111111111111111.", "111111111111111111111", "111111111111111111111", "111111111111mmmmmmm11", "111111111111mmmmmmm11", "111111111111mmmmmmm11", "111111111111mmmmmmm11", "111111111111111111111", "222222222222222222222", "2wwwKKwwwKKwwwKKwwww2", "2wwwKKwwwKKwwwKKwwww2", "2wwwwwwwwwwwwwwwwwww2", "222222222222222222222"] },
+    "knob": { "behind": true, "picture": [".zzzz.", "zzzzzz", "zzzzzz", "zzzzzz", "zzzzzz", ".zzzz."] },
+    "mark": { "behind": true, "picture": ["dd", "dd"] },
+    "noteA": { "comes": "grows", "picture": ["..3333", "..3333", "..33..", "..33..", "..33..", "3333..", "3333..", "3333.."] },
+    "noteB": { "comes": "grows", "picture": ["..4444", "..4444", "..44..", "..44..", "..44..", "4444..", "4444..", "4444.."] },
+    "noteC": { "comes": "grows", "picture": ["..55555555", "..55555555", "..55....55", "..55....55", "..55....55", "5555..5555", "5555..5555", "5555..5555"] }
+  },
+  "steps": [
+    { "takes": 7, "eyes": [3, 1], "move": { "synth": [29, 0], "knob": [32, 6], "mark": [33, 7] } },
+    { "takes": 6, "lean": 3, "walk": 1, "arms": [0, 0] },
+    { "takes": 4, "eyes": [3, 0], "arms": [0, 3], "move": { "mark": [34, 10, 1] } },
+    { "takes": 3, "eyes": [3, -2], "move": { "noteA": [32, 13] } },
+    { "takes": 6, "move": { "noteA": [31, 20] } },
+    { "takes": 4, "eyes": [3, 0], "arms": [0, 0], "move": { "mark": [35, 7, 1] } },
+    { "takes": 3, "eyes": [3, -2], "move": { "noteB": [42, 13] } },
+    { "takes": 6, "move": { "noteB": [42, 23] } },
+    { "takes": 4, "eyes": [3, 0], "arms": [0, 3], "move": { "mark": [33, 10, 1] } },
+    { "takes": 4, "arms": [0, 0], "move": { "mark": [35, 8, 2] } },
+    { "takes": 3, "eyes": [3, -2], "move": { "noteC": [34, 13] } },
+    { "takes": 5, "eyes": [1, -1], "lean": 0, "walk": 0, "move": { "noteC": [33, 17], "noteA": [31, 28], "noteB": [42, 28] } },
+    { "takes": 3, "eyes": [0, 0] },
+    { "repeat": 3, "steps": [
+      { "takes": 4, "look": "happy", "dip": 2, "arms": [4, 1], "move": { "noteA": [31, 26], "noteB": [42, 28], "noteC": [33, 16] } },
+      { "takes": 4, "dip": 0, "arms": [1, 4], "move": { "noteA": [31, 28], "noteB": [42, 26], "noteC": [33, 18] } }
+    ] },
+    { "takes": 4, "arms": [0, 0], "move": { "noteA": "away", "noteB": "away", "noteC": "away" } },
+    { "takes": 6, "look": "open", "move": { "synth": "away", "knob": "away", "mark": "away" } }
+  ]
+}

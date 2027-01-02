@@ -151,6 +151,8 @@ export type Shown = {
 export type Dials = { readonly [dial in 'size' | 'idle' | 'first' | 'sleep' | 'silly' | 'cheer' | 'pause' | 'screen']?: number | 'never' | 'same' }
 /** Whether he holds still when less motion is asked for, as the system does, or always moves. */
 export type Movement = 'system' | 'always'
+/** Whether he acts out Claude Code's working words. */
+export type Wordplay = 'on' | 'off'
 /** Whether he comes to a terminal's classic layout while Claude works, and whether he is there just now: not at all, there, or on his way down behind the message box. */
 export type Classic = 'off' | 'on'
 /** Whether he is there where he comes by himself: in a terminal's fullscreen layout, or in VS Code. */
@@ -159,7 +161,9 @@ export type Visit = 'gone' | 'here' | 'leaving'
 /** Where along the message box he stands in a terminal. */
 export type Stand = 'right' | 'center' | 'left'
 /** What he is to be made of in a terminal, or `auto` for whatever goes with that. */
-export type Material = 'auto' | 'blocks' | 'quarters'
+export type Material = 'auto' | 'blocks' | 'quarters' | 'pixels'
+/** What he does in a terminal as a picture with more minis than fit: everyone gets smaller, or there is only one. */
+export type Crowd = 'shrink' | 'one'
 /** Which try at drawing him this is, and whether he is away because the last one failed. */
 export type Stage = { take: number; isOff: boolean }
 
@@ -188,6 +192,8 @@ declare module 'claude-code' {
       classic: Classic | null
       visit: Visit
       style: Material | null
+      crowd: Crowd | null
+      wordplay: Wordplay | null
       /** What was ticked or unticked of all he can do, as `Chosen` in `repertoire.ts`. */
       choices: { readonly [what: string]: boolean } | null
       dials: Dials | null

@@ -1,0 +1,23 @@
+{
+  "name": "Puts a lime slice on a drink",
+  "when": "waiting",
+  "things": {
+    "glass": { "picture": ["....rr....", "....rr....", "ff..rr..ff", "ffoorrooff", "ffooooooff", "ffooooooff", "ffooooooff", "ffffffffff"] },
+    "lime": { "comes": "above", "picture": ["..gggg..", "ggLLLLgg", "ggLLLLgg", "..gggg.."] }
+  },
+  "steps": [
+    { "takes": 3, "eyes": [3, 1], "walk": -4, "feet": [2, 0, 2, 0] },
+    { "takes": 3, "walk": -8, "feet": [0, 0, 0, 0] },
+    { "takes": 8, "eyes": [3, 0], "move": { "glass": [20, 0] } },
+    { "takes": 6, "eyes": [3, -1] },
+    { "takes": 4, "eyes": [3, -3], "arms": [0, 9] },
+    { "takes": 8, "pace": "slower", "move": { "lime": [32, 32] } },
+    { "takes": 6 },
+    { "takes": 6, "pace": "faster", "arms": [0, 4], "eyes": [3, -1], "move": { "lime": [32, 16] } },
+    { "takes": 6, "arms": [0, 0] },
+    { "takes": 24, "look": "happy", "arms": [4, 4] },
+    { "takes": 8, "look": "open", "arms": [0, 0], "move": { "lime": "away", "glass": "away" } },
+    { "takes": 3, "walk": -4, "feet": [0, 2, 0, 2] },
+    { "takes": 3, "eyes": [0, 0], "walk": 0, "feet": [0, 0, 0, 0] }
+  ]
+}

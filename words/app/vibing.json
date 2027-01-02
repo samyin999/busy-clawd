@@ -1,0 +1,53 @@
+{
+  "name": "Nods along to a lava lamp",
+  "when": "waiting",
+  "things": {
+    "lamp": { "picture": [
+      "....yyyyyy....",
+      "....yyyyyy....",
+      "...yyyyyyyy...",
+      "...VVVVVVVV...",
+      "...VVVVVVVV...",
+      "...VVVVVVVV...",
+      "...VVVVVVVV...",
+      "..VVVVVVVVVV..",
+      "..VVVVVVVVVV..",
+      "..VVVVVVVVVV..",
+      "..VVVVVVVVVV..",
+      "..VVVVVVVVVV..",
+      ".VVVVVVVVVVVV.",
+      ".VVVVVVVVVVVV.",
+      ".VVVVVVVVVVVV.",
+      ".VVVVVVVVVVVV.",
+      ".VVVVVVVVVVVV.",
+      ".VVVVVVVVVVVV.",
+      ".VccccccccccV.",
+      ".cccccccccccc.",
+      ".cccccccccccc.",
+      "..yyyyyyyyyy..",
+      "...yyyyyyyy...",
+      "...yyyyyyyy...",
+      "..yyyyyyyyyy..",
+      ".yyyyyyyyyyyy."
+    ] },
+    "big": { "comes": "grows", "picture": [".cccc.", "cccccc", "cccccc", "cccccc", ".cccc."] },
+    "small": { "comes": "grows", "picture": [".cc.", "cccc", "cccc", ".cc."] }
+  },
+  "steps": [
+    { "takes": 8, "eyes": [3, 0], "move": { "lamp": [32, 0] } },
+    { "takes": 7, "eyes": [3, 1], "move": { "big": [36, 7] } },
+    { "takes": 7, "eyes": [1, 0], "move": { "big": [36, 11] } },
+    { "takes": 6, "look": "shut", "eyes": [0, 0], "dip": 3, "move": { "big": [36, 14], "small": [34, 5] } },
+    { "takes": 6, "dip": 0, "move": { "big": [36, 16], "small": [34, 8] } },
+    { "takes": 6, "dip": 3, "move": { "big": [36, 17], "small": [34, 10] } },
+    { "takes": 6, "dip": 0, "move": { "big": [37, 14], "small": [35, 13] } },
+    { "takes": 6, "dip": 3, "move": { "big": [38, 10], "small": [35, 16] } },
+    { "takes": 6, "dip": 0, "move": { "big": [38, 6], "small": [36, 18] } },
+    { "takes": 6, "dip": 3, "move": { "big": [38, 5], "small": [36, 17] } },
+    { "takes": 6, "dip": 0, "move": { "big": "away", "small": [36, 13] } },
+    { "takes": 6, "dip": 3, "move": { "small": [36, 9] } },
+    { "takes": 6, "dip": 0, "move": { "small": [36, 5] } },
+    { "takes": 7, "look": "happy", "move": { "small": "away" } },
+    { "takes": 7, "look": "open", "move": { "lamp": "away" } }
+  ]
+}

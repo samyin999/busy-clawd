@@ -1,0 +1,23 @@
+{
+  "name": "Makes his mug float",
+  "when": "waiting",
+  "things": {
+    "hat": { "comes": "above", "onHead": true, "picture": [".....vv.....", "....vvvv....", "...vvvvvv...", "..vvvvvvvv..", "..oooooooo..", "vvvvvvvvvvvv"] },
+    "mug": { "picture": ["TTTTTTTTqq", "qqqqqqqq.q", "qqqqqqqqqq", "qqqqqqqq.."] },
+    "spark": { "comes": "grows", "picture": ["..YY..", "YYYYYY", "..YY.."] }
+  },
+  "steps": [
+    { "takes": 8, "walk": -4, "eyes": [3, 1], "move": { "mug": [28, 0] } },
+    { "takes": 9, "eyes": [0, -3], "move": { "hat": [0, 0] } },
+    { "takes": 6, "eyes": [3, 0] },
+    { "takes": 5, "arms": [0, 9], "eyes": [3, 1] },
+    { "takes": 12, "eyes": [3, -1], "move": { "mug": [28, 16] } },
+    { "takes": 4, "move": { "spark": [32, 0] } },
+    { "takes": 6, "arms": [0, 6], "move": { "mug": [28, 24] } },
+    { "takes": 6, "arms": [0, 9], "move": { "mug": [28, 16] } },
+    { "takes": 20, "look": "happy" },
+    { "takes": 3, "look": "open", "move": { "spark": "away" } },
+    { "takes": 8, "arms": [0, 0], "eyes": [3, 1], "move": { "mug": [28, 0] } },
+    { "takes": 8, "walk": 0, "eyes": [0, 0], "move": { "mug": "away", "hat": "away" } }
+  ]
+}

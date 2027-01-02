@@ -1,0 +1,29 @@
+{
+  "name": "A pigeon lands on his head",
+  "when": "waiting",
+  "things": {
+    "body": { "onHead": true, "comes": "above", "picture": ["....llllllll....", "KKllllllllllll..", "KKlllllllllllll.", "..llllllllllll..", "....llllllll....", "......cc.cc.....", "......cc.cc....."] },
+    "head": { "onHead": true, "comes": "above", "picture": [".yyyy..", "yyyyyy.", "yykkyoo", "yykkyoo", "yyyyyy.", "qqqqqq.", "qqqqqq.", ".qqqq..", ".......", ".......", ".......", "......."] },
+    "wing": { "onHead": true, "comes": "above", "picture": ["yyyyyyyy", ".yyyyyyy", "..yyyyy.", "........", "........", "........"] }
+  },
+  "steps": [
+    { "takes": 6, "eyes": [2, -3] },
+    { "takes": 14 },
+    { "takes": 9, "move": { "body": [3, 7], "head": [13, 7], "wing": [4, 7] } },
+    { "takes": 3, "move": { "wing": [4, 12] } },
+    { "takes": 3, "move": { "wing": [4, 7] } },
+    { "takes": 3, "move": { "body": [3, 3], "head": [13, 3], "wing": [4, 8] } },
+    { "takes": 4, "move": { "body": [3, 0], "head": [13, 0], "wing": [4, 0] } },
+    { "takes": 10 },
+    { "takes": 2, "move": { "head": [14, 0] } },
+    { "takes": 3, "move": { "head": [13, 0] } },
+    { "takes": 2, "move": { "head": [14, 0] } },
+    { "takes": 3, "move": { "head": [13, 0] } },
+    { "takes": 5, "eyes": [0, -3] },
+    { "takes": 7 },
+    { "takes": 4, "eyes": [0, 0] },
+    { "takes": 10, "look": "happy" },
+    { "takes": 3, "look": "open", "eyes": [0, -3], "move": { "wing": [4, 5] } },
+    { "takes": 8, "move": { "body": "away", "head": "away", "wing": "away" } }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "name": "Fires a tiny catapult",
+  "when": "waiting",
+  "things": {
+    "base": { "picture": ["........TT........", ".......TTTT.......", ".......TTTT.......", "......TTTTTT......", ".ooo.TTTTTTTT.ooo.", "ooooTTTTTTTTTToooo", "ooddoTTTTTTTToddoo", "ooddo........oddoo", "ooooo........ooooo", ".ooo..........ooo."] },
+    "armDown": { "comes": "grows", "picture": ["...........rr.", ".........rrrr.", "......rrrrrr..", "...rrrrrrr....", "rrrrrrrr......", "rrrrrr........"] },
+    "armUp": { "comes": "grows", "picture": ["rrrr", "rrrr", "rrrr", "rrrr", ".rr.", ".rr.", ".rr.", ".rr.", ".rr.", ".rr.", ".rr.", ".rr.", ".rr.", ".rr."] },
+    "pebble": { "comes": "grows", "picture": [".yyy.", "yppyy", "yppyy", "yyyyy", ".yyy."] }
+  },
+  "steps": [
+    { "takes": 7, "eyes": [3, 1], "move": { "base": [32, 0] } },
+    { "takes": 4, "move": { "armDown": [30, 7] } },
+    { "takes": 5, "eyes": [3, 3], "dip": 3, "move": { "pebble": [25, 0] } },
+    { "takes": 6, "eyes": [3, 0], "dip": 0, "arms": [0, 5], "move": { "pebble": [25, 17] } },
+    { "takes": 6, "eyes": [3, 1], "lean": 2, "arms": [0, 2], "move": { "pebble": [30, 9, 3] } },
+    { "takes": 6, "eyes": [3, -2], "lean": -2, "dip": 1, "arms": [0, 7] },
+    { "takes": 4 },
+    { "takes": 2, "pace": "faster", "lean": 1, "dip": 2, "arms": [0, 0], "move": { "armDown": "away", "armUp": [39, 9], "pebble": [38, 21] } },
+    { "takes": 4, "pace": "even", "eyes": [3, -3], "dip": 0, "move": { "pebble": [45, 48] } },
+    { "takes": 10, "lean": 1, "dip": -1, "move": { "pebble": "away" } },
+    { "takes": 4, "eyes": [1, 0], "lean": 0, "dip": 0 },
+    { "takes": 5, "look": "happy", "arms": [6, 6], "jump": 5 },
+    { "takes": 6, "arms": [0, 0] },
+    { "takes": 3, "move": { "armUp": "away" } },
+    { "takes": 5, "move": { "base": "away" } }
+  ]
+}

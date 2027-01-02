@@ -1,0 +1,25 @@
+{
+  "name": "Lets a coin decide",
+  "when": "waiting",
+  "things": {
+    "low": { "picture": ["ooYYYYoo", ".oooooo."] },
+    "top": { "picture": [".oooooo.", "ooYYYYoo"] }
+  },
+  "steps": [
+    { "takes": 8, "eyes": [3, 0], "move": { "top": [28, 16], "low": [28, 8] } },
+    { "takes": 7 },
+    { "takes": 3, "dip": 2, "eyes": [3, 1] },
+    { "takes": 3, "dip": 0, "arms": [0, 7], "eyes": [3, -1], "pace": "even", "move": { "top": [28, 20], "low": [28, 20] } },
+    { "takes": 3, "eyes": [3, -2], "pace": "even", "move": { "top": [28, 32], "low": [28, 24] } },
+    { "takes": 3, "eyes": [3, -3], "pace": "even", "move": { "top": [28, 32], "low": [28, 32] } },
+    { "takes": 3, "pace": "even", "move": { "top": [28, 40], "low": [28, 32] } },
+    { "takes": 3, "pace": "even", "move": { "top": [28, 32], "low": [28, 32] } },
+    { "takes": 3, "eyes": [3, -2], "pace": "even", "move": { "top": [28, 32], "low": [28, 24] } },
+    { "takes": 3, "eyes": [3, -1], "pace": "even", "move": { "top": [28, 20], "low": [28, 20] } },
+    { "takes": 3, "eyes": [3, 0], "arms": [0, 0], "move": { "top": [28, 16], "low": [28, 8] } },
+    { "takes": 10, "look": "shut" },
+    { "takes": 10, "look": "open", "eyes": [3, 0] },
+    { "takes": 22, "look": "happy", "arms": [0, 7], "move": { "top": [28, 24], "low": [28, 16] } },
+    { "takes": 8, "look": "open", "eyes": [0, 0], "arms": [0, 0], "move": { "top": "away", "low": "away" } }
+  ]
+}

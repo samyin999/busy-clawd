@@ -1,0 +1,39 @@
+{
+  "name": "Listens to a seashell",
+  "when": "waiting",
+  "colors": { "1": "#d3aef0", "s": "#a5d8ec" },
+  "things": {
+    "shell": { "comes": "grows", "behind": true, "picture": [
+      "..11v11v11..",
+      ".v11v11v11v.",
+      "1v11v11v11v1",
+      "1v11v11v11v1",
+      ".1v1v11v1v1.",
+      "..1v1111v1..",
+      "...vv11vv...",
+      "....vvvv...."
+    ] },
+    "sea": { "behind": true, "picture": ["ffffffffff", "ffffffffff", "uuuuuuuuuu", "uuuuuuuuuu", "uuuuuuuuuu", "uuuuuuuuuu", "uuuuuuuuuu", "uuuuuuuuuu"] },
+    "waveA": { "behind": true, "picture": ["ffffffffff", "ffffffffff", "uuuuuuuuuu", "uuuuuuuuuu", "uuuuuuuuuu", "uuuuuuuuuu", "uuuuuuuuuu", "uuuuuuuuuu"] },
+    "waveB": { "behind": true, "picture": ["ffffffffff", "ffffffffff", "uuuuuuuuuu", "uuuuuuuuuu", "uuuuuuuuuu", "uuuuuuuuuu", "uuuuuuuuuu", "uuuuuuuuuu"] },
+    "crest": { "behind": true, "picture": ["...sssffffff", ".ssssfffffff", ".sssuuuuuuuu", "sssuuuuuuuuu", "ssuuuuuuuuuu", "ssuuuuuuuuuu", "ssuuuuuuuuuu", "ssuuuuuuuuuu"] }
+  },
+  "steps": [
+    { "takes": 6, "eyes": [3, 2], "move": { "sea": [40, 0], "waveA": [40, 0], "waveB": [40, 0], "crest": [38, 0] } },
+    { "takes": 4 },
+    { "takes": 8, "eyes": [1, 3], "dip": -2, "move": { "waveA": [31, 0], "waveB": [22, 0], "crest": [11, 0] } },
+    { "takes": 4, "move": { "shell": [26, 0] } },
+    { "takes": 9, "eyes": [3, 3], "dip": 0, "move": { "waveA": [40, 0], "waveB": [40, 0], "crest": [38, 0] } },
+    { "takes": 5, "move": { "sea": "away", "waveA": "away", "waveB": "away", "crest": "away" } },
+    { "takes": 4, "lean": 2, "dip": 3 },
+    { "takes": 7, "lean": 0, "dip": 0, "arms": [0, 4], "eyes": [3, 0], "move": { "shell": [25, 12] } },
+    { "takes": 4, "eyes": [0, 0] },
+    { "takes": 6, "look": "shut", "lean": 1, "move": { "shell": [26, 12] } },
+    { "takes": 7, "lean": -1, "move": { "shell": [24, 12] } },
+    { "takes": 7, "lean": 1, "move": { "shell": [26, 12] } },
+    { "takes": 7, "look": "happy", "lean": 0, "move": { "shell": [25, 12] } },
+    { "takes": 5 },
+    { "takes": 6, "look": "open", "arms": [0, 0], "eyes": [2, 2], "move": { "shell": [26, 0] } },
+    { "takes": 4, "eyes": [0, 0], "move": { "shell": "away" } }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "name": "Unfurls a flag",
+  "when": "waiting",
+  "colors": { "P": "#a9793f", "F": "#3f9be0", "D": "#2468a8" },
+  "things": {
+    "pole": { "picture": ["PP", "PP", "PP", "PP", "PP", "PP", "PP", "PP"] },
+    "roll": { "picture": ["FF", "FF", "FF", "FF"] },
+    "half": { "comes": "grows", "picture": ["FFFF", "FFFF", "FFFF", "FF.."] },
+    "up": { "comes": "grows", "picture": ["FFFF....", "FFFFFFFF", "FFFFFFFF", "....FFFF"] },
+    "down": { "comes": "grows", "picture": ["....FFFF", "FFFFFFFF", "FFFFFFFF", "FFFF...."] }
+  },
+  "steps": [
+    { "takes": 8, "eyes": [3, 1], "arms": [0, 3], "move": { "pole": [28, 0], "roll": [32, 16] } },
+    { "takes": 8, "eyes": [3, 3] },
+    { "takes": 4, "lean": -2 },
+    { "takes": 2, "lean": 1, "move": { "half": [32, 16] } },
+    { "takes": 4, "lean": 2, "move": { "roll": "away" } },
+    { "takes": 2, "lean": 0, "move": { "up": [32, 16], "half": "away" } },
+    { "takes": 7 },
+    { "takes": 2, "look": "happy", "move": { "down": [32, 16], "up": "away" } },
+    { "takes": 7 },
+    { "takes": 2, "move": { "up": [32, 16], "down": "away" } },
+    { "takes": 7 },
+    { "takes": 2, "move": { "down": [32, 16], "up": "away" } },
+    { "takes": 7 },
+    { "takes": 2, "move": { "up": [32, 16], "down": "away" } },
+    { "takes": 7 },
+    { "takes": 8, "look": "open", "eyes": [0, 0], "arms": [0, 0], "move": { "up": "away", "pole": "away" } }
+  ]
+}

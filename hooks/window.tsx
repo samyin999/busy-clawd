@@ -3,7 +3,7 @@ import type { EngineInterface, On, RenderSurface } from 'claude-code'
 
 import type { Everyone, Look, Scope, Shown } from '../types'
 import { CAPS } from './caps'
-import { cells, inked } from './cells'
+import { cells, columnsFor, inked, ROWS } from './cells'
 import type { Run, Style } from './cells'
 import { favouritesNow, forgetLook, isSameEveryone, pickedNow, saveLook, SEASONAL, wearOn, wornByAll } from './closet'
 import { drawSettings, listSettings } from './controls'
@@ -13,6 +13,7 @@ import { framed } from './framed'
 import { wearInTerminal, wornInTerminal } from './hatstand'
 import { dressPlace, standingNow } from './places'
 import { drawLines, drawPlanner, listLines, listPlanner, planner } from './planner'
+import { pictureOf } from './picture'
 import { amongFolds, drawPlaybill, listPlaybill, marked, playbill } from './playbill'
 import type { Playbill } from './playbill'
 import { characterOf, hisCharacterOf } from './characters'
@@ -32,6 +33,7 @@ import { settingsNow } from './settings'
 import type { Settings } from './settings'
 import { asYours, drawMarketplace, drawStall, gone, isOwn, listStall, stallFor } from './stall'
 import { styleHere, terminal } from './terminal'
+import { isSince } from './version'
 import { dressOver, scheduledNow } from './timetable'
 import { dress, sew, timesFitted, WARDROBE } from './wardrobe'
 
@@ -453,14 +455,7 @@ const CLEAR = '#00000000'
 
 /** The first Claude Code whose buttons can have pictures in them. An older one would draw nothing at all. */
 const PICTURES = [2, 1, 337] as const
-async function hasPictures($: EngineInterface): Promise<boolean> {
-  const { base } = await $.session.version().catch(() => ({ base: undefined }))
-  const [one = 0, two = 0, three = 0] = (/^\d+\.\d+\.\d+/.exec(base ?? '')?.[0] ?? '').split('.').map(Number)
-  if (one === 0) return true
-  const [major, minor, patch] = PICTURES
-
-  return one !== major ? one > major : two !== minor ? two > minor : three >= patch
-}
+const hasPictures = ($: EngineInterface): Promise<boolean> => isSince($, PICTURES)
 
 /** Whether there is a field to type in. An older Claude Code may not have any. */
 const hasField = (Input: unknown): boolean => Input !== undefined
@@ -470,7 +465,8 @@ export function hangWardrobe(on: On): void {
   on('ui.render', { component: 'Pane', requestId: PANE }, async ($, e) => {
     const view = await read($, shown)
     // Where they are being dressed for. Of a terminal there may be something to see elsewhere, such as on a phone.
-    const isTerminal = e.surface === 'terminal' || terminal.isHere
+    // As a picture he has all that he has in the app, listed for the keys of a terminal.
+    const isTerminal = (e.surface === 'terminal' || terminal.isHere) && !terminal.isPictured
     const places = await standingNow($)
     const scope = isTerminal ? 'all' : editedFrom(places, view.scope)
     const now = await wornFor($, scope, isTerminal)
@@ -541,8 +537,13 @@ export function hangWardrobe(on: On): void {
       )
       // Beside the chat it is in front of him, and there is room to show whom it dresses, or what he is made of. Above the message box he stands on top of it.
       const shows = side === 'settings' ? atWork : side === 'cosmetics' ? () => (isForAll ? standing(now.him) : who === 0 ? standing(look) : miniStanding(look, who, 19)) : undefined
-      const rows = hasKeys && placement === 'dock' && shows !== undefined ? inCharacters(shows, await styleHere($)) : []
-      const picture = rows.map(row => (
+      const isShown = hasKeys && placement === 'dock' && shows !== undefined
+      // Where he is a picture he is one here as well, with all he has on.
+      const Image = e.surface === 'terminal' && terminal.isPictured ? $.ui.resolve(e).Image : undefined
+      const drawn = isShown && Image !== undefined ? pictureOf(shows(), { columns: columnsFor(0), rows: ROWS - 1 }) : undefined
+      const rows = isShown && drawn === undefined ? inCharacters(shows, await styleHere($)) : []
+      const hasPicture = drawn !== undefined || rows.length > 0
+      const picture = Image !== undefined && drawn !== undefined ? <Image key="him" source={{ png: drawn.png }} columns={drawn.columns} rows={drawn.rows} alt=" " /> : rows.map(row => (
         <Box height={1}>
           {row.map(inked).map(({ text, ...colors }) => (
             <Text {...colors}>{text}</Text>
@@ -552,7 +553,7 @@ export function hangWardrobe(on: On): void {
       const top = (
         <Box flexDirection="column">
           {hasKeys && <Text dimColor>{isFocused ? 'Tab: next  Enter: pick  Esc: close' : 'Click, or press ctrl+x tab for the keys'}</Text>}
-          <Box flexWrap="wrap" columnGap={2} marginBottom={side === 'animations' || (rows.length > 0 && side === 'cosmetics') ? 0 : 1}>
+          <Box flexWrap="wrap" columnGap={2} marginBottom={side === 'animations' || (hasPicture && side === 'cosmetics') ? 0 : 1}>
             {SIDES.map(([id, title]) => (
               <Button key={`side-${id}`} plain label={marked(title, id === side)} onPress={goTo({ side: id })} />
             ))}
@@ -611,7 +612,7 @@ export function hangWardrobe(on: On): void {
             {listStall({ Box, Button, Text }, own)}
             {folds !== undefined && listPlaybill({ Box, Button, Text }, folds, hasKeys)}
             {settings !== undefined && (
-              <Box marginTop={rows.length > 0 ? 1 : 0}>{listSettings({ Box, Button, Text }, settings, { columns, isTerminal: hasKeys, isShort: isInline, isOld: !canHold })}</Box>
+              <Box marginTop={hasPicture ? 1 : 0}>{listSettings({ Box, Button, Text }, settings, { columns, isTerminal: hasKeys, isShort: isInline, isOld: !canHold })}</Box>
             )}
           </Box>
         )

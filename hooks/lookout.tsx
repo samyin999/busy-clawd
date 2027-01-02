@@ -9,15 +9,17 @@ import type { ClientModule, ClientSurface } from 'claude-code'
 const LOOKS_EVERY = 2000
 const SOON = 300
 
-/** Told the time at every tick, asks for that whenever it is time. `putOff` is for when something else is said: only the last thing in a frame is heard. */
-export const lookout = (surface: ClientSurface<any>): { tick: (now: number) => void; putOff: () => void } => {
+/** Told the time at every tick, asks for that whenever it is time, and answers whether it just has. `putOff` is for when something else is said: only the last thing in a frame is heard. */
+export const lookout = (surface: ClientSurface<any>): { tick: (now: number) => boolean; putOff: () => void } => {
   let lookedAt = performance.now() - LOOKS_EVERY + SOON
 
   return {
     tick: now => {
-      if (!surface.isWindowFocused || now - lookedAt < LOOKS_EVERY) return
+      if (!surface.isWindowFocused || now - lookedAt < LOOKS_EVERY) return false
       lookedAt = now
       surface.post({ look: true })
+
+      return true
     },
     putOff: () => void (lookedAt = performance.now()),
   }
@@ -29,7 +31,7 @@ const Lookout: ClientModule<Record<string, never>, true> = (_, surface) => {
   if (surface.state === undefined) {
     const { tick } = lookout(surface)
     surface.setState(true)
-    surface.every(500, () => tick(performance.now()))
+    surface.every(500, () => void tick(performance.now()))
   }
 
   return <Box />

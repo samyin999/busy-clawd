@@ -1,0 +1,63 @@
+{
+  "name": "Pushes a pram",
+  "when": "waiting",
+  "things": {
+    "baby": { "picture": [
+      "..................",
+      "..................",
+      ".....YYYYYY.......",
+      "...YYYYYYYYY......",
+      "...YYYYYYYYY......",
+      "...xxxxxxxxx......",
+      "...xiixxxiix......",
+      "...xxxxxxxxx......",
+      "...xxxxxxxxx......",
+      "...xxxxxxxxx......",
+      "..................",
+      "..................",
+      "..................",
+      "..................",
+      "..................",
+      "..................",
+      "..................",
+      ".................."
+    ] },
+    "pram": { "picture": [
+      "..........uuuuuu..",
+      "........uuuuuuuuu.",
+      ".........uuuuuuuuu",
+      "..........uuuuuuuu",
+      "...........uuuuuuu",
+      "............uuuuuu",
+      "yy..........uuuuuu",
+      "yyy.........uuuuuu",
+      "..yyffffffffffffff",
+      "...uuuuuuuuuuuuuuu",
+      "...uuuuuuuuuuuuuuu",
+      "....uuuuuuuuuuuuu.",
+      ".....uuuuuuuuuuu..",
+      "....yyy......yyy..",
+      "...yyyyy....yyyyy.",
+      "...yyoyy....yyoyy.",
+      "...yyyyy....yyyyy.",
+      "....yyy......yyy.."
+    ] }
+  },
+  "steps": [
+    { "takes": 5, "eyes": [-2, 0], "walk": -6, "feet": [2, 0, 2, 0] },
+    { "takes": 5, "walk": -12, "feet": [0, 0, 0, 0] },
+    { "takes": 7, "eyes": [3, 1], "move": { "baby": [15, 0], "pram": [15, 0] } },
+    { "takes": 6, "move": { "baby": [15, 1] } },
+    { "takes": 6, "move": { "baby": [15, 0] } },
+    { "takes": 6, "pace": "even", "eyes": [3, 0], "walk": -8, "lean": 1, "feet": [2, 0, 2, 0], "move": { "baby": [19, 1], "pram": [19, 0] } },
+    { "takes": 6, "pace": "even", "walk": -4, "feet": [0, 2, 0, 2], "move": { "baby": [23, 0], "pram": [23, 0] } },
+    { "takes": 6, "pace": "even", "walk": 0, "feet": [2, 0, 2, 0], "move": { "baby": [27, 1], "pram": [27, 0] } },
+    { "takes": 6, "pace": "even", "walk": 4, "lean": 0, "feet": [0, 0, 0, 0], "move": { "baby": [31, 0], "pram": [31, 0] } },
+    { "takes": 6, "eyes": [3, 1], "move": { "baby": [31, 1] } },
+    { "takes": 5, "eyes": [1, 0], "move": { "baby": [31, 0] } },
+    { "takes": 6, "look": "happy", "eyes": [0, 0], "move": { "baby": [31, 1] } },
+    { "takes": 6, "move": { "baby": [31, 0] } },
+    { "takes": 6, "look": "open", "move": { "baby": "away", "pram": "away" } },
+    { "takes": 5, "walk": 0 }
+  ]
+}

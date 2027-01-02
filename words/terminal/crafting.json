@@ -1,0 +1,32 @@
+{
+  "name": "Cuts out a paper Clawd",
+  "when": "waiting",
+  "colors": { "s": "#3f97d6", "K": "#17202a", "z": "#aab4b8" },
+  "things": {
+    "sheet": { "picture": ["ssssssssss", "ssssssssss", "ssssssssss", "ssssssssss", "ssssssssss", "ssssssssss"] },
+    "paper": { "picture": [".ssssssss.", ".sKssssKs.", "ssssssssss", ".ssssssss.", ".ss....ss."] },
+    "open": { "comes": "grows", "picture": [".rrrr...zzzz", "rr..rrzzzz..", ".rrrrrzz....", ".rrrrrzz....", "rr..rrzzzz..", ".rrrr...zzzz"] },
+    "closed": { "comes": "grows", "picture": [".rrrr.......", "rr..rr......", ".rrrrrzzzzzz", ".rrrrrzzzzzz", "rr..rr......", ".rrrr......."] }
+  },
+  "steps": [
+    { "takes": 8, "walk": -12, "eyes": [3, 0], "arms": [0, 2], "move": { "open": [16, 0] } },
+    { "takes": 5 },
+    { "takes": 3, "move": { "closed": [16, 0], "open": "away" } },
+    { "takes": 3, "move": { "open": [16, 0], "closed": "away" } },
+    { "takes": 7, "eyes": [3, 1], "move": { "sheet": [28, 0] } },
+    { "takes": 4, "move": { "open": [20, 0] } },
+    { "takes": 3, "move": { "closed": [20, 0], "open": "away" } },
+    { "takes": 3, "move": { "open": [20, 0], "closed": "away" } },
+    { "takes": 3, "move": { "closed": [20, 0], "open": "away" } },
+    { "takes": 4 },
+    { "takes": 5, "arms": [0, 0], "move": { "closed": "away" } },
+    { "takes": 3, "look": "shut", "move": { "sheet": "away", "paper": [28, 0] } },
+    { "takes": 6, "look": "open", "walk": -6 },
+    { "takes": 4, "look": "happy", "arms": [6, 6], "jump": 4, "move": { "paper": [28, 8] } },
+    { "takes": 4, "jump": 0, "move": { "paper": [28, 0] } },
+    { "takes": 4, "jump": 4, "move": { "paper": [28, 8] } },
+    { "takes": 4, "jump": 0, "move": { "paper": [28, 0] } },
+    { "takes": 13 },
+    { "takes": 8, "look": "open", "walk": 0, "arms": [0, 0], "eyes": [0, 0], "move": { "paper": "away" } }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "name": "Turns a gray lump to gold",
+  "when": "waiting",
+  "colors": { "1": "#8d97a5", "2": "#b9c2cd", "3": "#f2b416", "4": "#ffe36b", "5": "#56657a", "6": "#74859c", "7": "#4fd05a" },
+  "things": {
+    "lump": { "comes": "grows", "picture": ["..1111..", ".122111.", "11221111", "11111111", "11111111", ".111111."] },
+    "gold": { "comes": "grows", "picture": ["..3333..", ".344333.", "33443333", "33333333", "33333333", ".333333."] },
+    "bubL": { "comes": "grows", "picture": [".77.", "7777", "7777", ".77."] },
+    "bubR": { "comes": "grows", "picture": [".77.", "7777", "7777", ".77."] },
+    "pot": { "picture": ["..77777777777777..", "666666666666666666", "666666666666666666", ".5555555555555555.", "555555555555555555", "555555555555555555", "555555555555555555", "555555555555555555", ".5555555555555555.", "..55555555555555..", "..555........555..", "..55..........55.."] }
+  },
+  "steps": [
+    { "takes": 7, "eyes": [3, 1], "move": { "pot": [31, 0] } },
+    { "takes": 6, "eyes": [-3, 3], "move": { "lump": [-11, 0] } },
+    { "takes": 6, "eyes": [-3, 1], "arms": [2, 0], "move": { "lump": [-9, 14] } },
+    { "takes": 4, "arms": [0, 0], "dip": 1, "move": { "lump": [-9, 11] } },
+    { "takes": 3, "arms": [9, 0], "dip": -1, "eyes": [-2, -2], "pace": "faster", "move": { "lump": [-9, 21] } },
+    { "takes": 9, "eyes": [3, -1], "arms": [6, 0], "pace": "even", "move": { "lump": [36, 13, 14] } },
+    { "takes": 3, "eyes": [3, 1], "arms": [2, 0], "dip": 0, "pace": "faster", "move": { "lump": [36, 3] } },
+    { "takes": 4, "arms": [0, 0], "move": { "lump": "away", "bubL": [33, 12], "gold": [36, 3] } },
+    { "takes": 4, "move": { "bubL": "away", "bubR": [42, 12] } },
+    { "takes": 4, "move": { "bubL": [34, 12], "bubR": "away" } },
+    { "takes": 4, "move": { "bubL": "away", "bubR": [42, 12] } },
+    { "takes": 4, "arms": [0, 5], "lean": 2, "move": { "bubR": "away" } },
+    { "takes": 6, "eyes": [3, -1], "move": { "gold": [36, 10] } },
+    { "takes": 6, "arms": [0, 6], "lean": 0, "eyes": [3, -2], "move": { "gold": [25, 18, 7] } },
+    { "takes": 6, "eyes": [1, 0] },
+    { "takes": 12, "look": "happy" },
+    { "takes": 7, "look": "open", "eyes": [0, 0], "arms": [0, 0], "move": { "pot": "away", "gold": [27, 0] } },
+    { "takes": 3, "move": { "gold": "away" } }
+  ]
+}

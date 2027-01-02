@@ -1,0 +1,34 @@
+{
+  "name": "Cuts a chain of paper Clawds",
+  "when": "waiting",
+  "colors": {"s": "#3f97d6", "S": "#2c6f9f", "K": "#17202a"},
+  "things": {
+    "left": {"picture":["..ssssssss..","..ssssssss..","..sKssssKs..","..sKssssKs..","ssssssssssss","ssssssssssss","..ssssssss..","..ss....ss..","..ss....ss.."],"behind":true},
+    "right": {"picture":["..ssssssss..","..ssssssss..","..sKssssKs..","..sKssssKs..","ssssssssssss","ssssssssssss","..ssssssss..","..ss....ss..","..ss....ss.."],"behind":true},
+    "mid": {"picture":["..ssssssss..","..ssssssss..","..sKssssKs..","..sKssssKs..","ssssssssssss","ssssssssssss","..ssssssss..","..ss....ss..","..ss....ss.."],"behind":true},
+    "sheet": {"picture":["ssssssssssssSS","ssssssssssssSS","ssssssssssssSS","ssssssssssssSS","ssssssssssssSS","ssssssssssssSS","ssssssssssssSS","ssssssssssssSS","ssssssssssssSS","ssssssssssssSS","ssssssssssssSS","ssssssssssssSS"]},
+    "bladeUp": {"picture":["......yyyyy","..yyyyyyyy.","yyyyyyy...."]},
+    "bladeLow": {"picture":["yyyyyyy....","..yyyyyyyy.","......yyyyy"]},
+    "handles": {"picture":[".vvvv...","vv..vv..","vv..vv..",".vvvvvvv","....vvvv","....vvvv",".vvvvvvv","vv..vv..","vv..vv..",".vvvv..."]}
+  },
+  "steps": [
+    {"takes":7,"eyes":[3,1],"move":{"sheet":[36,0]}},
+    {"takes":6,"eyes":[2,1],"arms":[0,1],"move":{"handles":[26,6],"bladeUp":[33,11],"bladeLow":[33,8]}},
+    {"takes":3,"eyes":[3,1],"arms":[0,1],"move":{"left":[36,0],"right":[36,0],"mid":[36,0],"bladeUp":[33,9],"bladeLow":[33,10],"handles":[26,6]}},
+    {"takes":3,"eyes":[3,1],"arms":[0,0],"move":{"handles":[26,4],"bladeUp":[33,9],"bladeLow":[33,6]}},
+    {"takes":3,"move":{"handles":[26,4],"bladeUp":[33,7],"bladeLow":[33,8]}},
+    {"takes":3,"dip":2,"eyes":[3,2],"move":{"handles":[26,2],"bladeUp":[33,7],"bladeLow":[33,4]}},
+    {"takes":3,"move":{"handles":[26,2],"bladeUp":[33,5],"bladeLow":[33,6]}},
+    {"takes":5,"dip":0,"eyes":[2,1],"move":{"handles":"away","bladeUp":"away","bladeLow":"away"}},
+    {"takes":5,"eyes":[3,2],"move":{"sheet":"away"}},
+    {"takes":6,"walk":7,"dip":3,"arms":[0,-1]},
+    {"takes":6,"eyes":[3,0],"walk":3,"dip":0,"arms":[0,4],"move":{"left":[29,9],"right":[29,9],"mid":[29,9]}},
+    {"takes":5,"eyes":[2,-2],"arms":[0,9],"move":{"left":[25,21],"right":[25,21],"mid":[25,21]},"walk":0},
+    {"takes":6,"eyes":[0,-3],"arms":[9,9],"move":{"left":[6,21],"right":[6,21],"mid":[6,21]}},
+    {"takes":4,"dip":1},
+    {"takes":7,"dip":0,"move":{"left":[-6,21],"right":[18,21]}},
+    {"takes":6},
+    {"takes":4,"eyes":[0,0]},
+    {"takes":14,"look":"happy"}
+  ]
+}

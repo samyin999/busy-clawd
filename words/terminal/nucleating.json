@@ -1,0 +1,30 @@
+{
+  "name": "Watches soda start to fizz",
+  "when": "waiting",
+  "colors": { "1": "#8fc4e8", "2": "#8a45c5", "3": "#d6b0f0", "4": "#e0483e" },
+  "things": {
+    "straw": { "picture": ["444444", "44....", "44....", "44....", "44...."] },
+    "glass": { "picture": ["11........11", "11........11", "112222222211", "112222222211", "112222222211", "111111111111"] },
+    "first": { "comes": "grows", "picture": ["33"] },
+    "b": { "comes": "grows", "picture": ["33..33"] },
+    "c": { "comes": "grows", "picture": ["33..33"] },
+    "foam": { "comes": "grows", "picture": ["33333333", "33333333"] },
+    "head": { "comes": "grows", "picture": ["..33333333..", "333333333333"] }
+  },
+  "steps": [
+    { "takes": 8, "walk": -4, "eyes": [3, 0], "move": { "glass": [24, 0], "straw": [36, 16] } },
+    { "takes": 5, "lean": 2, "eyes": [3, 2] },
+    { "takes": 4, "move": { "first": [32, 4] } },
+    { "takes": 6 },
+    { "takes": 7, "pace": "even", "eyes": [3, 0], "move": { "first": [32, 12] } },
+    { "takes": 3, "move": { "first": "away" } },
+    { "takes": 3, "eyes": [3, 2], "move": { "b": [28, 4] } },
+    { "takes": 5, "pace": "even", "move": { "b": [28, 12], "c": [32, 4] } },
+    { "takes": 5, "pace": "even", "lean": 0, "eyes": [3, -1], "move": { "c": [32, 8], "foam": [28, 16] } },
+    { "takes": 6, "eyes": [3, -2], "move": { "head": [24, 24] } },
+    { "takes": 20, "look": "happy" },
+    { "takes": 4, "look": "open", "move": { "head": "away", "b": "away", "c": "away" } },
+    { "takes": 3, "move": { "foam": "away" } },
+    { "takes": 7, "walk": 0, "eyes": [0, 0], "move": { "glass": "away", "straw": "away" } }
+  ]
+}

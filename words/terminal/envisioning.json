@@ -1,0 +1,26 @@
+{
+  "name": "Sees a star in a crystal ball",
+  "when": "waiting",
+  "colors": { "B": "#5d58d0", "M": "#a29ef5" },
+  "things": {
+    "ball": { "picture": ["...BBBBBB...", ".BBBBBBBBBB.", "BBBBBBBBBBBB", "BBBBBBBBBBBB", ".BBBBBBBBBB.", "...BBBBBB...", "..OOOOOOOO..", "..OOOOOOOO.."] },
+    "mist": { "comes": "grows", "picture": ["..MMMM", "..MMMM", "MMMM..", "MMMM.."] },
+    "star": { "comes": "grows", "picture": ["...YY...", "YYYYYYYY", "..YYYY..", ".YY..YY."] }
+  },
+  "steps": [
+    { "takes": 3, "eyes": [3, 1], "walk": -4, "feet": [2, 0, 2, 0] },
+    { "takes": 3, "walk": -8, "feet": [0, 0, 0, 0] },
+    { "takes": 8, "move": { "ball": [24, 0] } },
+    { "takes": 5, "lean": 2, "arms": [0, 6], "move": { "mist": [28, 12] } },
+    { "takes": 6, "arms": [0, 3], "move": { "mist": [36, 12] } },
+    { "takes": 6, "arms": [0, 6], "move": { "mist": [28, 12] } },
+    { "takes": 3, "arms": [0, 3], "move": { "mist": "away" } },
+    { "takes": 5, "lean": 0, "arms": [0, 0], "eyes": [3, -1], "move": { "star": [28, 12] } },
+    { "takes": 8 },
+    { "takes": 24, "look": "happy", "arms": [4, 4] },
+    { "takes": 3, "look": "open", "arms": [0, 0], "move": { "star": "away" } },
+    { "takes": 7, "move": { "ball": "away" } },
+    { "takes": 3, "walk": -4, "feet": [0, 2, 0, 2] },
+    { "takes": 3, "eyes": [0, 0], "walk": 0, "feet": [0, 0, 0, 0] }
+  ]
+}

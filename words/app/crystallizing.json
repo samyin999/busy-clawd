@@ -1,0 +1,27 @@
+{
+  "name": "Grows crystals on a string",
+  "when": "waiting",
+  "colors": { "1": "#2f78b8", "L": "#ffc2e6", "M": "#f078b8", "D": "#b8357e" },
+  "things": {
+    "jar": { "comes": "grows", "picture": ["hhhhhhhhhhhhhhhhhh", "hhhhhhhhhhhhhhhhhh", ".pp.....hh.....pp.", ".pp.....hh.....pp.", ".pp11111hh11111pp.", ".pp11111hh11111pp.", ".pp11111hh11111pp.", ".pp11111hh11111pp.", ".pp11111hh11111pp.", ".pp11111hh11111pp.", ".pp11111hh11111pp.", ".pp11111hh11111pp.", ".pp11111hh11111pp.", ".pp111111111111pp.", ".pp111111111111pp.", ".pp111111111111pp.", ".pp111111111111pp.", ".pp111111111111pp.", ".pppppppppppppppp.", "..pppppppppppppp.."] },
+    "first": { "comes": "grows", "picture": ["....", "....", "....", "....", "....", "....", "....", "....", "....", "....", "....", "....", "....", "....", "....", "....", "MMMM", "MMMM", "MMMM", "MMMM"] },
+    "second": { "comes": "grows", "picture": ["..........", "..........", "..........", "..........", "..........", "..........", "..........", "..........", "..........", "..........", ".......DDD", ".......DDD", "...MMMMDDD", "...MMMMDDD", "LLLMMMM...", "LLLMMMM...", "LLLDDDD...", "LLLDDDD...", "...DDDD...", "...DDDD..."] },
+    "third": { "comes": "grows", "picture": ["..........", "..........", "..........", "..........", "..........", "..........", "..........", "..........", "...LLLL...", "...LLLL...", "DDDLLLLDDD", "DDDLLLLDDD", "DDDMMMMDDD", "DDDMMMMDDD", "LLLMMMMLLL", "LLLMMMMLLL", "LLLDDDDLLL", "LLLDDDDLLL", "...DDDD...", "...DDDD..."] }
+  },
+  "steps": [
+    { "takes": 8, "eyes": [3, 1], "move": { "jar": [29, 0] } },
+    { "takes": 7, "lean": 2 },
+    { "takes": 5, "move": { "first": [36, 7] } },
+    { "takes": 7, "lean": 0, "eyes": [1, 0] },
+    { "takes": 5, "look": "shut" },
+    { "takes": 5, "look": "open", "eyes": [3, 0], "move": { "second": [33, 3] } },
+    { "takes": 7, "lean": 2 },
+    { "takes": 5, "lean": 0, "eyes": [1, 0] },
+    { "takes": 5, "look": "shut" },
+    { "takes": 5, "look": "open", "eyes": [3, 1], "move": { "third": [33, 3] } },
+    { "takes": 6, "arms": [3, 3], "dip": -1, "eyes": [1, 0] },
+    { "takes": 4, "look": "happy" },
+    { "takes": 8 },
+    { "takes": 7, "arms": [0, 0], "dip": 0 }
+  ]
+}

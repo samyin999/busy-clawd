@@ -1,0 +1,28 @@
+{
+  "name": "Makes two plants out of one",
+  "when": "waiting",
+  "colors": { "1": "#3d9b41", "2": "#8ad04a", "3": "#3f7fd0" },
+  "things": {
+    "potL": { "picture": ["33333333", ".333333."] },
+    "potR": { "picture": ["33333333", ".333333."] },
+    "plant": { "comes": "grows", "picture": ["11.11.11", "11111111", ".111111.", "...11..."] },
+    "young": { "comes": "grows", "picture": ["11.11.11", "11111111", ".111111.", "...11..."] },
+    "sprig": { "comes": "grows", "picture": ["22..22", "222222", "..22..", "..22.."] },
+    "again": { "comes": "grows", "picture": ["22..22", "222222", "..22..", "..22.."] }
+  },
+  "steps": [
+    { "takes": 8, "eyes": [3, 1], "move": { "potR": [32, 0], "plant": [32, 8] } },
+    { "takes": 6, "eyes": [3, -2], "move": { "sprig": [32, 24] } },
+    { "takes": 7, "eyes": [-3, 2], "move": { "potL": [-24, 0] } },
+    { "takes": 5, "eyes": [3, -2], "arms": [0, 7] },
+    { "takes": 5 },
+    { "takes": 10, "eyes": [-3, -2], "arms": [6, 0], "move": { "sprig": [-24, 24, 8] } },
+    { "takes": 6, "eyes": [-3, 1], "arms": [0, 0], "move": { "sprig": [-24, 8] } },
+    { "takes": 7 },
+    { "takes": 8, "eyes": [-3, 0], "move": { "young": [-24, 8], "sprig": [-24, 24], "again": [32, 24] } },
+    { "takes": 6, "eyes": [3, 0] },
+    { "takes": 14, "look": "happy", "eyes": [0, 0], "arms": [4, 4] },
+    { "takes": 4, "look": "open", "arms": [0, 0], "move": { "sprig": "away", "again": "away" } },
+    { "takes": 8, "move": { "plant": "away", "young": "away", "potL": "away", "potR": "away" } }
+  ]
+}

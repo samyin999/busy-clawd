@@ -1,0 +1,22 @@
+{
+  "name": "Weighs an apple against a pear",
+  "when": "waiting",
+  "things": {
+    "apple": { "comes": "above", "picture": ["..GG..", "rrrrrr", "rrrrrr", ".rrrrr"] },
+    "pear": { "comes": "above", "picture": ["..TT..", "..LL..", "LLLLLL", "LLLLL."] }
+  },
+  "steps": [
+    { "takes": 7, "arms": [4, 4], "eyes": [0, -2], "move": { "apple": [-12, 16], "pear": [24, 16] } },
+    { "takes": 7, "eyes": [-3, 0] },
+    { "takes": 7, "eyes": [3, 0] },
+    { "takes": 8, "eyes": [-3, -1], "arms": [8, 0], "move": { "apple": [-12, 20], "pear": [24, 12] } },
+    { "takes": 5 },
+    { "takes": 9, "eyes": [3, -1], "arms": [0, 8], "move": { "apple": [-12, 12], "pear": [24, 20] } },
+    { "takes": 5 },
+    { "takes": 7, "eyes": [0, 0], "arms": [4, 4], "move": { "apple": [-12, 16], "pear": [24, 16] } },
+    { "takes": 6, "look": "shut" },
+    { "takes": 6, "look": "open", "eyes": [-3, -1], "arms": [8, 0], "move": { "apple": [-12, 20], "pear": "away" } },
+    { "takes": 18, "look": "happy" },
+    { "takes": 7, "look": "open", "eyes": [0, 0], "arms": [0, 0], "move": { "apple": "away" } }
+  ]
+}

@@ -4,6 +4,7 @@ import { lookAtChoices } from './choices'
 import { CLASSIC, classicNow, keepClassic, lookAtClassic } from './classic'
 import { lookAgain } from './closet'
 import { COMPANY, companyNow, keepCompany, lookAtCompany } from './company'
+import { CROWD, crowdNow, keepCrowd, lookAtCrowd } from './crowd'
 import { dialsNow, lookAtDials, setDial } from './dialled'
 import { DIAL_IDS, DIALS, setTo } from './dials'
 import type { DialId, Is } from './dials'
@@ -15,6 +16,7 @@ import { lookAtOwn } from './own'
 import { keepStand, lookAtStand, standNow, PLACES } from './stand'
 import { keepMaterial, lookAtMaterial, materialNow, MATERIALS } from './style'
 import { terminal } from './terminal'
+import { keepWordplay, lookAtWordplay, WORDPLAY, wordplayNow } from './wordplay'
 
 /** Everything on the Settings side of his wardrobe, from top to bottom. Whatever is added to the list is in all forms of the window by itself. */
 
@@ -98,7 +100,7 @@ function settings($: EngineInterface): readonly AnySetting[] {
       id: 'company',
       group: 'looks',
       title: 'Minis beside him',
-      ...(!terminal.isClassic && { aside: '(one fits on the right)' }),
+      ...(!terminal.isClassic && { aside: '(one fits, or all as a picture)' }),
       options: COMPANY.toReversed(),
       comes: COMPANY[0][0],
       steps: ['Fewer minis beside him', 'More minis beside him'],
@@ -119,10 +121,22 @@ function settings($: EngineInterface): readonly AnySetting[] {
       look: () => lookAtMovement($),
     }),
     settingOf({
+      id: 'words',
+      group: 'looks',
+      title: 'Working words',
+      hint: 'On: he acts out words such as “Baking”',
+      rest: ', and the app shows them',
+      options: WORDPLAY,
+      comes: WORDPLAY[0][0],
+      now: () => wordplayNow($),
+      keep: which => keepWordplay($, which),
+      look: () => lookAtWordplay($),
+    }),
+    settingOf({
       id: 'style',
       group: 'looks',
       title: 'Look in the terminal',
-      hint: 'Empty boxes? Pick Quarters.',
+      hint: 'Auto: pixels where it can, such as in kitty and Ghostty',
       only: 'terminal',
       options: MATERIALS,
       comes: MATERIALS[0][0],
@@ -165,6 +179,18 @@ function settings($: EngineInterface): readonly AnySetting[] {
       now: () => editorNow($),
       keep: which => keepEditor($, which),
       look: () => (terminal.isHere ? Promise.resolve() : lookAtEditor($)),
+    }),
+    settingOf({
+      id: 'crowd',
+      group: 'looks',
+      title: 'Several minis',
+      hint: 'Only in Pixels: otherwise one fits',
+      only: 'terminal',
+      options: CROWD,
+      comes: CROWD[0][0],
+      now: () => crowdNow($),
+      keep: which => keepCrowd($, which),
+      look: () => (terminal.isHere ? lookAtCrowd($) : Promise.resolve()),
     }),
     settingOf({
       id: 'classic',

@@ -1,0 +1,31 @@
+{
+  "name": "Peels an onion",
+  "when": "waiting",
+  "colors": { "s": "#a2457f", "S": "#7d2f61", "1": "#ecc4de", "2": "#cf86b6" },
+  "things": {
+    "core": { "comes": "grows", "picture": ["..GG..", "..GG..", ".1111.", "111111", "111111", ".1111."] },
+    "midL": { "comes": "grows", "picture": ["....1", "..111", ".1121", "11211", "11211", "11211", ".1121", "..111"] },
+    "midR": { "comes": "grows", "picture": ["1....", "111..", "1211.", "11211", "11211", "11211", "1211.", "111.."] },
+    "skinL": { "picture": ["....G.", "....GG", ".....G", "....ss", "..ssss", ".sssSs", "sssSss", "sssSss", "sssSss", ".sssSs", "..ssss", "....hh"] },
+    "skinR": { "picture": [".G....", "GG....", "G.....", "ss....", "ssss..", "sSsss.", "ssSsss", "ssSsss", "ssSsss", "sSsss.", "ssss..", "hh...."] },
+    "tearL": { "comes": "grows", "picture": [".ff.", ".ff.", "ffff", "ffff"] },
+    "tearR": { "comes": "grows", "picture": [".ff.", ".ff.", "ffff", "ffff"] }
+  },
+  "steps": [
+    { "takes": 8, "eyes": [3, 2], "move": { "skinL": [34, 0], "skinR": [40, 0] } },
+    { "takes": 5, "lean": 2, "dip": 1, "arms": [0, 1], "move": { "midL": [35, 1], "midR": [40, 1] } },
+    { "takes": 4, "lean": 0, "dip": 0, "arms": [0, 5], "move": { "skinL": [31, 0], "skinR": [43, 0] } },
+    { "takes": 5, "arms": [0, 0], "eyes": [1, 1], "pace": "faster", "move": { "skinL": "away", "skinR": "away" } },
+    { "takes": 4, "look": "shut", "eyes": [1, 0], "move": { "tearL": [5, 8] } },
+    { "takes": 5, "pace": "faster", "move": { "tearL": [5, 0], "core": [37, 1] } },
+    { "takes": 4, "look": "open", "eyes": [3, 2], "lean": 2, "dip": 1, "arms": [0, 1], "move": { "tearL": "away" } },
+    { "takes": 4, "lean": 0, "dip": 0, "arms": [0, 5], "move": { "midL": [32, 1], "midR": [43, 1] } },
+    { "takes": 4, "arms": [0, 0], "eyes": [1, 1], "move": { "midL": "away", "midR": "away" } },
+    { "takes": 4, "look": "shut", "eyes": [1, 0], "move": { "tearR": [19, 8] } },
+    { "takes": 5, "pace": "faster", "move": { "tearR": [19, 0] } },
+    { "takes": 3, "look": "open", "eyes": [3, 2], "move": { "tearR": "away" } },
+    { "takes": 6, "arms": [0, 6], "eyes": [3, -1], "move": { "core": [25, 18] } },
+    { "takes": 3, "eyes": [1, 0] },
+    { "takes": 10, "look": "happy" }
+  ]
+}

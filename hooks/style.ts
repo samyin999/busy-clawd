@@ -6,14 +6,15 @@ import { holds, keeper, oneOf } from './keeper'
 import type { Access } from './keeper'
 
 /**
- * What he is to be made of in a terminal, which is picked in his wardrobe there. `auto` is whatever goes with the terminal,
- * which `terminal.ts` knows. It was a `userConfig` once, but then whoever installed him was told that something was not set
+ * What he is to be made of in a terminal, which is picked in his wardrobe there. `auto` is a real picture where the
+ * terminal shows those, which `picture.ts` finds out, and elsewhere whatever goes with it, which `terminal.ts` knows. It was a `userConfig` once, but then whoever installed him was told that something was not set
  * yet, and to change it loaded him afresh.
  */
 export const MATERIALS = [
   ['auto', 'Auto'],
   ['blocks', 'Blocks'],
   ['quarters', 'Quarters'],
+  ['pixels', 'Pixels'],
 ] as const
 const style = atom({ plugin: 'busy-clawd', key: 'style' } as const, null as Material | null)
 

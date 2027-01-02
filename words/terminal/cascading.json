@@ -1,0 +1,33 @@
+{
+  "name": "Watches a fountain spill over",
+  "when": "waiting",
+  "colors": { "s": "#9a958c", "l": "#a9def5" },
+  "things": {
+    "base": { "behind": true, "picture": ["..ssssssss..", "..ssssssss..", "....ssss....", "....ssss....", "ssssssssssss", "ssssssssssss"] },
+    "crown": { "comes": "grows", "behind": true, "picture": ["ssss", "ssss", ".ss.", ".ss."] },
+    "jet": { "comes": "grows", "picture": [".ff.", "ffff"] },
+    "high": { "comes": "grows", "picture": ["ff....ff", "ff....ff", "ff....ff", "ff....ff"] },
+    "low": { "comes": "grows", "picture": ["ff........ff", "ff........ff", "ff........ff", "ff........ff"] },
+    "glintH": { "comes": "grows", "picture": ["ll....ll", "ll....ll"] },
+    "glintL": { "comes": "grows", "picture": ["ll........ll", "ll........ll"] }
+  },
+  "steps": [
+    { "takes": 7, "walk": -4, "eyes": [3, 0], "move": { "base": [24, 0] } },
+    { "takes": 4, "eyes": [3, -2], "move": { "crown": [32, 24] } },
+    { "takes": 5, "eyes": [3, -3] },
+    { "takes": 3, "move": { "jet": [32, 40] } },
+    { "takes": 4, "eyes": [3, -2], "move": { "high": [28, 24] } },
+    { "takes": 4, "eyes": [3, 0], "move": { "low": [24, 8] } },
+    { "repeat": 3, "steps": [
+      { "takes": 2, "eyes": [3, -3], "move": { "glintH": [28, 32], "glintL": "away" } },
+      { "takes": 4, "pace": "even", "move": { "glintH": [28, 24] } },
+      { "takes": 2, "eyes": [3, 0], "move": { "glintH": "away", "glintL": [24, 16] } },
+      { "takes": 4, "pace": "even", "move": { "glintL": [24, 8] } }
+    ] },
+    { "takes": 2, "move": { "glintL": "away" } },
+    { "takes": 14, "look": "happy", "arms": [0, 5] },
+    { "takes": 3, "look": "open", "arms": [0, 0], "move": { "jet": "away", "high": "away", "low": "away" } },
+    { "takes": 3, "eyes": [3, 0], "move": { "crown": "away" } },
+    { "takes": 7, "eyes": [0, 0], "walk": 0, "move": { "base": "away" } }
+  ]
+}

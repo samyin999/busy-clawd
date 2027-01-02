@@ -1,0 +1,27 @@
+{
+  "name": "Turns a gray bar to gold",
+  "when": "waiting",
+  "colors": { "P": "#5d6f92", "B": "#a3acb5", "F": "#f0b21e" },
+  "things": {
+    "lead": { "behind": true, "comes": "above", "picture": [".BBBB.", "BBBBBB"] },
+    "gold": { "behind": true, "comes": "grows", "picture": [".FFFF.", "FFFFFF"] },
+    "glowL": { "behind": true, "comes": "grows", "picture": ["LLLL", "LLLL"] },
+    "glowR": { "behind": true, "comes": "grows", "picture": ["LLLL", "LLLL"] },
+    "pot": { "picture": ["..LLLLLL..", "PPPPPPPPPP", "PPPPPPPPPP", "..PP..PP.."] }
+  },
+  "steps": [
+    { "takes": 7, "eyes": [3, 0], "walk": -4, "move": { "pot": [28, 0] } },
+    { "takes": 7, "eyes": [3, -3], "move": { "lead": [32, 24] } },
+    { "takes": 7 },
+    { "takes": 5, "pace": "faster", "eyes": [3, 0], "move": { "lead": [32, 4] } },
+    { "takes": 5, "lean": 2, "move": { "lead": "away", "glowL": [32, 16] } },
+    { "takes": 4, "move": { "glowL": "away", "glowR": [36, 16] } },
+    { "takes": 4, "move": { "glowR": "away", "glowL": [32, 16] } },
+    { "takes": 4, "move": { "glowL": "away", "gold": [32, 4] } },
+    { "takes": 8, "lean": 0, "eyes": [3, -3], "arms": [0, 5], "move": { "gold": [32, 24] } },
+    { "takes": 7 },
+    { "takes": 7, "eyes": [0, -3], "arms": [5, 5], "move": { "gold": [4, 20, 8] } },
+    { "takes": 20, "look": "happy" },
+    { "takes": 8, "look": "open", "eyes": [0, 0], "arms": [0, 0], "walk": 0, "move": { "gold": "away", "pot": "away" } }
+  ]
+}

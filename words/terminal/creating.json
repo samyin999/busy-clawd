@@ -1,0 +1,22 @@
+{
+  "name": "Paints a heart",
+  "when": "waiting",
+  "things": {
+    "easel": { "picture": ["....TTTT....", "TTTTTTTTTTTT", "hhhhhhhhhhhh", "hhhhhhhhhhhh", "hhhhhhhhhhhh", "hhhhhhhhhhhh", "TTTTTTTTTTTT", ".TT......TT."] },
+    "left": { "comes": "grows", "picture": ["....", "....", "....", "....", ".rr.", "rrrr", ".rrr", "...r"] },
+    "right": { "comes": "grows", "picture": ["....", "....", "....", "....", ".rr.", "rrrr", "rrr.", "r..."] },
+    "brush": { "picture": ["....KKrr..", "ooooKKrrrr"] }
+  },
+  "steps": [
+    { "takes": 9, "walk": -10, "eyes": [3, 0], "move": { "easel": [24, 0] } },
+    { "takes": 6, "arms": [0, 2], "move": { "brush": [12, 8] } },
+    { "takes": 5, "walk": -8, "arms": [0, 5], "move": { "brush": [16, 16] } },
+    { "takes": 6, "arms": [0, 2], "move": { "brush": [16, 8], "left": [28, 8] } },
+    { "takes": 5, "walk": -4, "arms": [0, 5], "move": { "brush": [24, 16] } },
+    { "takes": 6, "arms": [0, 2], "move": { "brush": [24, 8], "right": [36, 8] } },
+    { "takes": 6, "walk": -10, "arms": [0, 0], "move": { "brush": "away" } },
+    { "takes": 8, "eyes": [3, -1], "lean": -1 },
+    { "takes": 20, "look": "happy", "lean": 0, "arms": [4, 4] },
+    { "takes": 9, "look": "open", "walk": 0, "arms": [0, 0], "eyes": [0, 0], "move": { "left": "away", "right": "away", "easel": "away" } }
+  ]
+}

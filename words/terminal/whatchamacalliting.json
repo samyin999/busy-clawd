@@ -1,0 +1,24 @@
+{
+  "name": "Presses an odd gadget",
+  "when": "waiting",
+  "colors": { "V": "#8468cf", "B": "#f0b52a" },
+  "things": {
+    "what": { "onHead": true, "comes": "grows", "picture": [".BBBB.", "BB..BB", "...BB.", "..BB..", "......", "..BB.."] },
+    "flag": { "behind": true, "picture": ["ppGGGG", "ppGGGG", "ppGGGG", "pp....", "pp....", "pp...."] },
+    "button": { "behind": true, "picture": ["rrrr", "rrrr", "rrrr"] },
+    "gadget": { "picture": ["VVVVVVVVVV", "VVqqqqVVVV", "VVqqqqVVYY", "VVVVVVVVYY", "VVVVVVVVVV", "VV......VV"] }
+  },
+  "steps": [
+    { "takes": 8, "eyes": [3, 0], "walk": -4, "move": { "gadget": [28, 0], "button": [28, 20] } },
+    { "takes": 6, "lean": 3 },
+    { "takes": 4, "lean": 0, "move": { "what": [2, 4] } },
+    { "takes": 14 },
+    { "takes": 3, "move": { "what": "away" } },
+    { "takes": 5, "walk": 4, "arms": [0, 9] },
+    { "takes": 3, "arms": [0, 7], "move": { "button": [28, 16] } },
+    { "takes": 6, "pace": "faster", "walk": -4, "arms": [0, 0], "eyes": [3, -3], "mouth": 2, "move": { "flag": [36, 16] } },
+    { "takes": 8 },
+    { "takes": 16, "look": "happy", "mouth": 0 },
+    { "takes": 8, "look": "open", "eyes": [0, 0], "walk": 0, "move": { "flag": "away", "gadget": "away", "button": "away" } }
+  ]
+}

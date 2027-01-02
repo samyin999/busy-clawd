@@ -1,0 +1,21 @@
+{
+  "name": "Grows a sprout on his head",
+  "when": "waiting",
+  "colors": {},
+  "things": {
+    "nub": { "comes": "grows", "onHead": true, "picture": [".GG.", "GGGG", "gggg"] },
+    "big": { "comes": "grows", "onHead": true, "picture": ["GGGG........GGGG", "GGGGGG....GGGGGG", "..GGGGGGGGGGGG..", "......gggg......", "......gggg......"] }
+  },
+  "steps": [
+    { "takes": 6, "eyes": [0, -3] },
+    { "takes": 4, "dip": 3, "look": "shut", "eyes": [0, 0] },
+    { "takes": 4, "dip": 0, "look": "open", "eyes": [0, -3], "move": { "nub": [8, 0] } },
+    { "takes": 14 },
+    { "takes": 5, "dip": 4, "look": "shut", "eyes": [0, 0] },
+    { "takes": 5, "dip": 0, "look": "open", "eyes": [0, -3], "arms": [4, 4], "move": { "big": [-4, 0], "nub": "away" } },
+    { "takes": 12 },
+    { "takes": 20, "look": "happy", "eyes": [0, 0] },
+    { "takes": 7, "look": "open", "arms": [0, 0], "eyes": [0, -3], "move": { "big": "away" } },
+    { "takes": 4, "eyes": [0, 0] }
+  ]
+}

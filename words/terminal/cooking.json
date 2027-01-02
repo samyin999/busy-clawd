@@ -1,0 +1,27 @@
+{
+  "name": "Stirs the soup",
+  "when": "waiting",
+  "things": {
+    "hat": { "comes": "above", "onHead": true, "picture": ["..pppppppppppp..", "pppppppppppppppp", "pppppppppppppppp", "..yyyyyyyyyyyy.."] },
+    "spoon": { "behind": true, "picture": ["tt", "tt", "tt", "tt"] },
+    "pot": { "picture": ["..oooooooo..", "bbbbbbbbbbbb", "..bbbbbbbb..", "..uuuuuuuu..", "..uuuuuuuu.."] },
+    "steam": { "comes": "grows", "picture": ["pp....pp", "pp....pp"] }
+  },
+  "steps": [
+    { "takes": 7, "walk": -8, "eyes": [3, 1], "move": { "pot": [24, 0] } },
+    { "takes": 4, "eyes": [0, -3] },
+    { "takes": 6, "pace": "faster", "move": { "hat": [-4, 0] } },
+    { "takes": 2, "dip": 1 },
+    { "takes": 5, "dip": 0, "eyes": [3, 0], "arms": [0, 5], "move": { "spoon": [28, 16] } },
+    { "repeat": 3, "steps": [
+      { "takes": 5, "lean": 2, "eyes": [3, 1], "move": { "spoon": [40, 16] } },
+      { "takes": 5, "lean": 0, "eyes": [2, 1], "move": { "spoon": [28, 16] } }
+    ] },
+    { "takes": 4, "arms": [0, 0], "move": { "spoon": "away" } },
+    { "takes": 3, "move": { "steam": [28, 24] } },
+    { "takes": 6, "pace": "even", "look": "shut", "move": { "steam": [28, 32] } },
+    { "takes": 12, "look": "happy", "arms": [3, 3] },
+    { "takes": 4, "look": "open", "arms": [0, 0], "eyes": [0, 0], "move": { "steam": [28, 48] } },
+    { "takes": 8, "walk": 0, "move": { "hat": "away", "pot": "away" } }
+  ]
+}

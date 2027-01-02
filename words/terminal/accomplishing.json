@@ -1,0 +1,21 @@
+{
+  "name": "Plants a flag on a mound",
+  "when": "waiting",
+  "things": {
+    "mound": { "picture": ["..gggggg..", "gggggggggg", "gggggggggg"] },
+    "flag": { "comes": "above", "picture": ["TTrrrr..", "TTrrrrrr", "TTrrrrrr", "TT..rrrr", "TT......", "TT......"] }
+  },
+  "steps": [
+    { "takes": 7, "eyes": [3, 1], "move": { "mound": [28, 0] } },
+    { "takes": 7, "eyes": [3, -3], "move": { "flag": [32, 20] } },
+    { "takes": 5, "arms": [0, 8], "eyes": [3, -2] },
+    { "takes": 3, "pace": "faster", "dip": 2, "arms": [0, 3], "eyes": [3, 1], "move": { "flag": [32, 8] } },
+    { "takes": 3, "dip": 0 },
+    { "takes": 9, "eyes": [3, -2], "arms": [0, 0] },
+    { "takes": 12, "look": "happy", "dip": -2, "arms": [7, 7] },
+    { "takes": 4, "dip": 0, "arms": [0, 0] },
+    { "takes": 4, "dip": -2, "arms": [7, 7] },
+    { "takes": 10, "dip": 0, "arms": [0, 0] },
+    { "takes": 8, "look": "open", "eyes": [0, 0], "move": { "flag": "away", "mound": "away" } }
+  ]
+}

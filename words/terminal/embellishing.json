@@ -1,0 +1,21 @@
+{
+  "name": "Puts a bow on a bow",
+  "when": "waiting",
+  "things": {
+    "box": { "picture": ["qqqqqqrrqqqqqq", "qqqqqqrrqqqqqq", "qqqqqqrrqqqqqq", "qqqqqqrrqqqqqq"] },
+    "bow": { "comes": "above", "picture": ["rrrr......rrrr", "rrrrrrRRrrrrrr", "rrrrrrRRrrrrrr", "rrrr......rrrr"] },
+    "bow2": { "comes": "above", "picture": ["ooo....ooo", "ooooOOoooo", "ooo....ooo"] }
+  },
+  "steps": [
+    { "takes": 9, "walk": -12, "eyes": [3, 1], "move": { "box": [20, 0] } },
+    { "takes": 6 },
+    { "takes": 10, "eyes": [3, -2], "arms": [0, 6], "move": { "bow": [20, 16] } },
+    { "takes": 6, "arms": [0, 0] },
+    { "takes": 8, "eyes": [0, 0] },
+    { "takes": 6, "eyes": [3, -3] },
+    { "takes": 10, "arms": [0, 9], "move": { "bow2": [24, 32] } },
+    { "takes": 6, "arms": [0, 0] },
+    { "takes": 22, "look": "happy", "arms": [4, 4] },
+    { "takes": 9, "walk": 0, "look": "open", "arms": [0, 0], "eyes": [0, 0], "move": { "box": "away", "bow": "away", "bow2": "away" } }
+  ]
+}

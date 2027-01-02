@@ -1,0 +1,26 @@
+{
+  "name": "Puts a puzzle together",
+  "when": "waiting",
+  "things": {
+    "topR": { "picture": ["YYYYYYYY", "YYYYYYYY", "YYYYYYYY", "..YYYYYY", "..YYYYYY", "YYYYYYYY", "YYY..YYY", "YYY..YYY"] },
+    "topL": { "picture": ["GGGGGGGG..", "GGGGGGGG..", "GGGGGGGG..", "GGGGGGGGGG", "GGGGGGGGGG", "GGGGGGGG..", "GGG..GGG..", "GGG..GGG.."] },
+    "lowR": { "picture": ["........", "........", "........", "........", "........", "........", "...uu...", "...uu...", "uuuuuuuu", "uuuuuuuu", "uuuuuuuu", "..uuuuuu", "..uuuuuu", "uuuuuuuu", "uuuuuuuu", "uuuuuuuu"] },
+    "lowL": { "picture": ["..........", "..........", "..........", "..........", "..........", "..........", "...rr.....", "...rr.....", "rrrrrrrr..", "rrrrrrrr..", "rrrrrrrr..", "rrrrrrrrrr", "rrrrrrrrrr", "rrrrrrrr..", "rrrrrrrr..", "rrrrrrrr.."] }
+  },
+  "steps": [
+    { "takes": 7, "eyes": [3, 3], "move": { "lowL": [29, 0], "lowR": [42, 0] } },
+    { "takes": 7, "eyes": [-3, 2], "move": { "topL": [-12, 0], "topR": [-12, 8] } },
+    { "takes": 5, "eyes": [3, 2] },
+    { "takes": 6, "walk": 5, "arms": [0, -2], "move": { "lowL": [34, 0] } },
+    { "takes": 6, "walk": 0, "arms": [0, 0], "eyes": [-3, 0] },
+    { "takes": 5, "arms": [6, 0], "eyes": [-3, -1], "move": { "topR": [-12, 14] } },
+    { "takes": 11, "arms": [2, 0], "eyes": [3, -2], "move": { "topR": [42, 8, 22] } },
+    { "takes": 6, "arms": [0, 0], "eyes": [-3, 2] },
+    { "takes": 5, "arms": [6, 0], "eyes": [-3, -1], "move": { "topL": [-12, 14] } },
+    { "takes": 11, "arms": [2, 0], "eyes": [3, -1], "move": { "topL": [34, 8, 22] } },
+    { "takes": 6, "arms": [0, 0], "eyes": [1, 0] },
+    { "takes": 4, "look": "happy", "arms": [5, 5] },
+    { "takes": 9 },
+    { "takes": 5, "arms": [0, 0] }
+  ]
+}

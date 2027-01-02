@@ -1,0 +1,24 @@
+{
+  "name": "Snaps a film clapper",
+  "when": "waiting",
+  "things": {
+    "board": { "picture": ["kkkkkkkkkk", "kkppppppkk", "kkkkkkkkkk", "kkppppkkkk"] },
+    "open": { "comes": "grows", "picture": ["........pp", "......kkpp", "....ppkk..", "..kkpp....", "ppkk......", "pp........"] },
+    "shut": { "comes": "grows", "picture": ["ppkkppkkpp", "pkkppkkppk"] }
+  },
+  "steps": [
+    { "takes": 8, "eyes": [3, 1], "move": { "board": [28, 0] } },
+    { "takes": 5, "eyes": [3, -2], "move": { "open": [28, 16] } },
+    { "takes": 9 },
+    { "takes": 4, "arms": [0, 9] },
+    { "takes": 3, "pace": "faster", "arms": [0, 1], "dip": 2, "look": "shut", "move": { "open": "away", "shut": [28, 16] } },
+    { "takes": 3, "dip": 0 },
+    { "takes": 9, "look": "open", "eyes": [3, 0], "arms": [0, 0] },
+    { "takes": 4, "look": "happy", "dip": -2, "arms": [7, 0] },
+    { "takes": 10 },
+    { "takes": 4, "dip": 1, "arms": [1, 0] },
+    { "takes": 4, "dip": -2, "arms": [7, 0] },
+    { "takes": 10 },
+    { "takes": 7, "look": "open", "dip": 0, "arms": [0, 0], "eyes": [0, 0], "move": { "shut": "away", "board": "away" } }
+  ]
+}

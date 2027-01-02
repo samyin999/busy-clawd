@@ -1,0 +1,24 @@
+{
+  "name": "Builds an arch out of blocks",
+  "when": "waiting",
+  "things": {
+    "pillarL": { "picture": ["bb", "bb", "uu", "uu"] },
+    "pillarR": { "picture": ["bb", "bb", "uu", "uu"] },
+    "curveL": { "comes": "above", "picture": [".ooo", "oooo", "ooo."] },
+    "curveR": { "comes": "above", "picture": ["ooo.", "oooo", ".ooo"] },
+    "key": { "comes": "above", "picture": ["rr", "rr"] }
+  },
+  "steps": [
+    { "takes": 7, "eyes": [3, 1], "move": { "pillarL": [28, 0], "pillarR": [44, 0] } },
+    { "takes": 7, "eyes": [3, -2], "move": { "curveL": [28, 16] } },
+    { "takes": 7, "move": { "curveR": [40, 16] } },
+    { "takes": 6, "eyes": [3, -3], "arms": [0, 8], "move": { "key": [36, 32] } },
+    { "takes": 7 },
+    { "takes": 4, "pace": "faster", "arms": [0, 2], "move": { "key": [36, 20] } },
+    { "takes": 3, "dip": 1, "arms": [0, 0] },
+    { "takes": 3, "dip": 0 },
+    { "takes": 8, "eyes": [3, -1] },
+    { "takes": 16, "look": "happy", "arms": [4, 4] },
+    { "takes": 9, "look": "open", "eyes": [0, 0], "arms": [0, 0], "move": { "pillarL": "away", "pillarR": "away", "curveL": "away", "curveR": "away", "key": "away" } }
+  ]
+}

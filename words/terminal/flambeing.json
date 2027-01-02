@@ -1,0 +1,31 @@
+{
+  "name": "Flames whoosh from his pan",
+  "when": "waiting",
+  "colors": { "R": "#f0452e" },
+  "things": {
+    "pan": { "picture": ["KKKKKKKKKKKK", "....KKKKKKKK"] },
+    "small": { "comes": "grows", "picture": ["..aa..", "aaaaaa"] },
+    "big": { "comes": "grows", "picture": ["....RR..", "R..RRR..", "RRRRRRRR", "RRaaaaRR", "RaaaaaaR", "aaYYYYaa"] },
+    "wild": { "comes": "grows", "picture": ["..RR....", "..RRR..R", "RRRRRRRR", "RRaaaaRR", "RaaaaaaR", "aaYYYYaa"] }
+  },
+  "steps": [
+    { "takes": 3, "eyes": [3, 0], "walk": -4 },
+    { "takes": 7, "arms": [0, 2], "move": { "pan": [24, 8] } },
+    { "takes": 5, "eyes": [3, -1], "move": { "small": [34, 16] } },
+    { "takes": 8 },
+    { "takes": 3, "pace": "faster", "look": "shut", "lean": -3, "arms": [6, 2], "move": { "big": [32, 16] } },
+    { "takes": 6, "look": "open", "eyes": [3, -3], "move": { "small": "away" } },
+    { "takes": 3, "move": { "wild": [32, 16] } },
+    { "takes": 6 },
+    { "takes": 3, "move": { "wild": "away" } },
+    { "takes": 6, "lean": 0, "arms": [0, 2] },
+    { "takes": 3, "look": "happy", "move": { "wild": [32, 16] } },
+    { "takes": 6 },
+    { "takes": 3, "move": { "wild": "away" } },
+    { "takes": 14, "arms": [5, 2] },
+    { "takes": 4, "look": "open", "eyes": [3, 0], "arms": [0, 2], "move": { "big": "away" } },
+    { "takes": 4 },
+    { "takes": 6, "arms": [0, 0], "move": { "pan": "away" } },
+    { "takes": 3, "eyes": [0, 0], "walk": 0 }
+  ]
+}

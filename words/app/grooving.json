@@ -1,0 +1,36 @@
+{
+  "name": "Sways in his headphones",
+  "when": "waiting",
+  "things": {
+    "phones": { "comes": "above", "picture": [
+      ".....ffffffffffffffffffff.....",
+      "...ffffffffffffffffffffffff...",
+      "..fff....................fff..",
+      "uuuu......................uuuu",
+      "uuuu......................uuuu",
+      "uuuu......................uuuu",
+      "uuuu......................uuuu",
+      "uuuu......................uuuu",
+      "uuuu......................uuuu",
+      "uuuu......................uuuu"
+    ] },
+    "noteA": { "comes": "grows", "picture": [".ggggggg", ".ggggggg", ".gg...gg", ".gg...gg", "ggg..ggg", "ggg..ggg"] },
+    "noteB": { "comes": "grows", "picture": [".vvvvvvv", ".vvvvvvv", ".vv...vv", ".vv...vv", "vvv..vvv", "vvv..vvv"] },
+    "noteC": { "comes": "grows", "picture": [".CCCCCCC", ".CCCCCCC", ".CC...CC", ".CC...CC", "CCC..CCC", "CCC..CCC"] },
+    "noteD": { "comes": "grows", "picture": [".uuuuuuu", ".uuuuuuu", ".uu...uu", ".uu...uu", "uuu..uuu", "uuu..uuu"] }
+  },
+  "steps": [
+    { "takes": 7, "eyes": [0, -3], "arms": [5, 5], "move": { "phones": [-3, 12] } },
+    { "takes": 4, "eyes": [0, 0], "arms": [0, 0] },
+    { "takes": 4 },
+    { "takes": 7, "look": "shut", "lean": 3, "arms": [2, 0], "feet": [2, 0, 0, 0], "move": { "phones": [0, 12], "noteA": [35, 14] } },
+    { "takes": 9, "lean": -3, "arms": [0, 2], "feet": [0, 0, 0, 2], "move": { "phones": [-6, 12], "noteA": [38, 24], "noteB": [-19, 14] } },
+    { "takes": 9, "lean": 3, "arms": [2, 0], "feet": [2, 0, 0, 0], "move": { "phones": [0, 12], "noteA": "away", "noteB": [-22, 24], "noteC": [35, 14] } },
+    { "takes": 9, "lean": -3, "arms": [0, 2], "feet": [0, 0, 0, 2], "move": { "phones": [-6, 12], "noteB": "away", "noteC": [38, 24], "noteD": [-19, 14] } },
+    { "takes": 9, "lean": 3, "arms": [2, 0], "feet": [2, 0, 0, 0], "move": { "phones": [0, 12], "noteC": "away", "noteD": [-22, 24] } },
+    { "takes": 7, "lean": 0, "arms": [0, 0], "feet": [0, 0, 0, 0], "move": { "phones": [-3, 12], "noteD": "away" } },
+    { "takes": 8, "look": "happy" },
+    { "takes": 4, "look": "open", "arms": [5, 5] },
+    { "takes": 6, "eyes": [0, -2], "arms": [7, 7], "move": { "phones": "away" } }
+  ]
+}

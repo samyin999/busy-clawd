@@ -1,0 +1,27 @@
+{
+  "name": "Tosses vegetables in a pan",
+  "when": "waiting",
+  "colors": { "s": "#7d8899", "1": "#f08a24", "2": "#4fae4a", "3": "#dc3d3d" },
+  "things": {
+    "fire": { "comes": "grows", "picture": ["..oo..oo", "rroorroo"] },
+    "pan": { "picture": ["TTssssssssss", "...ssssssss."] },
+    "carrot": { "picture": ["1111"] },
+    "pea": { "picture": ["22", "22"] },
+    "pepper": { "picture": ["3333"] }
+  },
+  "steps": [
+    { "takes": 8, "eyes": [3, 1], "arms": [0, 4], "walk": -4, "move": { "pan": [24, 8], "carrot": [28, 16], "pea": [36, 16], "pepper": [40, 16] } },
+    { "takes": 5, "move": { "fire": [32, 0] } },
+    { "takes": 9, "eyes": [3, 1] },
+    { "repeat": 2, "steps": [
+      { "takes": 3, "dip": 2 },
+      { "takes": 6, "pace": "slower", "dip": 0, "eyes": [3, -3], "move": { "carrot": [28, 24], "pea": [36, 36], "pepper": [40, 28] } },
+      { "takes": 3, "eyes": [3, -3] },
+      { "takes": 5, "pace": "faster", "eyes": [3, 0], "move": { "carrot": [28, 16], "pea": [36, 16], "pepper": [40, 16] } },
+      { "takes": 6, "eyes": [3, 1] }
+    ] },
+    { "takes": 5, "move": { "fire": "away" } },
+    { "takes": 14, "look": "happy" },
+    { "takes": 8, "look": "open", "eyes": [0, 0], "arms": [0, 0], "walk": 0, "move": { "pan": "away", "carrot": "away", "pea": "away", "pepper": "away" } }
+  ]
+}

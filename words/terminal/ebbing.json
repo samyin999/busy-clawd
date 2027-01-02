@@ -1,0 +1,19 @@
+{
+  "name": "Waits for the tide to go out",
+  "when": "waiting",
+  "things": {
+    "star": { "behind": true, "comes": "grows", "picture": ["...oo...", "oooooooo", ".oooooo.", ".oo..oo."] },
+    "seaL": { "behind": true, "picture": ["ffffffffffffffffffff", "ffffffffffffffffffff", "bbbbbbbbbbbbbbbbbbbb", "bbbbbbbbbbbbbbbbbbbb", "bbbbbbbbbbbbbbbbbbbb", "bbbbbbbbbbbbbbbbbbbb"] },
+    "seaR": { "behind": true, "picture": ["ffffffffffffffff", "ffffffffffffffff", "bbbbbbbbbbbbbbbb", "bbbbbbbbbbbbbbbb", "bbbbbbbbbbbbbbbb", "bbbbbbbbbbbbbbbb"] },
+    "near": { "picture": ["bbbbbbbbbbbbbbbb", "bbbbbbbbbbbbbbbb"] }
+  },
+  "steps": [
+    { "takes": 12, "eyes": [0, 1], "move": { "seaL": [-24, 0], "seaR": [16, 0], "near": [-4, 0] } },
+    { "takes": 6, "eyes": [-3, 0] },
+    { "takes": 6, "eyes": [3, 0], "move": { "star": [32, 0] } },
+    { "takes": 30, "pace": "even", "eyes": [3, 1], "move": { "seaL": "away", "seaR": "away", "near": "away" } },
+    { "takes": 8, "lean": 2, "dip": 2 },
+    { "takes": 22, "lean": 0, "dip": 0, "look": "happy", "arms": [4, 4] },
+    { "takes": 9, "look": "open", "arms": [0, 0], "eyes": [0, 0], "move": { "star": "away" } }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "name": "Leads a duck",
+  "when": "waiting",
+  "colors": { "D": "#f2b72c", "B": "#e8622a" },
+  "things": {
+    "duck": { "picture": ["....DDDD..", "....DiDDBB", "....DDDD..", "D.DDDDDD..", "DDDDDDDD..", "..BB..BB.."] }
+  },
+  "steps": [
+    { "takes": 5, "lean": 3, "feet": [3, 3, 0, 0], "arms": [3, 0], "eyes": [2, 0], "walk": 6 },
+    { "takes": 5, "lean": -3, "feet": [0, 0, 3, 3], "arms": [0, 3], "walk": 12 },
+    { "takes": 6, "lean": 3, "feet": [3, 3, 0, 0], "arms": [3, 0], "move": { "duck": [-16, 0] } },
+    { "repeat": 3, "steps": [
+      { "takes": 5, "lean": -3, "feet": [0, 0, 3, 3], "arms": [0, 3], "move": { "duck": [-20, 0] } },
+      { "takes": 5, "lean": 3, "feet": [3, 3, 0, 0], "arms": [3, 0], "move": { "duck": [-16, 0] } }
+    ] },
+    { "takes": 5, "lean": 0, "feet": [0, 0, 0, 0], "arms": [0, 0], "eyes": [-3, 0] },
+    { "takes": 6 },
+    { "takes": 6, "move": { "duck": [-16, 0, 8] } },
+    { "takes": 12, "look": "happy" },
+    { "takes": 6, "look": "open", "move": { "duck": "away" } },
+    { "takes": 5, "lean": -3, "feet": [0, 0, 3, 3], "arms": [0, 3], "walk": 6 },
+    { "takes": 5, "lean": 0, "feet": [0, 0, 0, 0], "arms": [0, 0], "walk": 0, "eyes": [0, 0] }
+  ]
+}

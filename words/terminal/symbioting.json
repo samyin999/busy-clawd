@@ -1,0 +1,23 @@
+{
+  "name": "Gives a small bird a ride",
+  "when": "waiting",
+  "colors": {},
+  "things": {
+    "bird": { "comes": "above", "onHead": true, "picture": ["..bbbb....", "oobkbb..bb", "..bbbbbbbb", "..bbuuuubb", "..bbbbbb.."] }
+  },
+  "steps": [
+    { "takes": 6, "eyes": [0, -3] },
+    { "takes": 10, "move": { "bird": [0, 0] } },
+    { "takes": 3, "dip": 1, "look": "shut" },
+    { "takes": 9, "dip": 0, "look": "open", "eyes": [0, -3] },
+    { "takes": 4, "look": "happy", "eyes": [0, 0] },
+    { "takes": 9, "pace": "even", "walk": -12, "feet": [2, 0, 2, 0] },
+    { "takes": 7, "feet": [0, 0, 0, 0] },
+    { "takes": 12, "pace": "even", "walk": 8, "feet": [0, 2, 0, 2] },
+    { "takes": 7, "feet": [0, 0, 0, 0] },
+    { "takes": 7, "pace": "even", "walk": 0, "feet": [2, 0, 2, 0] },
+    { "takes": 4, "look": "open", "feet": [0, 0, 0, 0], "eyes": [0, -3] },
+    { "takes": 8, "arms": [0, 6], "move": { "bird": "away" } },
+    { "takes": 4, "arms": [0, 0], "eyes": [0, 0] }
+  ]
+}

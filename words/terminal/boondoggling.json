@@ -1,0 +1,25 @@
+{
+  "name": "Plaits a very long lanyard",
+  "when": "waiting",
+  "things": {
+    "ends": { "picture": ["oo......bb", "..oo..bb.."] },
+    "p1": { "comes": "grows", "picture": ["oooooo", "bboobb"] },
+    "p2": { "comes": "grows", "picture": ["bbbbbb", "oobboo"] },
+    "p3": { "comes": "grows", "picture": ["oooooo", "bboobb"] },
+    "p4": { "comes": "grows", "picture": ["bbbbbb", "oobboo"] }
+  },
+  "steps": [
+    { "takes": 7, "eyes": [3, 1], "move": { "ends": [28, 0] } },
+    { "takes": 6, "arms": [0, 6], "move": { "ends": [28, 8], "p1": [32, 0] } },
+    { "takes": 4, "arms": [0, 2] },
+    { "takes": 6, "arms": [0, 6], "eyes": [3, 0], "move": { "ends": [28, 16], "p2": [32, 8] } },
+    { "takes": 4, "arms": [0, 2] },
+    { "takes": 6, "arms": [0, 7], "eyes": [3, -1], "move": { "ends": [28, 24], "p3": [32, 16] } },
+    { "takes": 4, "arms": [0, 3] },
+    { "takes": 6, "arms": [0, 8], "eyes": [3, -2], "move": { "ends": [28, 32], "p4": [32, 24] } },
+    { "takes": 4, "arms": [0, 0] },
+    { "takes": 7, "eyes": [3, -1] },
+    { "takes": 14, "look": "happy", "arms": [4, 4] },
+    { "takes": 8, "look": "open", "arms": [0, 0], "eyes": [0, 0], "move": { "ends": "away", "p1": "away", "p2": "away", "p3": "away", "p4": "away" } }
+  ]
+}

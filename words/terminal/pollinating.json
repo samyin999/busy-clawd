@@ -1,0 +1,26 @@
+{
+  "name": "Sees a bee open a flower",
+  "when": "waiting",
+  "colors": { "1": "#e86fa6", "2": "#f5b81c", "3": "#45a845", "4": "#4a3424", "5": "#8cc8e8" },
+  "things": {
+    "flower": { "comes": "grows", "picture": ["..1111..", "11222211", "11222211", "..1111..", "...33...", ".3333..."] },
+    "bud": { "comes": "grows", "picture": ["..1111..", "..3333..", "...33...", ".3333..."] },
+    "bloom": { "comes": "grows", "picture": ["..1111..", "11222211", "11222211", "..1111.."] },
+    "bee": { "comes": "above", "picture": ["..5555..", "..5555..", "22442244", "22442244"] }
+  },
+  "steps": [
+    { "takes": 8, "eyes": [3, 1], "move": { "flower": [32, 0], "bud": [-24, 0] } },
+    { "takes": 3, "eyes": [3, -3] },
+    { "takes": 9, "pace": "slower", "move": { "bee": [32, 24] } },
+    { "takes": 9 },
+    { "takes": 7, "pace": "even", "eyes": [0, -3], "move": { "bee": [4, 32] } },
+    { "takes": 7, "pace": "slower", "eyes": [-3, -2], "move": { "bee": [-24, 16] } },
+    { "takes": 8 },
+    { "takes": 7, "eyes": [-3, -3], "move": { "bee": "away" } },
+    { "takes": 6, "eyes": [-3, 0], "move": { "bloom": [-24, 8] } },
+    { "takes": 7 },
+    { "takes": 14, "look": "happy", "eyes": [0, 0], "arms": [4, 4] },
+    { "takes": 4, "look": "open", "arms": [0, 0], "move": { "bloom": "away" } },
+    { "takes": 6, "move": { "flower": "away", "bud": "away" } }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "name": "Flips a coin and peeks",
+  "when": "waiting",
+  "things": {
+    "rowA": { "picture": ["..OOOO..", ".OooooO."] },
+    "rowB": { "picture": ["OooYYooO", "OoYYYYoO"] },
+    "rowC": { "picture": ["OoYYYYoO", "OooYYooO"] },
+    "rowD": { "picture": [".OooooO.", "..OOOO.."] }
+  },
+  "steps": [
+    { "takes": 8, "eyes": [3, 0], "move": { "rowA": [25, 18], "rowB": [25, 16], "rowC": [25, 14], "rowD": [25, 12] } },
+    { "takes": 6 },
+    { "takes": 5, "eyes": [3, -1], "move": { "rowA": [25, 12], "rowB": [25, 12], "rowC": [25, 12], "rowD": [25, 12] } },
+    { "takes": 2, "arms": [0, 5], "pace": "faster", "move": { "rowA": [25, 17], "rowB": [25, 17], "rowC": [25, 17], "rowD": [25, 17] } },
+    { "takes": 2, "eyes": [3, -2], "pace": "even", "move": { "rowA": [25, 29], "rowB": [25, 27], "rowC": [25, 25], "rowD": [25, 23] } },
+    { "takes": 2, "eyes": [3, -3], "pace": "even", "move": { "rowA": [25, 33], "rowB": [25, 33], "rowC": [25, 33], "rowD": [25, 33] } },
+    { "takes": 2, "pace": "even", "move": { "rowA": [25, 40], "rowB": [25, 38], "rowC": [25, 36], "rowD": [25, 34] } },
+    { "takes": 2, "pace": "even", "move": { "rowA": [25, 38], "rowB": [25, 38], "rowC": [25, 38], "rowD": [25, 38] } },
+    { "takes": 2, "pace": "even", "move": { "rowA": [25, 40], "rowB": [25, 38], "rowC": [25, 36], "rowD": [25, 34] } },
+    { "takes": 2, "pace": "even", "move": { "rowA": [25, 33], "rowB": [25, 33], "rowC": [25, 33], "rowD": [25, 33] } },
+    { "takes": 2, "eyes": [3, -1], "pace": "even", "move": { "rowA": [25, 29], "rowB": [25, 27], "rowC": [25, 25], "rowD": [25, 23] } },
+    { "takes": 2, "eyes": [2, 0], "pace": "even", "move": { "rowA": [25, 17], "rowB": [25, 17], "rowC": [25, 17], "rowD": [25, 17] } },
+    { "takes": 3, "eyes": [1, 0], "arms": [0, 1], "pace": "slower", "move": { "rowA": [25, 13], "rowB": [25, 13], "rowC": [25, 13], "rowD": [25, 13] } },
+    { "takes": 9, "look": "shut" },
+    { "takes": 4, "look": "open", "eyes": [3, 0] },
+    { "takes": 7, "arms": [0, 3], "move": { "rowA": [25, 21], "rowB": [25, 19], "rowC": [25, 17], "rowD": [25, 15] } },
+    { "takes": 8 },
+    { "takes": 3, "eyes": [1, 0] },
+    { "takes": 5, "look": "happy", "arms": [0, 7], "move": { "rowA": [25, 25], "rowB": [25, 23], "rowC": [25, 21], "rowD": [25, 19] } },
+    { "takes": 10 },
+    { "takes": 6, "arms": [0, 0], "move": { "rowA": "away", "rowB": "away", "rowC": "away", "rowD": "away" } }
+  ]
+}

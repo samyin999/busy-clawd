@@ -1,0 +1,58 @@
+{
+  "name": "Sails a paper boat",
+  "when": "waiting",
+  "colors": { "1": "#cfe0f4", "2": "#7e9dc8", "3": "#a6c1e4", "4": "#6d8cba" },
+  "things": {
+    "boat": { "picture": [
+      "..........11..........",
+      "..........11..........",
+      ".........1122.........",
+      ".........1122.........",
+      "........111222........",
+      "33......111222......33",
+      "3333...11112222...3333",
+      "333333.11112222.333333",
+      ".33333331112223333333.",
+      "..333333333333333333..",
+      "...4444444444444444...",
+      "....44444444444444....",
+      "......................",
+      "......................"
+    ] },
+    "stream": { "picture": [
+      "....................................",
+      "....................................",
+      "....................................",
+      "....................................",
+      "....................................",
+      "....................................",
+      "....................................",
+      "....................................",
+      "ffffffffffffffffffffffffffffffffffff",
+      "uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu",
+      "uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu",
+      "uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu"
+    ] },
+    "ripple": { "comes": "grows", "picture": ["ffff....ffff"] }
+  },
+  "steps": [
+    { "takes": 3, "eyes": [2, 2], "walk": -5, "feet": [2, 0, 2, 0] },
+    { "takes": 3, "walk": -10, "feet": [0, 0, 0, 0] },
+    { "takes": 6, "eyes": [3, -1], "arms": [0, 3], "move": { "boat": [14, 13] } },
+    { "takes": 5, "eyes": [3, 1] },
+    { "takes": 5, "eyes": [3, 3], "move": { "stream": [14, 0] } },
+    { "takes": 7, "lean": 2, "dip": 2, "arms": [0, 0], "move": { "boat": [16, 1] } },
+    { "takes": 3, "move": { "ripple": [16, 1] } },
+    { "takes": 3, "lean": -1, "dip": 1 },
+    { "takes": 3, "lean": 2, "arms": [0, 2], "eyes": [3, 2], "move": { "boat": [18, 1], "ripple": [18, 1] } },
+    { "takes": 7, "pace": "even", "lean": 0, "dip": 0, "arms": [0, 0], "move": { "boat": [21, 2], "ripple": [24, 1] } },
+    { "takes": 7, "pace": "even", "eyes": [3, 1], "move": { "boat": [25, 1], "ripple": [30, 1] } },
+    { "takes": 6, "pace": "slower", "eyes": [1, 0], "move": { "boat": [28, 1], "ripple": [34, 1] } },
+    { "takes": 3, "look": "happy", "arms": [0, 8] },
+    { "repeat": 2, "steps": [ { "takes": 3, "arms": [0, 4] }, { "takes": 3, "arms": [0, 8] } ] },
+    { "takes": 3, "move": { "ripple": "away" } },
+    { "takes": 6, "look": "open", "eyes": [3, 2], "arms": [0, 0], "move": { "boat": "away", "stream": "away" } },
+    { "takes": 3, "eyes": [0, 0], "walk": -5, "feet": [0, 2, 0, 2] },
+    { "takes": 3, "walk": 0, "feet": [0, 0, 0, 0] }
+  ]
+}

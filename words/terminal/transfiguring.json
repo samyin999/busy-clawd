@@ -1,0 +1,28 @@
+{
+  "name": "Turns a teacup into a mouse",
+  "when": "waiting",
+  "colors": { "E": "#12282c", "z": "#c9803f" },
+  "things": {
+    "cup": { "picture": ["zzzzzzzz....", "qqqqqqqqqqqq", "qqqqqqqq..qq", "..qqqqqqqq.."] },
+    "star": { "comes": "grows", "picture": ["....YY....", "YYYYYYYYYY", "..YYYYYY..", "YYYY..YYYY"] },
+    "mouse": { "comes": "grows", "picture": ["qqqq....qqqq", "qccq....qccq", "qqqqqqqqqqqq", "..qEqqqqEq..", "..qqqccqqq..", "..qqqqqqqq.."] },
+    "wand": { "picture": [".YY.", "YYYY", ".vv.", ".vv."] }
+  },
+  "steps": [
+    { "takes": 8, "walk": -12, "eyes": [3, 1], "move": { "cup": [24, 0] } },
+    { "takes": 7 },
+    { "takes": 6, "arms": [0, 5], "move": { "wand": [16, 8] } },
+    { "takes": 5, "arms": [0, 8], "eyes": [3, -1], "move": { "wand": [16, 16] } },
+    { "takes": 3, "pace": "faster", "arms": [0, 4], "eyes": [3, 1], "move": { "wand": [16, 8] } },
+    { "takes": 3, "move": { "star": [28, 0], "cup": "away" } },
+    { "takes": 5 },
+    { "takes": 3, "move": { "mouse": [24, 0], "star": "away", "wand": "away" }, "arms": [0, 0] },
+    { "takes": 11, "eyes": [3, 0] },
+    { "repeat": 2, "steps": [
+      { "takes": 5, "look": "happy", "move": { "mouse": [24, 0, 8] } },
+      { "takes": 4 }
+    ] },
+    { "takes": 7 },
+    { "takes": 8, "look": "open", "walk": 0, "eyes": [0, 0], "move": { "mouse": "away" } }
+  ]
+}

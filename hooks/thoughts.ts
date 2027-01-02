@@ -150,6 +150,8 @@ export type Silly = Turn & {
   isAtDesk?: true
   /** The working words of Claude Code that go with it, as the terminal shows them. The desktop app has none. */
   words?: RegExp
+  /** One that is all of him, on his feet and with whatever he has there. From his desk he gets up for it. */
+  plays?: (t: number) => void
   pose: (t: number) => Daft
   /** How far he has let go of whatever he holds, from 0 to 1, if he needs both his hands. */
   takesBoth?: (t: number) => number
@@ -599,8 +601,8 @@ export const SILLIES: readonly Silly[] = [bonks, spins, juggles, tangles, blows,
 export const SILLY: Kind<Silly> = { id: 'silly', title: 'Lost in thought', when: 'Now and then, in a long think', mayBeNone: true, without: 'He only thinks.', turns: SILLIES }
 
 /**
- * Which of those that are ticked to do for a working word, by its place in the list: the one that goes with it, if he can do
- * that where he is, or else any that he can. Without a word, as in the desktop app, it is any as well.
+ * Which of those that are ticked to do in thought, by its place in the list: the one that goes with a working word, if he can do that
+ * where he is, or else any that he can. Without a word it is any as well.
  */
 export const sillyFor = (act: Act, word = '', chosen: Chosen = {}, random = Math.random, isInTerminal = false): number | undefined => {
   const can = (one: Silly): boolean => (act === 'think' || one.isAtDesk !== true) && fits(isInTerminal)(one)

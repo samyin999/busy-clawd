@@ -1,0 +1,25 @@
+{
+  "name": "Strolls past trees and hills",
+  "when": "waiting",
+  "colors": { "S": "#7288a8" },
+  "things": {
+    "tree": { "behind": true, "picture": ["..GGGG..", "GGGGGGGG", "GGGGGGGG", "GGGGGGGG", "...TT...", "...TT..."] },
+    "hill": { "behind": true, "picture": ["....pp....", "...pppp...", "..SSSSSS..", ".SSSSSSSS.", "SSSSSSSSSS", "SSSSSSSSSS"] }
+  },
+  "steps": [
+    { "takes": 7, "eyes": [3, 0], "move": { "tree": [32, 0] } },
+    { "takes": 4, "pace": "even", "feet": [2, 0, 2, 0], "move": { "tree": [16, 0] } },
+    { "takes": 4, "pace": "even", "feet": [0, 2, 0, 2], "move": { "tree": [0, 0] } },
+    { "takes": 4, "pace": "even", "feet": [2, 0, 2, 0], "move": { "tree": [-12, 0], "hill": [28, 0] } },
+    { "takes": 4, "pace": "even", "feet": [0, 0, 0, 0], "move": { "tree": [-24, 0] } },
+    { "takes": 7, "eyes": [3, -2], "move": { "tree": "away" } },
+    { "takes": 4, "pace": "even", "feet": [0, 2, 0, 2], "eyes": [3, 0], "move": { "hill": [16, 0] } },
+    { "takes": 4, "pace": "even", "feet": [2, 0, 2, 0], "move": { "hill": [0, 0] } },
+    { "takes": 4, "pace": "even", "feet": [0, 2, 0, 2], "move": { "hill": [-12, 0], "tree": [32, 0] } },
+    { "takes": 4, "pace": "even", "feet": [0, 0, 0, 0], "move": { "hill": [-24, 0] } },
+    { "takes": 6, "eyes": [-3, 0] },
+    { "takes": 7, "eyes": [3, 0] },
+    { "takes": 14, "look": "happy" },
+    { "takes": 7, "look": "open", "eyes": [0, 0], "move": { "hill": "away", "tree": "away" } }
+  ]
+}

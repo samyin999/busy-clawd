@@ -1,0 +1,28 @@
+{
+  "name": "Bobs along to a bass line",
+  "when": "waiting",
+  "things": {
+    "beret": { "comes": "above", "onHead": true, "picture": ["....vvvvvv....", "vvvvvvvvvvvv..", "vvvvvvvvvvvvvv"] },
+    "bass": { "picture": ["...TTTT...", "....TT....", "....TT....", "..ooTToo..", "..ooTToo..", "...oTTo...", "ooooTToooo", "oooooooooo", "..oooooo.."] },
+    "note": { "comes": "grows", "picture": ["..cccc", "..cc..", "cccc..", "cccc.."] }
+  },
+  "steps": [
+    { "takes": 7, "eyes": [3, 0], "move": { "bass": [28, 0] } },
+    { "takes": 8, "eyes": [0, -3], "move": { "beret": [-4, 0] } },
+    { "takes": 4, "eyes": [3, 0] },
+    { "takes": 4, "dip": 2, "arms": [0, 5], "move": { "note": [-20, 8] } },
+    { "takes": 4, "dip": 0, "arms": [0, 1] },
+    { "takes": 4, "dip": 2, "arms": [0, 5], "move": { "note": [-20, 16] } },
+    { "takes": 4, "dip": 0, "arms": [0, 1] },
+    { "takes": 4, "dip": 2, "arms": [0, 5], "look": "happy", "move": { "note": [-20, 24] } },
+    { "takes": 4, "dip": 0, "arms": [0, 1], "move": { "note": "away" } },
+    { "takes": 4, "dip": 2, "arms": [0, 5], "move": { "note": [-20, 8] } },
+    { "takes": 4, "dip": 0, "arms": [0, 1] },
+    { "takes": 4, "dip": 2, "arms": [0, 5], "move": { "note": [-20, 16] } },
+    { "takes": 4, "dip": 0, "arms": [0, 1] },
+    { "takes": 4, "dip": 2, "arms": [0, 5], "move": { "note": [-20, 24] } },
+    { "takes": 4, "dip": 0, "arms": [0, 0], "move": { "note": "away" } },
+    { "takes": 6 },
+    { "takes": 8, "look": "open", "eyes": [0, 0], "move": { "beret": "away", "bass": "away" } }
+  ]
+}

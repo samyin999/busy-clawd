@@ -1,0 +1,23 @@
+{
+  "name": "Shimmies in a grass skirt",
+  "when": "waiting",
+  "colors": { "l": "#8fcf4e", "L": "#3f9440" },
+  "things": {
+    "skirt": { "picture": ["..cccccccccccc..", "..llLLllLLllLL..", "llLLllLLllLLllLL", "ll..ll..ll..ll.."] },
+    "flower": { "onHead": true, "comes": "above", "picture": ["..cc..", "ccoocc", "ccoocc", "..cc.."] }
+  },
+  "steps": [
+    { "takes": 8, "eyes": [0, 2], "dip": -3, "feet": [3, 3, 3, 3], "move": { "skirt": [-4, 0] } },
+    { "takes": 7, "eyes": [0, -3], "move": { "flower": [12, 0] } },
+    { "takes": 4, "eyes": [0, 0], "arms": [5, 5] },
+    { "repeat": 5, "steps": [
+      { "takes": 3, "look": "happy", "lean": -2, "arms": [8, 2], "move": { "skirt": [-8, 0] } },
+      { "takes": 2 },
+      { "takes": 3, "lean": 2, "arms": [2, 8], "move": { "skirt": [0, 0] } },
+      { "takes": 2 }
+    ] },
+    { "takes": 3, "lean": 0, "arms": [8, 8], "move": { "skirt": [-4, 0] } },
+    { "takes": 9 },
+    { "takes": 7, "look": "open", "dip": 0, "feet": [0, 0, 0, 0], "arms": [0, 0], "move": { "flower": "away", "skirt": "away" } }
+  ]
+}

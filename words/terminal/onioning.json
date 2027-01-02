@@ -1,0 +1,26 @@
+{
+  "name": "Peels an onion",
+  "when": "waiting",
+  "colors": { "s": "#a2457f", "c": "#dd9cc6" },
+  "things": {
+    "core": { "behind": true, "picture": ["..GG..", ".cccc.", "cccccc", ".cccc."] },
+    "left": { "picture": ["..", ".s", "ss", ".s"] },
+    "mid": { "picture": ["GG", "ss", "ss", "ss"] },
+    "right": { "picture": ["..", "s.", "ss", "s."] },
+    "tear": { "comes": "grows", "picture": ["ff"] }
+  },
+  "steps": [
+    { "takes": 7, "eyes": [3, 1], "move": { "left": [32, 0], "mid": [36, 0], "right": [40, 0] } },
+    { "takes": 6, "arms": [0, 4], "lean": 2 },
+    { "takes": 2, "arms": [0, 2], "move": { "core": [32, 0] } },
+    { "takes": 6, "pace": "faster", "arms": [0, 6], "lean": 0, "move": { "left": "away", "mid": "away", "right": "away" } },
+    { "takes": 8, "eyes": [3, 1], "arms": [0, 0] },
+    { "takes": 4, "look": "shut", "move": { "tear": [16, 4] } },
+    { "takes": 7, "pace": "faster", "move": { "tear": [16, 0] } },
+    { "takes": 3, "move": { "tear": "away" } },
+    { "takes": 6, "look": "open", "eyes": [3, 1] },
+    { "takes": 7, "look": "happy", "arms": [0, 5], "move": { "core": [32, 8] } },
+    { "takes": 12 },
+    { "takes": 7, "look": "open", "arms": [0, 0], "eyes": [0, 0], "move": { "core": "away" } }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "name": "Ambles by in a cowboy hat",
+  "when": "waiting",
+  "colors": { "H": "#a86c3c", "B": "#f0b429", "s": "#3fa35a" },
+  "things": {
+    "cactus": { "behind": true, "picture": ["....ss....", "....ss....", "....ss..ss", "ss..ss..ss", "ss..ssssss", "ssssss....", "....ss....", "....ss...."] },
+    "hat": { "onHead": true, "comes": "above", "picture": ["....HH....HH....", "....HHHHHHHH....", "HH..BBBBBBBB..HH", "HHHHHHHHHHHHHHHH"] }
+  },
+  "steps": [
+    { "takes": 4, "eyes": [0, -3] },
+    { "takes": 8, "move": { "hat": [-4, 0] } },
+    { "takes": 3, "dip": 1 },
+    { "takes": 5, "dip": 0, "eyes": [3, 0], "move": { "cactus": [28, 0] } },
+    { "takes": 7, "pace": "even", "lean": 1, "feet": [2, 0, 2, 0], "move": { "cactus": [20, 0] } },
+    { "takes": 7, "pace": "even", "lean": -1, "feet": [0, 2, 0, 2], "move": { "cactus": [12, 0] } },
+    { "takes": 7, "pace": "even", "lean": 1, "feet": [2, 0, 2, 0], "eyes": [0, 0], "move": { "cactus": [0, 0] } },
+    { "takes": 7, "pace": "even", "lean": -1, "feet": [0, 2, 0, 2], "eyes": [-3, 0], "move": { "cactus": [-12, 0] } },
+    { "takes": 7, "pace": "even", "lean": 1, "feet": [2, 0, 2, 0], "move": { "cactus": [-24, 0] } },
+    { "takes": 4, "lean": 0, "feet": [0, 0, 0, 0] },
+    { "takes": 14, "look": "happy", "eyes": [0, 0], "arms": [0, 8] },
+    { "takes": 7, "look": "open", "arms": [0, 0], "move": { "cactus": "away", "hat": "away" } }
+  ]
+}

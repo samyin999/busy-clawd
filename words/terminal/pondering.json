@@ -1,0 +1,27 @@
+{
+  "name": "A pigeon lands on his head",
+  "when": "waiting",
+  "colors": { "1": "#98a3b3", "2": "#6b7789", "3": "#2c9a86", "4": "#f0a020", "5": "#22252b", "6": "#d8457f" },
+  "things": {
+    "body": { "onHead": true, "comes": "above", "picture": ["2222111111", "..22221111", "..66..66.."] },
+    "head": { "onHead": true, "comes": "above", "picture": ["1111..", "115144", "3333.."] }
+  },
+  "steps": [
+    { "takes": 6, "eyes": [2, -3] },
+    { "takes": 11 },
+    { "takes": 10, "pace": "slower", "move": { "body": [0, 0], "head": [12, 8] } },
+    { "takes": 9 },
+    { "takes": 2, "move": { "head": [16, 8] } },
+    { "takes": 3 },
+    { "takes": 2, "move": { "head": [12, 8] } },
+    { "takes": 4 },
+    { "takes": 2, "move": { "head": [16, 8] } },
+    { "takes": 3 },
+    { "takes": 2, "move": { "head": [12, 8] } },
+    { "takes": 4, "eyes": [0, -3] },
+    { "takes": 8 },
+    { "takes": 12, "look": "happy", "eyes": [0, 0] },
+    { "takes": 8, "look": "open", "eyes": [0, -3], "move": { "body": "away", "head": "away" } },
+    { "takes": 6, "eyes": [0, 0] }
+  ]
+}

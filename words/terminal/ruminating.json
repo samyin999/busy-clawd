@@ -1,0 +1,25 @@
+{
+  "name": "Chews the cud like a cow",
+  "when": "waiting",
+  "colors": { "n": "#f0a8b0", "x": "#a85560", "B": "#7a4a30", "H": "#c9a86a", "l": "#4fae3a" },
+  "things": {
+    "horns": { "comes": "above", "onHead": true, "picture": ["HH................HH", "HHHH............HHHH", "..HHHH........HHHH..", "..HHHH........HHHH.."] },
+    "ears": { "behind": true, "picture": ["BBBB............BBBB", "..BB............BB.."] },
+    "snout": { "picture": ["nnxxnnnnxxnn", "nnnnnnnnnnnn"] },
+    "grass": { "comes": "grows", "picture": ["..ll..ll", "ll..ll..", "llllllll", ".llllll."] },
+    "stalk": { "picture": ["....llll", "llllll.."] }
+  },
+  "steps": [
+    { "takes": 8, "dip": 4, "eyes": [0, 0], "move": { "horns": [-8, 0], "ears": [-8, 8], "snout": [0, 0] } },
+    { "takes": 6, "eyes": [3, 1], "move": { "grass": [32, 0] } },
+    { "takes": 6, "eyes": [3, 1] },
+    { "takes": 4, "eyes": [1, 0], "move": { "grass": "away", "stalk": [24, 0] } },
+    { "repeat": 4, "steps": [
+      { "takes": 5, "look": "shut", "move": { "snout": [-4, 0], "stalk": [20, 0] } },
+      { "takes": 5, "look": "shut", "move": { "snout": [4, 0], "stalk": [28, 0] } }
+    ] },
+    { "takes": 4, "look": "open", "move": { "snout": [0, 0], "stalk": "away" } },
+    { "takes": 10, "look": "happy" },
+    { "takes": 6, "look": "open", "dip": 0, "move": { "horns": "away", "ears": "away", "snout": "away" } }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "name": "Gears turn over his head",
+  "when": "waiting",
+  "colors": { "s": "#7f93ad" },
+  "things": {
+    "a1": { "comes": "grows", "picture": ["..oo.oo.oo..", "..oooooooo..", "oooo....oooo", "oooo....oooo", "..oooooooo..", "..oo.oo.oo.."] },
+    "a2": { "comes": "grows", "picture": ["...oo..oo...", "oooooooooooo", "..oo....oo..", "..oo....oo..", "oooooooooooo", "...oo..oo..."] },
+    "b1": { "comes": "grows", "picture": ["..ss.ss.ss..", "..ssssssss..", "ssss....ssss", "ssss....ssss", "..ssssssss..", "..ss.ss.ss.."] },
+    "b2": { "comes": "grows", "picture": ["...ss..ss...", "ssssssssssss", "..ss....ss..", "..ss....ss..", "ssssssssssss", "...ss..ss..."] }
+  },
+  "steps": [
+    { "takes": 4, "eyes": [0, -3] },
+    { "takes": 8, "move": { "a1": [-12, 24], "b2": [12, 24] } },
+    { "takes": 6 },
+    { "repeat": 3, "steps": [
+      { "takes": 3, "move": { "a1": "away", "a2": [-12, 24], "b2": "away", "b1": [12, 24] } },
+      { "takes": 4, "eyes": [-2, -3] },
+      { "takes": 3, "move": { "a2": "away", "a1": [-12, 24], "b1": "away", "b2": [12, 24] } },
+      { "takes": 4, "eyes": [2, -3] }
+    ] },
+    { "takes": 12, "look": "happy", "arms": [5, 5] },
+    { "takes": 8, "look": "open", "arms": [0, 0], "eyes": [0, 0], "move": { "a1": "away", "b2": "away" } }
+  ]
+}

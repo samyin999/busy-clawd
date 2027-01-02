@@ -1,0 +1,60 @@
+{
+  "name": "Watches a fountain spill",
+  "when": "waiting",
+  "things": {
+    "high": { "comes": "grows", "picture": ["ff..ff", "ff..ff", "ff..ff", "ff..ff", "ff..ff"] },
+    "low": { "comes": "grows", "picture": ["fff......fff", "fff......fff", "fff......fff", "fff......fff", "fff......fff"] },
+    "jet": { "comes": "grows", "picture": [".ff.", "ffff", "ffff", ".ff.", ".ff.", ".ff."] },
+    "fountain": { "picture": [
+      "......llllllll......",
+      "......yyyyyyyy......",
+      "......yyyyyyyy......",
+      "......yyyyyyyy......",
+      ".......yyyyyy.......",
+      ".........yy.........",
+      ".........yy.........",
+      ".........yy.........",
+      ".........yy.........",
+      ".........yy.........",
+      "...llllllllllllll...",
+      "...yyyyyyyyyyyyyy...",
+      "...yyyyyyyyyyyyyy...",
+      "...yyyyyyyyyyyyyy...",
+      "....yyyyyyyyyyyy....",
+      "........yyyy........",
+      "........yyyy........",
+      "........yyyy........",
+      "........yyyy........",
+      "........yyyy........",
+      "llllllllllllllllllll",
+      "yyyyyyyyyyyyyyyyyyyy",
+      "yyyyyyyyyyyyyyyyyyyy",
+      "yyyyyyyyyyyyyyyyyyyy",
+      ".yyyyyyyyyyyyyyyyyy."
+    ] },
+    "pool": { "comes": "grows", "picture": ["..ffffffffffff..", "ffffffffffffffff"] }
+  },
+  "steps": [
+    { "takes": 7, "eyes": [3, 0], "move": { "fountain": [30, 0] } },
+    { "takes": 4, "eyes": [3, -3] },
+    { "takes": 4, "move": { "jet": [38, 25] } },
+    { "takes": 4, "move": { "jet": "away", "high": [37, 20], "low": [34, 10] } },
+    { "takes": 4, "eyes": [3, -1], "move": { "high": [37, 15] } },
+    { "takes": 5, "eyes": [3, 1], "move": { "high": [37, 10], "low": [34, 5] } },
+    { "takes": 5, "eyes": [3, 3], "move": { "high": "away", "low": [34, 0], "pool": [32, 4] } },
+    { "takes": 5, "eyes": [3, -3], "dip": -1, "move": { "jet": [38, 25], "low": "away" } },
+    { "takes": 3, "move": { "high": [37, 20], "low": [34, 10] } },
+    { "takes": 4, "eyes": [3, -1], "move": { "high": [37, 15] } },
+    { "takes": 4, "eyes": [3, 2], "move": { "low": [34, 5], "jet": [38, 23] } },
+    { "takes": 4, "eyes": [1, 0], "dip": 0, "move": { "jet": [38, 25] } },
+    { "takes": 4, "look": "happy", "arms": [3, 3], "move": { "jet": [38, 23] } },
+    { "repeat": 2, "steps": [
+      { "takes": 4, "move": { "jet": [38, 25] } },
+      { "takes": 4, "move": { "jet": [38, 23] } }
+    ] },
+    { "takes": 4, "arms": [0, 0], "move": { "jet": "away", "high": [37, 10] } },
+    { "takes": 4, "look": "open", "eyes": [2, 1], "move": { "high": "away", "low": [34, 0], "pool": "away" } },
+    { "takes": 3, "move": { "low": "away" } },
+    { "takes": 6, "eyes": [0, 0], "move": { "fountain": "away" } }
+  ]
+}

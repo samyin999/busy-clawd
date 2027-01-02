@@ -1,0 +1,23 @@
+{
+  "name": "Sheds light on a question",
+  "when": "waiting",
+  "things": {
+    "light": { "comes": "grows", "picture": ["..YYYYYY..", "..YYYYYY..", ".YYYYYYYY.", ".YYYYYYYY.", "YYYYYYYYYY", "YYYYYYYYYY", "YYYYYYYYYY", "YYYYYYYYYY"] },
+    "ask": { "picture": [".vvvv.", "vv..vv", "...vv.", "..vv..", "......", "..vv.."] },
+    "aha": { "comes": "grows", "picture": ["vv", "vv", "vv", "vv", "..", "vv"] },
+    "lamp": { "comes": "above", "picture": ["..qqqqqq..", "qqqqqqqqqq"] }
+  },
+  "steps": [
+    { "takes": 8, "walk": -4, "eyes": [3, 1], "move": { "ask": [32, 0] } },
+    { "takes": 8 },
+    { "takes": 8, "eyes": [3, -3], "move": { "lamp": [28, 32] } },
+    { "takes": 5, "arms": [0, 9] },
+    { "takes": 4, "arms": [0, 4], "move": { "light": [28, 0] } },
+    { "takes": 9, "arms": [0, 0], "eyes": [3, 1] },
+    { "takes": 3, "move": { "ask": "away", "aha": [36, 0] } },
+    { "takes": 8 },
+    { "takes": 20, "look": "happy", "arms": [5, 5] },
+    { "takes": 4, "look": "open", "arms": [0, 0], "move": { "light": "away" } },
+    { "takes": 8, "walk": 0, "eyes": [0, 0], "move": { "lamp": "away", "aha": "away" } }
+  ]
+}

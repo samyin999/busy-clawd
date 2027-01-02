@@ -18,7 +18,7 @@ import { NOTE_LASTS, TAKES_IT, WAKES_HIM } from './note'
 import type { Note } from './note'
 import { LANDS, PHONE_LASTS } from './phone'
 import { seatFor } from './mouse'
-import { fits, isTicked, pickPlace, tickedOf } from './repertoire'
+import { fits, pickPlace, tickedOf } from './repertoire'
 import type { Chosen, Kind } from './repertoire'
 import { CHEER, computerAt, handsRest, HEIGHT, HELPER_WIDTH, isAtComputer, isScreenAct, isSitting, JUMP, letGoAsleep, MOST_HELPERS, restOf, STANDS_UP } from './scenes'
 import type { Between, Helper, Idle, Rising, Scene, Shown } from './scenes'
@@ -27,7 +27,7 @@ import { isEnding, swarmOn } from './swarm'
 import type { Swarm } from './swarm'
 import { SEATS, TINY_HEIGHT, TINY_HOPS, TINY_SHRUGS } from './tiny'
 import type { Tiny } from './tiny'
-import { SILLIES, SILLY } from './thoughts'
+import { isSillyTicked, sillyAt } from './words'
 import { beginTrials, hearTrials, isInWay, isNoticing, isOpening, isPlanning, isTaken, isTryingOn, keepsLock, locks, pageFor, stillPage, THROUGH_IT, tryingOf, tryOn, untried } from './trying'
 import type { Trials } from './trying'
 import { isSameLook, NOBODY, NOTHING } from './wardrobe'
@@ -64,6 +64,8 @@ export const LINGER = 10
 /** Tenths of a second he only thinks before he does something silly, if he is to, and after it before he does it again. */
 const FIRST_SILLY = 40
 const SILLY_GAP = 200
+/** Tenths of a second he has to get up from his desk, before something that he does on his feet. */
+const GETS_UP_FOR = Math.ceil(STANDS_UP / FRAMES_PER_TICK)
 /** He does this many other things before he does the same one again, or half of what is ticked if that is less. */
 const REMEMBERS = 12
 
@@ -255,9 +257,11 @@ export type Live = {
   isMinding?: boolean
   /** What he is passing the time with, how many frames he has been putting it away, how long until the next, and what he did lately. */
   idle?: Idle & { away?: number }
-  /** The silly thing he does as he thinks, how long he has been at it, for how many frames he has been putting it away, and how long until the next. */
+  /** The silly thing he does as he thinks, how long he has been at it, below 0 while he gets up from his desk for it, for how many frames he has been putting it away, and how long until the next. */
   silly?: { which: number; t: number; away?: number }
   untilSilly: number
+  /** The one he has just begun with, until `clawd.tsx` has told his hooks: only here it is known that somebody gets to see it. */
+  did?: number
   untilIdle: number
   /** Whether that is the first since he was up, how long he has waited for it, and from when on he counts how long he has been up, before he falls asleep. */
   isFirst: boolean
@@ -681,22 +685,28 @@ const passTime = (live: Live, isWatched: boolean, room: number): void => {
   }
 }
 
+/** Whether he gets up from his desk for something silly, as he does it on his feet. */
+const isUpFor = ({ scene, isInTerminal }: Live, which: number): boolean => scene === 'think' && sillyAt(which, isInTerminal)?.plays !== undefined
 /** Does something silly if he is to and has been thinking for a while, and only while somebody is looking. */
 const beSilly = (live: Live, isWatched: boolean): void => {
   const { silly, doing, scene, wanted, untilSilly } = live
   if (silly !== undefined) {
     if (silly.away !== undefined) return
     silly.t += 1
-    if (silly.t < (SILLIES[silly.which]?.lasts ?? 0)) return
+    if (silly.t === 1) live.did = silly.which
+    if (silly.t < (sillyAt(silly.which, live.isInTerminal)?.lasts ?? 0)) return
+    // He sits down again as he does when he is called away in the middle of it.
+    if (isUpFor(live, silly.which)) return void (silly.away = 0)
     delete live.silly
     live.untilSilly = SILLY_GAP
     return
   }
-  const one = SILLIES[doing.silly ?? -1]
-  if (one === undefined || insteadOf(live) !== undefined || !fits(live.isInTerminal)(one) || live.dials.silly === 'never' || !isTicked(SILLY, one, live.chosen) || !hasThought(scene) || wanted !== scene || !isSameSeat(live) || (one.isAtDesk === true && scene === 'ponder')) return
+  const which = doing.silly ?? -1
+  const one = sillyAt(which, live.isInTerminal)
+  if (one === undefined || insteadOf(live) !== undefined || !fits(live.isInTerminal)(one) || live.dials.silly === 'never' || !isSillyTicked(which, live.chosen) || !hasThought(scene) || wanted !== scene || !isSameSeat(live) || (one.isAtDesk === true && scene === 'ponder')) return
   if (live.finishing !== undefined || live.stop !== undefined || live.show !== undefined || live.isChanging === true || isNoticing(live)) return
   if (untilSilly > 0) live.untilSilly -= 1
-  else if (isWatched) live.silly = { which: doing.silly ?? 0, t: 0 }
+  else if (isWatched) live.silly = { which, t: isUpFor(live, which) ? -GETS_UP_FOR : 0 }
 }
 /** Whether he keeps his hands off the keys: someone clicked him, or he is about to change. */
 const isHoldingStill = ({ isLookingUp, isChanging }: Live): boolean => isLookingUp === true || isChanging === true
@@ -1382,9 +1392,16 @@ export const isMoving = (live: Live): boolean =>
 /** What he is passing the time with, drawn as finely as his jump. Once he is putting it away it goes no further. */
 export const idleOf = ({ idle, part }: Live): Idle | undefined =>
   idle && (idle.away === undefined ? { which: idle.which, t: idle.t + part, free: idle.free ?? 0 } : { which: idle.which, t: idle.t, free: idle.free ?? 0, into: 1 - stroll(idle.away / PUT_AWAY) })
-/** The same for the silly thing he does as he thinks. */
-const sillyOf = ({ silly, part }: Live): Between['silly'] =>
-  silly && { which: silly.which, t: silly.t + (silly.away === undefined ? part : 0), into: 1 - stroll((silly.away ?? 0) / PUT_AWAY) }
+/** The same for the silly thing he does as he thinks, and how far he is up from his desk, if he does it on his feet: he is back there just as he has put it away. */
+const sillyOf = ({ silly, part }: Live): Between['silly'] => {
+  if (silly === undefined) return undefined
+  const { which, away = 0 } = silly
+  const t = silly.t + (silly.away === undefined ? part : 0)
+  const rises = Math.max(0, Math.min(1, ((t + GETS_UP_FOR) * FRAMES_PER_TICK) / STANDS_UP))
+  const stays = Math.max(0, Math.min(1, (PUT_AWAY - away) / STANDS_UP))
+
+  return { which, t: Math.max(0, t), into: 1 - stroll(away / PUT_AWAY), up: rises * stays }
+}
 /** The time to draw him at. Only the jump and a few other movements are drawn finer than a tenth of a second. */
 export const timeOf = (live: Live): number => live.since + (isJumping(live) || isGesturing(live.scene, live.since) || (isSpent(live.scene) && isStirring(live)) ? live.part : 0)
 /** The moment to draw him at when nothing may move. */

@@ -1,0 +1,27 @@
+{
+  "name": "Cuts a carrot into sticks",
+  "when": "waiting",
+  "colors": { "1": "#f39a1f" },
+  "things": {
+    "whole": { "picture": ["....111111g.g", "1111111111gg.", "1111111111gg.", "....111111g.g"] },
+    "half": { "comes": "grows", "picture": ["....11.1.1g.g", "1111.1.1.1gg.", "1111.1.1.1gg.", "....11.1.1g.g"] },
+    "sticks": { "comes": "grows", "picture": ["..11.11.11.11", ".11.11.11.11.", ".11.11.11.11.", "11.11.11.11.."] },
+    "knife": { "picture": ["TTTTyyyyyyyyy", "....yyyyyyyy."] }
+  },
+  "steps": [
+    { "takes": 8, "walk": -4, "eyes": [3, 1], "move": { "whole": [24, 0] } },
+    { "takes": 7, "dip": -3, "arms": [0, 9], "eyes": [3, -1], "move": { "knife": [24, 24] } },
+    { "takes": 5 },
+    { "takes": 3, "pace": "faster", "dip": 0, "arms": [0, 4], "eyes": [3, 1], "move": { "knife": [24, 8] } },
+    { "takes": 2, "move": { "half": [24, 0], "whole": "away" } },
+    { "takes": 4, "dip": -3, "arms": [0, 9], "move": { "knife": [24, 24] } },
+    { "takes": 7 },
+    { "takes": 3, "pace": "faster", "dip": 0, "arms": [0, 4], "move": { "knife": [24, 8] } },
+    { "takes": 2, "move": { "sticks": [24, 0], "half": "away" } },
+    { "takes": 4, "dip": -3, "arms": [0, 9], "move": { "knife": [24, 24] } },
+    { "takes": 7 },
+    { "takes": 6, "dip": 0, "arms": [0, 0], "move": { "knife": "away" } },
+    { "takes": 18, "look": "happy", "arms": [5, 5] },
+    { "takes": 8, "walk": 0, "look": "open", "arms": [0, 0], "eyes": [0, 0], "move": { "sticks": "away" } }
+  ]
+}

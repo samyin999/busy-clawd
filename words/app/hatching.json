@@ -1,0 +1,30 @@
+{
+  "name": "An egg hatches",
+  "when": "waiting",
+  "things": {
+    "baby": { "comes": "grows", "picture": [".xxxxxxxxxx.", ".xxxxxxxxxx.", ".xxiixxiixx.", ".xxiixxiixx.", "xxxxxxxxxxxx", "xxxxxxxxxxxx", ".xxxxxxxxxx.", ".xxxxxxxxxx.", ".xxxxxxxxxx.", "..xxxxxxxx..", "...xxxxxx..."] },
+    "lid": { "picture": [".....bbbb.....", "...bbbbbbbb...", "..bbbbbbbbbb..", "..bbwwbbbbbb..", ".bbbwwbbbbbbb.", ".bbbbbbbbwwbb.", "bbbbbbbbbwwbbb", "bbbbbbbbbbbbbb", "bbbb.bbbbb.bbb", ".bb...bbb...b."] },
+    "cup": { "picture": ["....b.....b...", "b..bbb...bbb.b", "bbbbbbbbbbbbbb", "bbwwbbbbbbbbbb", "bbwwbbbbbwwbbb", ".bbbbbbbbwwbb.", "..bbbbbbbbbb..", "...bbbbbbbb..."] }
+  },
+  "steps": [
+    { "takes": 8, "eyes": [3, 1], "move": { "lid": [32, 6], "cup": [32, 0] } },
+    { "takes": 6, "lean": 2, "move": { "baby": [33, 3] } },
+    { "repeat": 2, "steps": [
+      { "takes": 2, "move": { "baby": [32, 1], "lid": [31, 6], "cup": [31, 0] } },
+      { "takes": 2, "move": { "baby": [34, 1], "lid": [33, 6], "cup": [33, 0] } }
+    ] },
+    { "takes": 2, "move": { "baby": [33, 1], "lid": [32, 6], "cup": [32, 0] } },
+    { "takes": 7, "lean": 0, "dip": 1 },
+    { "takes": 4, "dip": -2, "arms": [4, 4], "move": { "baby": [33, 1], "lid": [32, 10] } },
+    { "takes": 7 },
+    { "takes": 4, "move": { "baby": [32, 1], "lid": [31, 10] } },
+    { "takes": 4, "move": { "baby": [34, 1], "lid": [33, 10] } },
+    { "takes": 4, "dip": 0, "arms": [0, 0], "eyes": [1, 0], "move": { "baby": [33, 3], "lid": [32, 12] } },
+    { "takes": 4, "look": "happy", "arms": [0, 8] },
+    { "repeat": 2, "steps": [
+      { "takes": 4, "arms": [0, 4], "move": { "baby": [33, 3, 2], "lid": [32, 12, 2] } },
+      { "takes": 4, "arms": [0, 8], "move": { "baby": [33, 3, 2], "lid": [32, 12, 2] } }
+    ] },
+    { "takes": 6, "arms": [0, 0] }
+  ]
+}

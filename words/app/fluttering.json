@@ -1,0 +1,37 @@
+{
+  "name": "Flaps until he flies",
+  "when": "waiting",
+  "colors": { "s": "#77716a" },
+  "things": {
+    "shadow": { "comes": "grows", "behind": true, "picture": [".ssssssssssssssssss.", "ssssssssssssssssssss"] }
+  },
+  "steps": [
+    { "takes": 4, "eyes": [-3, 0], "arms": [4, 0] },
+    { "takes": 4, "eyes": [3, 0], "arms": [0, 4] },
+    { "takes": 4, "eyes": [0, 0], "arms": [0, 0] },
+    { "takes": 4, "dip": 3, "look": "shut" },
+    { "repeat": 3, "steps": [
+      { "takes": 2, "arms": [8, 8], "dip": 1 },
+      { "takes": 2, "arms": [0, 0], "dip": 2 }
+    ] },
+    { "takes": 2, "arms": [9, 9], "dip": 0 },
+    { "takes": 2, "arms": [0, 0], "dip": -3, "feet": [3, 3, 3, 3], "jump": 2, "move": { "shadow": [2, 0] } },
+    { "takes": 2, "look": "open", "arms": [9, 9], "eyes": [0, 3] },
+    { "repeat": 5, "steps": [
+      { "takes": 2, "arms": [0, 0], "jump": 5 },
+      { "takes": 2, "arms": [9, 9] }
+    ] },
+    { "takes": 2, "arms": [0, 0], "eyes": [0, 0], "jump": 5 },
+    { "takes": 2, "arms": [9, 9] },
+    { "repeat": 3, "steps": [
+      { "takes": 2, "look": "happy", "arms": [0, 0], "jump": 9 },
+      { "takes": 2, "arms": [9, 9] }
+    ] },
+    { "takes": 2, "pace": "faster", "arms": [2, 2], "dip": 3, "feet": [0, 0, 0, 0], "move": { "shadow": "away" } },
+    { "takes": 4, "dip": 0 },
+    { "takes": 4, "dip": -2, "arms": [2, 2] },
+    { "takes": 5, "lean": -2 },
+    { "takes": 5, "lean": 2 },
+    { "takes": 5, "lean": 0, "dip": 0, "arms": [0, 0] }
+  ]
+}

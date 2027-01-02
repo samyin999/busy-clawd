@@ -1,0 +1,26 @@
+{
+  "name": "Shines his lamp into a cave",
+  "when": "waiting",
+  "colors": { "s": "#75839a", "D": "#39404f", "l": "#f0d878" },
+  "things": {
+    "helmet": { "onHead": true, "comes": "above", "picture": ["..bbYYYYbb..", "bbbbYYYYbbbb", "bbbbbbbbbbbb"] },
+    "cave": { "behind": true, "picture": ["....ssssss..", "..ssssssssss", "ssssDDDDssss", "ssDDDDDDDDss", "ssDDDDDDDDss", "ssDDDDDDDDss"] },
+    "light": { "comes": "grows", "behind": true, "picture": ["..llll..", "llllllll", "llllllll", "llllllll"] },
+    "bat": { "comes": "grows", "picture": ["....v..v....", "vvvvvvvvvvvv", "vvvvYvvYvvvv", "vv..vvvv..vv"] }
+  },
+  "steps": [
+    { "takes": 7, "eyes": [0, -3], "move": { "helmet": [0, 0] } },
+    { "takes": 8, "walk": -8, "eyes": [3, 0], "move": { "cave": [24, 0] } },
+    { "takes": 7 },
+    { "takes": 5, "eyes": [3, 1] },
+    { "takes": 2, "move": { "light": [28, 0] } },
+    { "takes": 10 },
+    { "takes": 5, "eyes": [3, -2], "move": { "bat": [24, 24] } },
+    { "takes": 8 },
+    { "takes": 8, "eyes": [0, -3], "pace": "even", "move": { "bat": [-12, 32] } },
+    { "takes": 5, "eyes": [-3, -3], "move": { "bat": "away" } },
+    { "takes": 12, "look": "happy", "eyes": [0, 0], "arms": [4, 4] },
+    { "takes": 3, "look": "open", "arms": [0, 0], "move": { "light": "away" } },
+    { "takes": 8, "walk": 0, "move": { "cave": "away", "helmet": "away" } }
+  ]
+}

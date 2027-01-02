@@ -1,0 +1,30 @@
+{
+  "name": "Tosses vegetables in a pan",
+  "when": "waiting",
+  "colors": { "s": "#8792a3", "S": "#5f6a7c", "1": "#f08a24", "2": "#4fae4a", "3": "#dc3d3d" },
+  "things": {
+    "carrot": { "picture": ["1111", "1111", "1111", "1111"] },
+    "pea": { "picture": ["2222", "2222", "2222", "2222"] },
+    "pepper": { "picture": ["3333", "3333", "3333", "3333"] },
+    "pan": { "picture": ["TTTTTTTssssssssssssssss", "TTTTTTTssssssssssssssss", ".......SSSSSSSSSSSSSSSS", "........SSSSSSSSSSSSSS."] }
+  },
+  "steps": [
+    { "takes": 8, "eyes": [3, 1], "move": { "pan": [26, 7], "carrot": [34, 10], "pea": [39, 10], "pepper": [44, 10] } },
+    { "repeat": 2, "steps": [
+      { "takes": 3, "lean": 1, "move": { "pan": [27, 7], "carrot": [36, 10], "pea": [41, 10], "pepper": [45, 10] } },
+      { "takes": 3, "lean": 0, "move": { "pan": [26, 7], "carrot": [34, 10], "pea": [39, 10], "pepper": [44, 10] } }
+    ] },
+    { "takes": 6, "dip": 2, "move": { "pan": [26, 5], "carrot": [34, 8], "pea": [39, 8], "pepper": [44, 8] } },
+    { "takes": 3, "pace": "faster", "dip": -1, "arms": [0, 5], "eyes": [3, -1], "move": { "pan": [26, 13], "carrot": [34, 17], "pea": [39, 18], "pepper": [44, 17] } },
+    { "takes": 5, "pace": "slower", "dip": 0, "arms": [0, 2], "eyes": [3, -3], "move": { "pan": [26, 9], "carrot": [32, 27], "pea": [39, 36], "pepper": [46, 30] } },
+    { "takes": 2, "move": { "carrot": [32, 28], "pea": [39, 37], "pepper": [46, 31] } },
+    { "takes": 5, "pace": "faster", "eyes": [3, 0], "move": { "carrot": [34, 12], "pea": [39, 12], "pepper": [44, 12] } },
+    { "takes": 2, "dip": 2, "arms": [0, 1], "eyes": [3, 1], "move": { "pan": [26, 6], "carrot": [34, 9], "pea": [39, 9], "pepper": [44, 9] } },
+    { "takes": 5, "dip": 0, "arms": [0, 0], "move": { "pan": [26, 7], "carrot": [34, 10], "pea": [39, 10], "pepper": [44, 10] } },
+    { "takes": 5 },
+    { "takes": 3, "eyes": [1, 0] },
+    { "takes": 6, "look": "happy", "arms": [0, 3], "move": { "pan": [26, 10], "carrot": [34, 13], "pea": [39, 13], "pepper": [44, 13] } },
+    { "takes": 8 },
+    { "takes": 5, "arms": [0, 0], "move": { "pan": [26, 7], "carrot": [34, 10], "pea": [39, 10], "pepper": [44, 10] } }
+  ]
+}

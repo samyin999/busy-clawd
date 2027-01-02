@@ -1,0 +1,31 @@
+{
+  "name": "Hammers out a glowing key",
+  "when": "waiting",
+  "colors": { "s": "#8a94a6" },
+  "things": {
+    "hammer": { "picture": [".........lllll", ".........lllll", "TTTTTTTTTlllll", "TTTTTTTTTlllll", ".........lllll", ".........lllll"] },
+    "anvil": { "picture": ["ssssssssssssssss", "ssssssssssssssss", "....ssssssss....", "....ssssssss....", "..ssssssssssss..", "..ssssssssssss.."] },
+    "bar": { "comes": "grows", "picture": ["aaaaaaaaaaaa", "aaaaaaaaaaaa", "aaaaaaaaaaaa", "aaaaaaaaaaaa"] },
+    "key": { "comes": "grows", "picture": [".YYYY........", "YYYYYY.......", "YY..YYYYYYYYY", "YY..YYYYYYYYY", "YYYYYY..YY.YY", ".YYYY...YY.YY"] },
+    "sparkL": { "comes": "grows", "picture": ["oo...", "oo...", "...YY", "...YY"] },
+    "sparkR": { "comes": "grows", "picture": ["...oo", "...oo", "YY...", "YY..."] }
+  },
+  "steps": [
+    { "takes": 7, "eyes": [3, 2], "move": { "anvil": [32, 0] } },
+    { "takes": 5, "eyes": [3, 1], "move": { "bar": [34, 6] } },
+    { "takes": 6, "eyes": [2, 0], "arms": [0, 2], "move": { "hammer": [25, 10] } },
+    { "repeat": 2, "steps": [
+      { "takes": 6, "eyes": [3, -1], "arms": [0, 9], "dip": -2, "move": { "hammer": [25, 19], "sparkL": "away", "sparkR": "away" } },
+      { "takes": 3, "eyes": [3, 1], "pace": "faster", "arms": [0, 3], "dip": 1, "move": { "hammer": [25, 10] } },
+      { "takes": 3, "dip": 0, "arms": [0, 2], "move": { "sparkL": [29, 11], "sparkR": [44, 11] } }
+    ] },
+    { "takes": 6, "eyes": [3, -1], "arms": [0, 9], "dip": -2, "move": { "hammer": [25, 19], "sparkL": "away", "sparkR": "away", "key": [33, 6], "bar": "away" } },
+    { "takes": 3, "eyes": [3, 1], "pace": "faster", "arms": [0, 5], "dip": 1, "move": { "hammer": [25, 12] } },
+    { "takes": 3, "dip": 0, "arms": [0, 4], "move": { "sparkL": [28, 13], "sparkR": [44, 13] } },
+    { "takes": 6, "arms": [0, 0], "move": { "hammer": "away", "sparkL": "away", "sparkR": "away" } },
+    { "takes": 8, "eyes": [1, 0], "arms": [0, 6], "move": { "key": [26, 18, 3] } },
+    { "takes": 4, "eyes": [0, 0] },
+    { "takes": 12, "look": "happy" },
+    { "takes": 7, "look": "open", "arms": [0, 0], "move": { "key": [29, 0], "anvil": "away" } }
+  ]
+}

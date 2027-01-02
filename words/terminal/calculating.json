@@ -1,0 +1,37 @@
+{
+  "name": "Counts on an abacus",
+  "when": "waiting",
+  "colors": {},
+  "things": {
+    "frame": { "behind": true, "picture": [
+      "TTTTTTTTTTTTTTTT",
+      "TT............TT",
+      "TT............TT",
+      "TTyyyyyyyyyyyyTT",
+      "TT............TT",
+      "TTyyyyyyyyyyyyTT",
+      "TT............TT",
+      "TTTTTTTTTTTTTTTT"
+    ] },
+    "top1": { "picture": ["rrrr", "rrrr"] },
+    "top2": { "picture": ["rrrr", "rrrr"] },
+    "low": { "picture": ["oooo", "oooo"] }
+  },
+  "steps": [
+    { "takes": 6, "walk": -12, "feet": [2, 0, 2, 0], "eyes": [3, 0] },
+    { "takes": 7, "feet": [0, 0, 0, 0], "move": { "frame": [16, 0], "top1": [20, 16], "top2": [32, 16], "low": [20, 8] } },
+    { "takes": 6, "eyes": [3, 1] },
+    { "takes": 4, "lean": 2, "arms": [0, 2] },
+    { "takes": 7, "pace": "faster", "move": { "low": [36, 8] } },
+    { "takes": 6, "lean": 0, "arms": [0, 0], "eyes": [3, -1] },
+    { "takes": 4, "lean": 2, "arms": [0, 5] },
+    { "takes": 4, "move": { "top2": [36, 16] } },
+    { "takes": 4 },
+    { "takes": 4, "move": { "top1": [24, 16] } },
+    { "takes": 6, "lean": 0, "arms": [0, 0], "eyes": [3, 0] },
+    { "takes": 16, "look": "happy", "arms": [5, 5] },
+    { "takes": 7, "look": "open", "arms": [0, 0], "eyes": [0, 0], "move": { "frame": "away", "top1": "away", "top2": "away", "low": "away" } },
+    { "takes": 6, "walk": 0, "feet": [2, 0, 2, 0] },
+    { "takes": 3, "feet": [0, 0, 0, 0] }
+  ]
+}

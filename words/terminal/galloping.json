@@ -1,0 +1,27 @@
+{
+  "name": "Rides a stick horse",
+  "when": "waiting",
+  "things": {
+    "bush": { "behind": true, "picture": ["..gggg..", "gggggggg"] },
+    "stick": { "behind": true, "picture": ["TTTTTTTTTTTTTTTTTTTT", "...................."] },
+    "horse": { "picture": ["..oT.T....", "ooTTTTTT..", "ooTTkTTTTT", "ooTTTTTTTT", "ooTTTT....", "ooTTTT...."] }
+  },
+  "steps": [
+    { "takes": 8, "eyes": [3, 0], "arms": [0, 2], "move": { "stick": [-12, 0], "horse": [28, 8] } },
+    { "takes": 4, "dip": 2 },
+    { "repeat": 2, "steps": [
+      { "takes": 4, "dip": 0, "jump": 8, "lean": 2, "feet": [3, 3, 0, 0], "move": { "stick": [-12, 0, 8], "horse": [28, 8, 8] } },
+      { "takes": 3, "lean": -1, "feet": [0, 0, 3, 3] }
+    ] },
+    { "takes": 5, "pace": "even", "eyes": [3, 2], "lean": 0, "feet": [0, 0, 0, 0], "move": { "bush": [32, 0] } },
+    { "takes": 8, "pace": "even", "jump": 12, "lean": 1, "feet": [3, 3, 3, 3], "eyes": [3, 0], "move": { "stick": [-12, 0, 12], "horse": [28, 8, 12], "bush": [-24, 0] } },
+    { "takes": 3, "lean": -1, "feet": [0, 0, 3, 3], "move": { "bush": "away" } },
+    { "repeat": 2, "steps": [
+      { "takes": 4, "jump": 8, "lean": 2, "feet": [3, 3, 0, 0], "move": { "stick": [-12, 0, 8], "horse": [28, 8, 8] } },
+      { "takes": 3, "lean": -1, "feet": [0, 0, 3, 3] }
+    ] },
+    { "takes": 4, "lean": 0, "feet": [0, 0, 0, 0] },
+    { "takes": 20, "look": "happy" },
+    { "takes": 7, "look": "open", "eyes": [0, 0], "arms": [0, 0], "move": { "stick": "away", "horse": "away" } }
+  ]
+}

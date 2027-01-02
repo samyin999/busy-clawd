@@ -1,0 +1,26 @@
+{
+  "name": "Tips a row of dominoes",
+  "when": "waiting",
+  "things": {
+    "a": { "picture": ["bb", "bb", "bb", "bb", "bb", "bb"] },
+    "b": { "picture": ["bb", "bb", "bb", "bb", "bb", "bb"] },
+    "c": { "picture": ["bb", "bb", "bb", "bb", "bb", "bb"] },
+    "leanA": { "comes": "grows", "picture": ["...bb", "..bbb", "..bb.", ".bb..", "bbb..", "bb..."] },
+    "leanB": { "comes": "grows", "picture": ["...bb", "..bbb", "..bb.", ".bb..", "bbb..", "bb..."] },
+    "flat": { "comes": "grows", "picture": ["....bbb", "..bbbb.", "bbbb..."] }
+  },
+  "steps": [
+    { "takes": 9, "walk": -12, "eyes": [3, 0], "move": { "a": [20, 0], "b": [28, 0], "c": [36, 0] } },
+    { "takes": 7, "eyes": [3, -1] },
+    { "takes": 6, "arms": [0, 6], "lean": -2 },
+    { "takes": 2, "pace": "faster", "arms": [0, 2], "lean": 3 },
+    { "takes": 3, "move": { "a": "away", "leanA": [20, 0] } },
+    { "takes": 3, "lean": 0, "arms": [0, 0] },
+    { "takes": 3, "move": { "b": "away", "leanB": [28, 0] } },
+    { "takes": 3 },
+    { "takes": 3, "move": { "c": "away", "flat": [36, 0] } },
+    { "takes": 9, "eyes": [3, 1] },
+    { "takes": 20, "look": "happy", "arms": [6, 6] },
+    { "takes": 8, "walk": 0, "look": "open", "arms": [0, 0], "eyes": [0, 0], "move": { "leanA": "away", "leanB": "away", "flat": "away" } }
+  ]
+}

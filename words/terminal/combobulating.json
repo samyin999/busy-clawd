@@ -1,0 +1,23 @@
+{
+  "name": "Puzzle pieces click together",
+  "when": "waiting",
+  "colors": { "e": "#3f9f6a", "j": "#eab030" },
+  "things": {
+    "gold": { "comes": "above", "picture": ["...jjjj...", "jjjjjjjjjj", "..jjjjjjjj", "..jjjjjjjj", "jjjjjjjjjj", "jjj....jjj"] },
+    "green": { "comes": "above", "picture": ["...eeee.....", "eeeeeeeeee..", "eeeeeeeeeeee", "eeeeeeeeeeee", "eeeeeeeeee..", "eee....eee.."] }
+  },
+  "steps": [
+    { "takes": 4, "eyes": [-3, -3] },
+    { "takes": 7, "move": { "green": [-20, 24] } },
+    { "takes": 4, "eyes": [3, -3] },
+    { "takes": 7, "move": { "gold": [24, 24] } },
+    { "takes": 6, "eyes": [-3, -3] },
+    { "takes": 6, "eyes": [0, -3], "arms": [6, 6], "dip": 1 },
+    { "takes": 7, "pace": "faster", "move": { "green": [-8, 24], "gold": [12, 24] } },
+    { "takes": 2, "dip": 2, "look": "shut" },
+    { "takes": 4, "dip": 0, "look": "open", "eyes": [0, -3], "arms": [3, 3] },
+    { "takes": 7 },
+    { "takes": 20, "look": "happy", "arms": [5, 5] },
+    { "takes": 8, "look": "open", "arms": [0, 0], "eyes": [0, 0], "move": { "gold": "away", "green": "away" } }
+  ]
+}

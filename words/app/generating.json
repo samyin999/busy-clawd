@@ -1,0 +1,27 @@
+{
+  "name": "Cranks a bulb alight",
+  "when": "waiting",
+  "colors": { "1": "#a07a1c" },
+  "things": {
+    "rays": { "picture": [".......YY.......", ".......YY.......", ".YY..........YY.", ".YYY........YYY.", "................", "................", "................", "YY............YY", "YY............YY"] },
+    "off": { "picture": ["........", "........", "........", "........", "..yyyy..", ".yyyyyy.", "yyyyyyyy", "yyyyyyyy", "yyyyyyyy", ".yyyyyy.", "..yyyy.."] },
+    "dim": { "picture": ["........", "........", "........", "........", "..1111..", ".111111.", "11111111", "11111111", "11111111", ".111111.", "..1111.."] },
+    "warm": { "picture": ["........", "........", "........", "........", "..oooo..", ".oooooo.", "oooooooo", "oooooooo", "oooooooo", ".oooooo.", "..oooo.."] },
+    "full": { "picture": ["........", "........", "........", "........", "..YYYY..", ".YYYYYY.", "YYYYYYYY", "YYYYYYYY", "YYYYYYYY", ".YYYYYY.", "..YYYY.."] },
+    "box": { "picture": ["................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "......llll......", "......llll......", "uuuuuuuuuuuuuuuu", "uuuuuuuuuuuuuuuu", "uuuuuuuuuuuuuuuu", "uuuuuuuuuuuuuuuu", "uuuuuuuuuuuuuuuu", "uuuuuuuuuuuuuuuu", "uuuuuuuuuuuuuuuu", "uuuuuuuuuuuuuuuu", "uuuuuuuuuuuuuuuu", "uuuuuuuuuuuuuuuu", "uuuuuuuuuuuuuuuu", "uuuuuuuuuuuuuuuu"] },
+    "crank": { "picture": ["ll", "ll", "ll", "ll", "ll", "ll"] },
+    "knob": { "picture": ["rrrrr", "rrrrr", "rrrrr"] }
+  },
+  "steps": [
+    { "takes": 9, "eyes": [3, 0], "move": { "box": [33, 0], "off": [37, 14], "crank": [31, 6], "knob": [27, 6] } },
+    { "takes": 6, "eyes": [3, 1], "dip": 3 },
+    { "takes": 7, "eyes": [3, -2], "arms": [0, 5], "dip": 0, "move": { "crank": [31, 10], "knob": [27, 14], "dim": [37, 14] } },
+    { "takes": 6, "eyes": [3, 1], "arms": [0, 0], "dip": 3, "move": { "crank": [31, 6], "knob": [27, 6] } },
+    { "takes": 6, "eyes": [3, -2], "arms": [0, 5], "dip": 0, "move": { "crank": [31, 10], "knob": [27, 14], "warm": [37, 14] } },
+    { "takes": 6, "eyes": [3, 1], "arms": [0, 0], "dip": 3, "move": { "crank": [31, 6], "knob": [27, 6] } },
+    { "takes": 6, "eyes": [3, -2], "arms": [0, 5], "dip": 0, "move": { "crank": [31, 10], "knob": [27, 14], "full": [37, 14] } },
+    { "takes": 6, "eyes": [3, 0], "arms": [0, 0], "dip": 3, "move": { "crank": [31, 6], "knob": [27, 6], "rays": [33, 16] } },
+    { "takes": 6, "eyes": [0, 0], "dip": 0 },
+    { "takes": 14, "look": "happy", "arms": [2, 2] }
+  ]
+}

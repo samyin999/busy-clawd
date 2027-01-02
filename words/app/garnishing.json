@@ -1,0 +1,36 @@
+{
+  "name": "Sets a leaf on a huge plate",
+  "when": "waiting",
+  "colors": { "1": "#4f9bd9", "2": "#f4f1ea", "3": "#d3d6de", "4": "#35a848", "5": "#8fe08a" },
+  "things": {
+    "tongs": { "picture": ["llllllllllllll", "ll............", "llllllllllllll"] },
+    "plate": { "comes": "grows", "picture": [
+      "......1111111111111111......",
+      "..111122222222222222221111..",
+      ".11222222333333333322222211.",
+      "1122222333333333333332222211",
+      "1122222333333333333332222211",
+      ".11222222333333333322222211.",
+      "..111122222222222222221111..",
+      "......1111111111111111......"
+    ] },
+    "leaf": { "picture": ["....444.", "..444554", ".4445544", ".445544.", "55544..."] }
+  },
+  "steps": [
+    { "takes": 3, "walk": -3, "eyes": [3, 1], "feet": [2, 0, 2, 0] },
+    { "takes": 3, "walk": -6, "feet": [0, 0, 0, 0] },
+    { "takes": 7, "arms": [0, 6], "eyes": [3, 0], "move": { "tongs": [19, 15], "leaf": [32, 14] } },
+    { "takes": 7, "eyes": [3, 2], "move": { "plate": [22, 0] } },
+    { "takes": 7, "lean": 3, "eyes": [3, 1], "move": { "tongs": [22, 15], "leaf": [35, 14] } },
+    { "takes": 8, "arms": [0, 0], "eyes": [3, 2], "move": { "tongs": [22, 9], "leaf": [35, 8] } },
+    { "takes": 3, "pace": "faster", "move": { "leaf": [35, 3] } },
+    { "takes": 6, "lean": 0, "arms": [0, 3], "move": { "tongs": [17, 12] } },
+    { "takes": 4, "walk": -9, "feet": [2, 0, 2, 0], "move": { "tongs": [14, 12] } },
+    { "takes": 4, "walk": -12, "feet": [0, 2, 0, 2], "arms": [0, 0], "eyes": [1, 1], "move": { "tongs": "away" } },
+    { "takes": 3, "feet": [0, 0, 0, 0], "eyes": [1, 0] },
+    { "takes": 14, "look": "happy", "arms": [2, 2] },
+    { "takes": 5, "look": "open", "arms": [0, 0], "eyes": [0, 0], "move": { "leaf": "away", "plate": "away" } },
+    { "takes": 3, "walk": -6, "feet": [2, 0, 2, 0] },
+    { "takes": 3, "walk": 0, "feet": [0, 0, 0, 0] }
+  ]
+}

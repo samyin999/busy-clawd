@@ -1,0 +1,30 @@
+{
+  "name": "Comes out with wings",
+  "when": "waiting",
+  "colors": { "1": "#8fbf4f", "2": "#5f9438", "s": "#9a6be0", "S": "#3f97d6" },
+  "things": {
+    "wingL": { "behind": true, "picture": ["..ssssss....", "ssssssssss..", "ssoossssssss", "ssoossssssss", "..ssssssssss", "..SSSSSSSSSS", "SSSSSSSSSS..", "..SSSSSS...."] },
+    "wingR": { "behind": true, "picture": ["....ssssss..", "..ssssssssss", "ssssssssooss", "ssssssssooss", "ssssssssss..", "SSSSSSSSSS..", "..SSSSSSSSSS", "....SSSSSS.."] },
+    "halfL": { "comes": "above", "picture": ["......11", "....1111", "..222222", "..222222", "11......", "11......", "22222222", "..111111"] },
+    "halfR": { "comes": "above", "picture": ["11......", "1111....", "222222..", "222222..", "......11", "......11", "22222222", "111111.."] }
+  },
+  "steps": [
+    { "takes": 5, "eyes": [0, -3] },
+    { "takes": 9, "eyes": [0, 0], "move": { "halfL": [-4, 0], "halfR": [12, 0] } },
+    { "takes": 9, "look": "shut" },
+    { "takes": 3, "lean": 2 },
+    { "takes": 3, "lean": -2 },
+    { "takes": 3, "lean": 0, "look": "open" },
+    { "takes": 6, "move": { "wingL": [-24, 0], "wingR": [24, 0] } },
+    { "takes": 6, "pace": "faster", "move": { "halfL": "away", "halfR": "away" } },
+    { "takes": 5, "eyes": [-3, 0] },
+    { "takes": 5, "eyes": [3, 0] },
+    { "takes": 4, "look": "happy", "eyes": [0, 0] },
+    { "repeat": 2, "steps": [
+      { "takes": 4, "jump": 8, "move": { "wingL": [-24, 12], "wingR": [24, 12] } },
+      { "takes": 4, "jump": 0, "move": { "wingL": [-24, 0], "wingR": [24, 0] } }
+    ] },
+    { "takes": 9 },
+    { "takes": 7, "look": "open", "move": { "wingL": "away", "wingR": "away" } }
+  ]
+}

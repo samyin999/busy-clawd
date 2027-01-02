@@ -1,0 +1,25 @@
+{
+  "name": "Nods along to a lava lamp",
+  "when": "waiting",
+  "colors": { "P": "#7448bd", "L": "#ff8fc4" },
+  "things": {
+    "lamp": { "picture": ["..yyyy..", "..PPPP..", ".PPPPPP.", ".PPPPPP.", "PPPPPPPP", "PPPPPPPP", "LLLLLLLL", "yyyyyyyy"] },
+    "big": { "comes": "grows", "picture": ["LLL", "LLL"] },
+    "small": { "comes": "grows", "picture": ["LL", "LL"] }
+  },
+  "steps": [
+    { "takes": 8, "eyes": [3, 0], "move": { "lamp": [32, 0] } },
+    { "takes": 7, "eyes": [3, 1], "move": { "big": [34, 8] } },
+    { "takes": 8, "eyes": [3, 0], "move": { "big": [34, 16] } },
+    { "takes": 7, "look": "shut", "dip": 2, "lean": -3, "move": { "small": [42, 8] } },
+    { "takes": 7, "dip": 0, "lean": 0, "move": { "big": [34, 12], "small": [42, 12] } },
+    { "takes": 7, "dip": 2, "lean": 3, "move": { "big": [34, 8], "small": [42, 16] } },
+    { "takes": 7, "dip": 0, "lean": 0 },
+    { "takes": 7, "dip": 2, "lean": -3, "move": { "big": [34, 12], "small": [42, 12] } },
+    { "takes": 7, "dip": 0, "lean": 0, "move": { "big": [34, 16], "small": [42, 8] } },
+    { "takes": 7, "dip": 2, "lean": 3 },
+    { "takes": 12, "dip": 0, "lean": 0, "look": "happy", "move": { "big": [34, 12], "small": [42, 16] } },
+    { "takes": 4, "move": { "small": "away", "big": "away" } },
+    { "takes": 8, "look": "open", "eyes": [0, 0], "move": { "lamp": "away" } }
+  ]
+}

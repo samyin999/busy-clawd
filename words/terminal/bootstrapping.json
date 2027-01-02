@@ -1,0 +1,20 @@
+{
+  "name": "Pulls a boot up by its strap",
+  "when": "waiting",
+  "things": {
+    "shaft": { "picture": ["oooo..", "o..o..", "TTTTTT", "TTTTTT", "TTTTTT", "TTTTTT"] },
+    "foot": { "picture": ["TTTTTTTTTT", "TTTTTTTTTT", "oooooooooo"] }
+  },
+  "steps": [
+    { "takes": 8, "eyes": [3, 1], "move": { "shaft": [28, 0], "foot": [28, 0] } },
+    { "takes": 8 },
+    { "takes": 4, "dip": 2, "arms": [0, 5], "eyes": [3, 0] },
+    { "takes": 6, "look": "shut", "dip": -1, "arms": [0, 7], "move": { "shaft": [28, 4] } },
+    { "takes": 4, "look": "open", "dip": 2, "arms": [0, 6] },
+    { "takes": 7, "look": "shut", "dip": -3, "arms": [0, 9], "move": { "shaft": [28, 8] } },
+    { "takes": 4, "look": "open", "dip": 0, "arms": [0, 0], "eyes": [3, -1] },
+    { "takes": 8 },
+    { "takes": 14, "look": "happy", "arms": [5, 5] },
+    { "takes": 8, "look": "open", "arms": [0, 0], "eyes": [0, 0], "move": { "shaft": "away", "foot": "away" } }
+  ]
+}

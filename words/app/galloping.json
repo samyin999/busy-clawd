@@ -1,0 +1,74 @@
+{
+  "name": "Rides a stick horse",
+  "when": "waiting",
+  "things": {
+    "bushA": { "behind": true, "picture": [
+      "...gggg...",
+      ".gggggggg.",
+      "gggggggggg",
+      "gggggggggg",
+      "gggggggggg"
+    ] },
+    "bushB": { "behind": true, "picture": [
+      "...gggg...",
+      ".gggggggg.",
+      "gggggggggg",
+      "gggggggggg",
+      "gggggggggg"
+    ] },
+    "stick": { "behind": true, "picture": [
+      "...........................OOOOOOOOO",
+      ".........................OOOOOOOOO..",
+      "......................OOOOOOOOO.....",
+      "....................OOOOOOOOO.......",
+      ".................OOOOOOOOO..........",
+      "...............OOOOOOOOO............",
+      "............OOOOOOOOO...............",
+      "..........OOOOOOOOO.................",
+      ".......OOOOOOOOO....................",
+      ".....OOOOOOOOO......................",
+      "..OOOOOOOOO.........................",
+      "OOOOOOOOO..........................."
+    ] },
+    "horse": { "picture": [
+      ".......TT.TT........",
+      "......oTT.TT........",
+      ".....ooTTTTTT.......",
+      "....oooTTTTTTTT.....",
+      "...ooooTTTiiTTTTT...",
+      "...oooTTTTiiTTTTTT..",
+      "..ooooTTTTTTTTTTttt.",
+      "..oooTTTTTTTTTTTtttt",
+      "..oooTTTTTTTTTTTtttt",
+      "..oooTTTTTTT..TTttt.",
+      "...oooTTTTT.........",
+      "...oooTTTTT.........",
+      "...oooTTTTT.........",
+      "...oooTTTTT.........",
+      "....rrrrrrr.........",
+      "....rrrrrrr........."
+    ] }
+  },
+  "steps": [
+    { "takes": 7, "eyes": [3, 0], "move": {"stick": [-6, 1], "horse": [26, 12]} },
+    { "takes": 4, "lean": 1, "arms": [0, 2] },
+    { "takes": 5, "lean": -2, "feet": [0, 0, 3, 3], "arms": [6, 5], "move": {"stick": [-8, 4], "horse": [24, 15]} },
+    { "takes": 3, "pace": "even", "jump": 5, "lean": 2, "feet": [3, 3, 0, 0], "arms": [0, 1], "move": {"stick": [-4, 0, 5], "horse": [28, 11, 5], "bushA": [40, 0]} },
+    { "takes": 3, "pace": "even", "lean": -1, "feet": [0, 0, 3, 3], "arms": [3, 4], "move": {"stick": [-7, 3], "horse": [25, 14], "bushA": [30, 0]} },
+    { "takes": 3, "pace": "even", "jump": 5, "lean": 2, "feet": [3, 3, 0, 0], "arms": [0, 1], "move": {"stick": [-4, 0, 5], "horse": [28, 11, 5], "bushA": [20, 0]} },
+    { "takes": 3, "pace": "even", "lean": -1, "feet": [0, 0, 3, 3], "arms": [3, 4], "move": {"stick": [-7, 3], "horse": [25, 14], "bushA": [10, 0]} },
+    { "takes": 3, "pace": "even", "jump": 5, "lean": 2, "feet": [3, 3, 0, 0], "arms": [0, 1], "move": {"stick": [-4, 0, 5], "horse": [28, 11, 5], "bushA": [0, 0]} },
+    { "takes": 3, "pace": "even", "lean": -1, "feet": [0, 0, 3, 3], "arms": [3, 4], "move": {"stick": [-7, 3], "horse": [25, 14], "bushA": [-10, 0]} },
+    { "takes": 3, "pace": "even", "jump": 5, "lean": 2, "feet": [3, 3, 0, 0], "arms": [0, 1], "move": {"stick": [-4, 0, 5], "horse": [28, 11, 5], "bushA": [-20, 0], "bushB": [40, 0]} },
+    { "takes": 3, "pace": "even", "lean": -1, "feet": [0, 0, 3, 3], "arms": [3, 4], "move": {"stick": [-7, 3], "horse": [25, 14], "bushA": "away", "bushB": [30, 0]} },
+    { "takes": 3, "pace": "even", "jump": 5, "lean": 2, "feet": [3, 3, 0, 0], "arms": [0, 1], "move": {"stick": [-4, 0, 5], "horse": [28, 11, 5], "bushB": [20, 0]} },
+    { "takes": 3, "pace": "even", "lean": -1, "feet": [0, 0, 3, 3], "arms": [3, 4], "move": {"stick": [-7, 3], "horse": [25, 14], "bushB": [10, 0]} },
+    { "takes": 3, "pace": "even", "jump": 5, "lean": 2, "feet": [3, 3, 0, 0], "arms": [0, 1], "move": {"stick": [-4, 0, 5], "horse": [28, 11, 5], "bushB": [0, 0]} },
+    { "takes": 3, "pace": "even", "lean": -1, "feet": [0, 0, 3, 3], "arms": [3, 4], "move": {"stick": [-7, 3], "horse": [25, 14], "bushB": [-10, 0]} },
+    { "takes": 3, "pace": "even", "jump": 5, "lean": 2, "feet": [3, 3, 0, 0], "arms": [0, 1], "move": {"stick": [-4, 0, 5], "horse": [28, 11, 5], "bushB": [-20, 0]} },
+    { "takes": 3, "eyes": [1, 0], "lean": -1, "feet": [0, 0, 3, 3], "arms": [3, 4], "move": {"stick": [-7, 3], "horse": [25, 14], "bushB": "away"} },
+    { "takes": 4, "lean": 0, "feet": [0, 0, 0, 0], "arms": [0, 2], "move": {"stick": [-6, 1], "horse": [26, 12]} },
+    { "takes": 10, "look": "happy" },
+    { "takes": 6, "arms": [0, 0], "move": {"stick": "away", "horse": "away"} }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "name": "Minds a wandering sheep",
+  "when": "waiting",
+  "colors": { "1": "#b3b6c6", "3": "#5c5470", "4": "#b07a45" },
+  "things": {
+    "crook": { "picture": [".4444.", "44..44", "....44", "....44", "....44", "....44", "....44"] },
+    "wool": { "picture": ["..1111..", "11111111", "11111111", "33....33"] },
+    "face": { "picture": ["33", "33"] }
+  },
+  "steps": [
+    { "takes": 9, "eyes": [3, 1], "walk": -8, "move": { "crook": [-24, 0], "wool": [28, 0], "face": [24, 8] } },
+    { "takes": 6, "eyes": [0, 0] },
+    { "takes": 6, "look": "shut", "move": { "face": [40, 8] } },
+    { "takes": 5, "move": { "wool": [32, 0, 4], "face": [46, 8, 4] } },
+    { "takes": 5, "look": "open", "eyes": [3, 1] },
+    { "repeat": 2, "steps": [
+      { "takes": 3, "arms": [5, 0], "move": { "crook": [-24, 8] } },
+      { "takes": 3, "pace": "faster", "arms": [0, 0], "move": { "crook": [-24, 0] } }
+    ] },
+    { "takes": 6, "move": { "face": [32, 8] } },
+    { "takes": 5, "move": { "wool": [28, 0, 4], "face": [24, 8, 4] } },
+    { "takes": 24, "look": "happy" },
+    { "takes": 9, "look": "open", "eyes": [0, 0], "walk": 0, "move": { "crook": "away", "wool": "away", "face": "away" } }
+  ]
+}

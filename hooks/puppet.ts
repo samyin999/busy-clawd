@@ -8,6 +8,7 @@ import type { Look } from './pixels'
 import { addOwn } from './repertoire'
 import { CHEER } from './scenes'
 import type { Cheer } from './scenes'
+import { playsWith } from './words'
 
 /**
  * Plays an animation that somebody wrote in a file. Each of its steps says how things are to be at its end, and all of it moves
@@ -70,7 +71,7 @@ const hop = (p: number, high: number): { up: number; give: number } => {
 }
 
 /** Draws him in it, `t` tenths of a second in. */
-const player = (act: Act): { lasts: number; still: number; draw: (t: number) => void } => {
+export const player = (act: Act): { lasts: number; still: number; draw: (t: number) => void } => {
   const rests = RESTS[act.when]
   const legs = legsOf(act)
   const lasts = legs.reduce((sum, { takes }) => sum + takes, 0)
@@ -86,7 +87,7 @@ const player = (act: Act): { lasts: number; still: number; draw: (t: number) => 
     if (leg === undefined) return him({ look: rests })
     const p = Math.max(0, Math.min(1, (t - leg.from) / leg.takes))
     const paced = PACED[leg.pace](p)
-    const { into } = paint
+    const { into, around = into } = paint
     const to = (from: number, end: number, by = paced): number => from + (end - from) * by
     const its = (name: string): number => to(leg.was.pose[name] ?? 0, leg.is.pose[name] ?? 0)
     const { up, give } = hop(p, leg.jump)
@@ -100,7 +101,7 @@ const player = (act: Act): { lasts: number; still: number; draw: (t: number) => 
       const flies = leg.flies[one.name] ?? 0
       // Whoever throws something throws it at an even pace: only up and down it gets slower and faster.
       const [x, y] = [to(was.x, is.x, flies > 0 ? p : paced), to(was.y, is.y) + flies * 4 * p * (1 - p)]
-      const here = to(was.here, is.here) * into
+      const here = to(was.here, is.here) * around
       if (here <= 0) return
       const tall = one.isOnHead ? (dressed.hat?.over(x, x + one.wide) ?? 0) : 0
       const bottom = one.isOnHead ? head - tall - y : HEIGHT - y
@@ -110,7 +111,7 @@ const player = (act: Act): { lasts: number; still: number; draw: (t: number) => 
       else one.draw(left, one.comes === 'above' ? top - Math.max(0, bottom) * (1 - here) : top + (HEIGHT - top) * (1 - here))
     }
     // What is to be on his head comes up behind him, and not through him.
-    const isAfter = ({ name, isBehind, isOnHead, comes }: Made): boolean => isBehind || (isOnHead && comes === 'below' && to(leg.was.things[name]?.here ?? 0, leg.is.things[name]?.here ?? 0) * into < 1)
+    const isAfter = ({ name, isBehind, isOnHead, comes }: Made): boolean => isBehind || (isOnHead && comes === 'below' && to(leg.was.things[name]?.here ?? 0, leg.is.things[name]?.here ?? 0) * around < 1)
     things.filter(isAfter).forEach(put)
     paint.drop -= high
     him({
@@ -169,6 +170,8 @@ const KINDS = {
     },
   },
 } as const
+// What he does for a working word is played the same way.
+playsWith(player)
 export const KIND_OF = { waiting: IDLE, finished: CHEER } as const
 
 /** Has him do these besides what he always could, by their ids. With `isKept` he may be in the middle of one that he had before. */

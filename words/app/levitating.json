@@ -1,0 +1,25 @@
+{
+  "name": "Floats, and checks below",
+  "when": "waiting",
+  "things": {
+    "shadow": { "behind": true, "comes": "grows", "picture": ["..yyyyyyyyyyyyyyyyyyyy..", "yyyyyyyyyyyyyyyyyyyyyyyy"] },
+    "bug": { "picture": ["..LLL...LLLL", ".LLLLLLLLLkL", "LL.LLL.LLLLL"] }
+  },
+  "steps": [
+    { "takes": 6, "look": "shut", "eyes": [0, 0], "arms": [3, 3] },
+    { "takes": 6, "dip": 2 },
+    { "takes": 10, "dip": -3, "feet": [3, 3, 3, 3], "arms": [6, 6], "move": { "shadow": [0, 0] } },
+    { "takes": 5, "dip": -2, "feet": [2, 2, 2, 2] },
+    { "takes": 5, "dip": -3, "feet": [3, 3, 3, 3] },
+    { "takes": 3, "look": "open" },
+    { "takes": 6, "eyes": [0, 3] },
+    { "takes": 5, "eyes": [-3, 3], "lean": -2, "move": { "bug": [-20, 0] } },
+    { "takes": 14, "pace": "even", "eyes": [0, 3], "lean": 0, "move": { "bug": [6, 0] } },
+    { "takes": 14, "pace": "even", "eyes": [3, 3], "lean": 2, "move": { "bug": [32, 0] } },
+    { "takes": 5, "eyes": [1, 0], "lean": 0, "move": { "bug": "away" } },
+    { "takes": 5, "look": "happy", "dip": -2, "feet": [2, 2, 2, 2] },
+    { "takes": 5, "dip": -3, "feet": [3, 3, 3, 3] },
+    { "takes": 4, "pace": "faster", "dip": 2, "feet": [0, 0, 0, 0], "arms": [0, 0], "move": { "shadow": "away" } },
+    { "takes": 7, "dip": 0 }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "name": "Fixes a little robot",
+  "when": "waiting",
+  "colors": { "s": "#8fa0b4" },
+  "things": {
+    "off": { "behind": true, "picture": ["ssssssss", "skksskks", "ssssssss", "..qqqq..", "qqqqqqqq", "qq....qq"] },
+    "on": { "comes": "grows", "behind": true, "picture": ["..rrrr..", "..rrrr..", "ssssssss", "sYYssYYs", "ssssssss", "..qqqq..", "qqqqqqqq", "qq....qq"] },
+    "wrench": { "picture": ["oo..oo", "oooooo", "..oo..", "..oo..", "oooooo", "oo..oo"] }
+  },
+  "steps": [
+    { "takes": 8, "walk": -8, "eyes": [3, 1], "move": { "off": [32, 0] } },
+    { "takes": 6 },
+    { "takes": 5, "arms": [0, 4], "move": { "wrench": [20, 0] } },
+    { "repeat": 2, "steps": [
+      { "takes": 4, "arms": [0, 7], "move": { "wrench": [20, 8] } },
+      { "takes": 4, "arms": [0, 4], "move": { "wrench": [20, 0] } }
+    ] },
+    { "takes": 4 },
+    { "takes": 4, "arms": [0, 0], "move": { "wrench": "away" } },
+    { "takes": 4, "eyes": [3, 0], "move": { "on": [32, 0] } },
+    { "takes": 7, "move": { "off": "away" } },
+    { "repeat": 2, "steps": [
+      { "takes": 5, "look": "happy", "arms": [4, 4], "move": { "on": [32, 0, 8] } },
+      { "takes": 3 }
+    ] },
+    { "takes": 7 },
+    { "takes": 8, "look": "open", "walk": 0, "arms": [0, 0], "eyes": [0, 0], "move": { "on": "away" } }
+  ]
+}

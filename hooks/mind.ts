@@ -16,6 +16,7 @@ import type { Team } from './team'
 import { SWARM } from './swarm'
 import { maybeSilly, sillyFor } from './thoughts'
 import { pagesFor } from './trials'
+import { goesWith } from './words'
 
 /**
  * What he knows, and what he makes of it. `hear` takes in whatever happens and `doingOf` is what he does then. Everything he
@@ -78,8 +79,11 @@ export type Mind = {
   /** What he did last, and which silly thing he is to do in this think, if any and if it lasts. */
   last: Act
   silly?: number
-  /** The working word Claude Code shows in a terminal just now, such as `Juggling`. The desktop app has none. */
+  /** The working word on Claude Code's line just now, such as `Juggling`, if he goes by those. The app has none of its own: there it is one that `register.tsx` puts on the line. */
   word?: string
+  /** The words of this response that he has acted out, as he does each of those once, and whether he is still in the think he did the last of them in. */
+  did: readonly string[]
+  isStillAtIt?: boolean
   /** Short things that happen once and play over whatever he does, each numbered by its kind so that none plays twice. */
   moments: readonly Moment[]
   /** Which copy of him this is. Loaded afresh there is a new one, while the last is still in the middle of what it went round. */
@@ -128,6 +132,7 @@ export const AT_FIRST: Mind = {
   before: 0,
   isAtMouse: false,
   last: 'idle',
+  did: [],
   moments: [],
   copy: 0,
   pile: 0,
@@ -163,6 +168,11 @@ const goesOff = (mind: Mind): Mind => {
 }
 
 const thinking = ({ isAtDesk }: Mind): Act => (isAtDesk ? 'think' : 'ponder')
+/** What he is to do for the working word, if it goes with something and he hasn't acted it out in this response. */
+const wordOf = ({ word, did, last }: Mind, { chosen, dials = {}, isInTerminal }: Given): number | undefined =>
+  word === undefined || did.includes(word) || setTo('silly', dials) === 'never' ? undefined : goesWith(word, last, chosen, isInTerminal)
+/** Whether the app's line is to have another word: he is done with this one, and the think he did it in is over, so that it doesn't change while he is at it. */
+export const wantsWord = ({ word, did, isStillAtIt }: Mind): boolean => word !== undefined && did.includes(word) && isStillAtIt !== true
 /** What is left for him when something ends: a tool of his own first, then what he is writing, and only then his agents. */
 const whatIsLeft = (mind: Mind): Act => {
   const acts = mind.tools.map(({ act }) => act)
@@ -240,8 +250,12 @@ const settles = (mind: Mind, given: Given): Mind => {
   if (act === 'spent' && given.isInTerminal === true && now.line.spent !== undefined) now = { ...now, computer: SLEEPS_AT, line: { ...now.line, spent: { ...now.line.spent, how: 'slump', isAtDesk: true } } }
   if (isWork && act !== 'team' && act !== 'stuck' && act !== now.task) now = { ...now, task: act }
   if (act === 'mouse') now = takesMouse(now, given)
-  // Now and then a think is a silly one. In a terminal its working word says which, if it goes with one, and otherwise it is any of them.
-  if (act !== now.last) now = { ...now, last: act, silly: act === 'think' || act === 'ponder' ? maybeSilly(sillyChance(given.dials ?? {}), act, now.word, given.chosen, given.random, given.isInTerminal) : undefined }
+  // In the first long think of a response he acts out its working word. Now and then any other is a silly one as well.
+  if (act !== now.last) {
+    const isThinking = act === 'think' || act === 'ponder'
+    now = { ...now, last: act, isStillAtIt: undefined }
+    now = { ...now, silly: isThinking ? (wordOf(now, given) ?? maybeSilly(sillyChance(given.dials ?? {}), act, undefined, given.chosen, given.random, given.isInTerminal)) : undefined }
+  }
 
   return now
 }
@@ -319,6 +333,7 @@ const beginsResponse = (mind: Mind, at: number | undefined, given: Given): Mind 
     compactions: [],
     next: BY_MESSAGE,
     isUnasked: next.isByItself,
+    did: [],
     isOwed: next.isByItself && (mind.isOwed || (mayCelebrateYet(mind) && isWithin(GETS_UP))),
     wasToldNo: false,
     team: { ...mind.team, ended: undefined },
@@ -441,8 +456,19 @@ const takesIn = (mind: Mind, news: News, given: Given): Mind => {
       return { ...mind, compactions: mind.compactions.filter(id => id !== news.id), isCompacted: news.isDone ?? mind.isCompacted, pile: news.isDone === true ? 0 : mind.pile }
     // Each response has a word of its own, which may only be known once he has begun to think. He does nothing silly for a
     // while then, so there is time to change it.
-    case 'word':
-      return news.word === mind.word ? mind : { ...mind, word: news.word, silly: mind.silly === undefined ? undefined : sillyFor(mind.last, news.word, given.chosen, given.random, given.isInTerminal) }
+    case 'word': {
+      const now = { ...mind, word: news.word }
+      if (news.word === mind.word) return mind
+
+      return mind.last === 'think' || mind.last === 'ponder' ? { ...now, silly: wordOf(now, given) ?? (mind.silly === undefined ? undefined : sillyFor(mind.last, '', given.chosen, given.random, given.isInTerminal)) } : now
+    }
+    // However far he gets with it, he doesn't act it out again in this response.
+    case 'did': {
+      const { word } = mind
+      if (word === undefined || !mind.isInTurn || wordOf(mind, given) !== news.which) return mind
+
+      return { ...mind, did: [...mind.did, word], isStillAtIt: true, silly: undefined }
+    }
 
     // ---- Getting through ----
     case 'triesAgain':
