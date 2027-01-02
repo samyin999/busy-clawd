@@ -60,8 +60,8 @@ for (const which of WINDOWS) {
     const keys = await keysOf(ui)
     const steps = (...ids: string[]): string[] => ids.flatMap(id => [`less-${id}`, `more-${id}`])
     const size = which === 'terminal' ? [] : steps('size')
-    const own = which === 'terminal' ? { looks: ['style-auto', 'style-blocks', 'style-quarters', 'style-pixels', 'crowd-shrink', 'crowd-one'], place: ['stand-right', 'stand-center', 'stand-left', 'fullscreen-on', 'fullscreen-off', 'classic-off', 'classic-on'] } : { looks: [], place: which === 'vscode' ? ['editor-on', 'editor-off'] : [] }
-    expect(keys).toEqual(['side-cosmetics', 'side-animations', 'side-settings', ...size, ...steps('company'), 'movement-system', 'movement-always', 'words-on', 'words-off', ...own.looks, ...steps(...IDS), ...own.place, 'back-to-normal'])
+    const own = which === 'terminal' ? { words: ['words-on', 'words-off'], looks: ['style-auto', 'style-blocks', 'style-quarters', 'style-pixels', 'crowd-shrink', 'crowd-one'], place: ['stand-right', 'stand-center', 'stand-left', 'fullscreen-on', 'fullscreen-off', 'classic-off', 'classic-on'] } : { words: which === 'vscode' ? [] : ['words-off', 'words-on'], looks: [], place: which === 'vscode' ? ['editor-on', 'editor-off'] : [] }
+    expect(keys).toEqual(['side-cosmetics', 'side-animations', 'side-settings', ...size, ...steps('company'), 'movement-system', 'movement-always', ...own.words, ...own.looks, ...steps(...IDS), ...own.place, 'back-to-normal'])
     const texts = await said(ui)
     const headings = [...HEADINGS, ...(own.place.length > 0 ? ['Where he is'] : [])]
     expect(texts.filter(text => headings.includes(text))).toEqual(headings)

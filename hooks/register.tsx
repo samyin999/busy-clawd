@@ -2,6 +2,7 @@ import type { EngineInterface, On, Register } from 'claude-code'
 
 import type { Stand } from '../types'
 import { actForTool, FOLLOWED, STARTS_AGENTS, TO_SESSION } from './acts'
+import { appWordsNow } from './appwords'
 import type { JobKind } from './aside'
 import { chosenHere, isTried } from './choices'
 import { classicNow, goFirst, keepClassic } from './classic'
@@ -412,11 +413,12 @@ export const register: Register = on => {
     return next(e)
   })
 
-  // The app has no working words: its line says what the step is, and "Working" where it has nothing to say. There it gets one of those
-  // that he has something to do for. It keeps that until he has acted it out, or else for the whole response.
+  // The app has no working words: its line says what the step is, and "Working" where it has nothing to say. That stays so, unless words
+  // were asked for in his wardrobe. Then it gets one that he has something to do for, and keeps it until he has acted it out, or else
+  // for the whole response.
   on('ui.render', { component: 'Spinner', surface: 'desktop' }, async ($, e, next) => {
     if (e.props.word !== NO_WORD || e.props.message !== null) return next(e)
-    if ((await wordplayNow($)) === 'off') {
+    if ((await appWordsNow($)) === 'off') {
       reportSoon($, { is: 'word', word: '' })
       return next(e)
     }

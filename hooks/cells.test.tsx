@@ -9,7 +9,7 @@ import { CREWS } from './crews'
 import { IDLES } from './idles'
 import { test } from './patient'
 import { CLAY, drawnBy, GOLD, GRAY, INK, LINE, paint, PAPER, RED } from './pixels'
-import { COMPUTERS, frame, HELPER_WIDTH, WIDTH } from './scenes'
+import { COMPUTERS, frame, HELPER_WIDTH, HOPPER, WIDTH } from './scenes'
 import type { Helper, Part, Scene } from './scenes'
 import { SILLIES } from './thoughts'
 import { WARDROBE } from './wardrobe'
@@ -412,3 +412,28 @@ test('the fur of his Santa hat is to be seen on a white background too', () => {
   expect(greens.some(green => green > 200)).toBe(true)
   expect(greens.every(green => Math.round((green / 255) * 5) < 5)).toBe(true)
 })
+
+for (const style of STYLES)
+  test(`${style}: the screen beside the giant keyboard keeps all of its frame while one thing on it gives way to another, and every line its colors`, () => {
+    const at = (act: 'command' | 'reply', t: number, by: number, down = 0): (string | undefined)[][] =>
+      dotsOf(cells(coarsely(() => frame(act, t, HOPPER, { act, t }, undefined, down, undefined, false, { cover: { from: { act: act === 'reply' ? 'command' : 'reply', t: 30 }, by } }), style), 0, style))
+    // Two of his pixels to a dot: from 44 to 82 across, with 12 to the left of him, and from 4 on down.
+    const [left, right, top] = [28, 46, 2]
+    for (const act of ['command', 'reply'] as const)
+      for (let by = 0; by <= 1; by += 0.05) {
+        const dots = at(act, 20, by)
+        const edge = [...dots.slice(top, top + 2).flatMap(row => row.slice(left, right + 1)), ...dots.slice(top, 20).flatMap(row => [row[left], row[right]])]
+        expect([act, by, new Set(edge)]).toEqual([act, by, new Set([GRAY])])
+      }
+    // On its way up or down it is in one piece as well: the same, only lower, by whole characters.
+    const whole = at('command', 20, 1)
+    for (let down = 0; down <= 40; down += 1) {
+      const gone = Math.round(down / 8) * 4
+      expect([down, at('command', 20, 1, down).slice(gone)]).toEqual([down, whole.slice(0, whole.length - gone)])
+    }
+    // What is being typed is there, and no line of writing takes the color of another.
+    const inks = (dots: (string | undefined)[][]): number[] => [PAPER, LINE, CLAY].map(ink => dots.slice(4, 18).flatMap(row => row.slice(left + 1, right)).filter(dot => dot === ink).length)
+    expect(inks(at('command', 30, 1))[0]).toBeGreaterThan(inks(at('command', 4, 1))[0] ?? 0)
+    const written = inks(at('reply', 8, 1))
+    expect(written.slice(1).every(many => many >= 8)).toBe(true)
+  })

@@ -172,13 +172,23 @@ test('every setting in the list is taken over from another session, and each of 
   expect(await chosen(true)).toEqual(['two', 'movement-always', 'words-off', 'style-blocks', 'crowd-one', ...often, ...long, 'stand-left', 'fullscreen-off', 'classic-on'])
   expect([await isChanged(), (await settingsNow($, 'terminal')).back.isIdle]).toEqual([[true], false])
   // Only a terminal asks for five of them, and only the app for his size.
+  // The app's words are picked apart from a terminal's, and only looked up where it isn't one.
   expect(await chosen(false)).toEqual(['100%', 'two', 'movement-always', 'words-off', ...often, ...long])
+  store.set('appWords', { value: 'on', version: 1 })
+  terminal.isHere = false
+  try {
+    await lookAtPicked($)
+  } finally {
+    terminal.isHere = true
+  }
+  expect([(await chosen(false))[3], (await chosen(true))[2]]).toEqual(['words-on', 'words-off'])
   const keys = (await all(true)).flatMap(one => ('choices' in one ? one.choices.map(({ key }) => key) : [one.less.key, one.more.key]))
   expect(new Set(keys).size).toBe(keys.length)
   // All of what is on the page goes back at once, and only that.
   await (await settingsNow($, 'desktop')).back.press()
   await rest()
-  expect(await chosen(true)).toEqual(['up to five', 'movement-system', 'words-on', 'style-blocks', 'crowd-one', ...oftenFor, ...longFor, 'stand-left', 'fullscreen-off', 'classic-on'])
+  expect(await chosen(true)).toEqual(['up to five', 'movement-system', 'words-off', 'style-blocks', 'crowd-one', ...oftenFor, ...longFor, 'stand-left', 'fullscreen-off', 'classic-on'])
+  expect([(await chosen(false))[3], store.get('appWords')?.value]).toEqual(['words-off', 'off'])
   expect([store.get('dials')?.value, store.get('company')?.value, store.get('classic')?.value]).toEqual([{}, 5, 'on'])
   await (await settingsNow($, 'terminal')).back.press()
   await rest()

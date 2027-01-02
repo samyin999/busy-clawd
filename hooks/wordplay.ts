@@ -6,8 +6,8 @@ import { holds, keeper, oneOf } from './keeper'
 import type { Access } from './keeper'
 
 /**
- * Whether he acts out Claude Code's working words, such as “Baking”. A terminal shows them by itself. The app has none, so there he
- * has one put on its line where that would only say “Working”. Turned off, he takes no notice of them, and the line stays as it is.
+ * Whether he acts out Claude Code's working words, such as “Baking”, in a terminal, which shows them by itself. Turned off, he takes
+ * no notice of them. The app has none: `appwords.ts` is for there.
  */
 export const WORDPLAY = [
   ['on', 'On'],

@@ -126,8 +126,8 @@ const show = async ($: Engine, clock: ReturnType<typeof mock.clock>, surface: 't
   await clock.advance(5)
 }
 
-test('in the app the line gets a word he can act out, and only where it had nothing to say', async ($, on) => {
-  const { told: all, lines, clock } = engine(on)
+test('asked for, the line in the app gets a word he can act out, and only where it had nothing to say', async ($, on) => {
+  const { told: all, lines, clock } = engine(on, { appWords: 'on' })
   await $.session.start({ cwd: '/', surface: 'desktop', isInteractive: true })
   const seen = new Set<string>()
   for (let i = 0; i < 12; i++) {
@@ -142,9 +142,19 @@ test('in the app the line gets a word he can act out, and only where it had noth
   expect(seen.size > 6).toBe(true)
 })
 
-for (const surface of ['desktop', 'terminal'] as const)
-  test(`turned off, he takes no notice of them, and the line stays as it is: ${surface}`, async ($, on) => {
-    const { told: all, lines, clock } = engine(on, { wordplay: 'off', dials: { silly: 'never' } })
+test('as he comes, he acts out the words a terminal shows', async ($, on) => {
+  const { told: all, lines, clock } = engine(on)
+  await $.session.start({ cwd: '/', surface: 'terminal', isInteractive: true })
+  await clock.advance(1000)
+  await $.turn.start({ text: 'Hello', turnId: 't1' })
+  await show($, clock, 'terminal', 'Baking')
+  expect([lines.at(-1), all.at(-1)?.silly]).toEqual(['Baking', goesWith('Baking')])
+})
+
+// In the app that is how he comes, whatever was picked in a terminal.
+for (const [surface, kept] of [['desktop', {}], ['desktop', { wordplay: 'on' }], ['desktop', { appWords: 'off' }], ['terminal', { wordplay: 'off', appWords: 'on' }]] as const)
+  test(`turned off, he takes no notice of them, and the line stays as it is: ${surface}, ${JSON.stringify(kept)}`, async ($, on) => {
+    const { told: all, lines, clock } = engine(on, { ...kept, dials: { silly: 'never' } })
     await $.session.start({ cwd: '/', surface, isInteractive: true })
     // What was picked is there by then.
     await clock.advance(1000)

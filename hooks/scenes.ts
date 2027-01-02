@@ -112,6 +112,18 @@ const page = (x: number, y: number, w: number, rows: number, first: number, shor
       const i = first - Math.ceil(short / 4) + j
       line(i, y + 2 + (i - first) * 4 + short)
     }))
+/**
+ * How many lines of writing fit on a screen, and where each is. In a terminal, where there is room for it, each has a row of characters
+ * to itself: one has two colors at most, so of two lines in the same row one would lose some of itself, or all of it.
+ */
+const linesIn = (y: number, h: number): { rows: number; at: (line: number) => number } =>
+  paint.isCoarse && h >= 28 ? { rows: Math.floor((h - 4) / 8), at: line => y + 4 + line * 8 } : { rows: rowsIn(h), at: line => y + 2 + line * 4 }
+/** How far down one screen has come over another in a terminal: whole rows of characters, as one that has some of both in it has too few colors for that. */
+const rowEdge = (y: number, h: number, by: number): number => {
+  const edge = 8 * Math.round((y + h * by) / 8)
+
+  return y + h - edge < 8 ? y + h : Math.max(y, edge)
+}
 /** One look of a line giving way to the next, from left to right. `by` is how far across that has got, from 0 to 1. */
 const sweep = (x: number, y: number, w: number, by: number, before: () => void, after: () => void): void => {
   const edge = x + Math.round(w * Math.max(0, Math.min(1, by)))
@@ -127,7 +139,7 @@ const SCREENS: Record<ScreenAct, Screen> = {
   /** A terminal: a command is typed at the prompt, then its output prints line by line. */
   command(x, y, w, h, t, _, pause, __, red) {
     r(x, y, w, h, BLACK)
-    const rows = rowsIn(h)
+    const { rows, at } = linesIn(y, h)
     const p = t % 60
     const isTyping = p < 32
     // Each round adds five lines: the command, then four of output once Enter is pressed.
@@ -135,7 +147,7 @@ const SCREENS: Record<ScreenAct, Screen> = {
 
     times(rows, j => {
       const i = last - rows + j
-      const top = y + 2 + j * 4
+      const top = at(j)
       const room = w - 4
 
       if (i % 5 !== 0) return words(x + 2, top, room, pick(OUTPUT, i), i % 5 === 4 ? TERM_GREEN : i % 3 === 0 ? GOLD : TERM_GRAY, TERM_GRAY)
@@ -148,13 +160,13 @@ const SCREENS: Record<ScreenAct, Screen> = {
     // The last line of one that failed, wherever that has got to.
     red?.rounds.forEach((round, i) => {
       const j = rows - last + round * 5 + LAST_LINE
-      if (j >= 0 && j < rows) redLine(x, y + 2 + j * 4, w, i === red.rounds.length - 1 ? red.by : 1)
+      if (j >= 0 && j < rows) redLine(x, at(j), w, i === red.rounds.length - 1 ? red.by : 1)
     })
   },
   /** A page filling with lines of writing. */
   reply(x, y, w, h, t, _, pause) {
     r(x, y, w, h, PAPER)
-    const rows = rowsIn(h)
+    const { rows, at } = linesIn(y, h)
     const p = t % 12
     const last = Math.floor(t / 12) + 1 + rows * 5
 
@@ -163,8 +175,8 @@ const SCREENS: Record<ScreenAct, Screen> = {
       const isNow = j === rows - 1
       const length = pick([0.5, 1, 0.9, 1, 0.6], i) * (w - 5)
       const typed = isNow ? Math.min(length, ((p + 1) * length) / 9) : length
-      r(x + 2, y + 2 + j * 4, typed, 2, i % 5 === 0 ? CLAY : LINE)
-      if (isNow && (pause === undefined || isLit(pause))) r(x + 3 + typed, y + 2 + j * 4, 1, 2, INK)
+      r(x + 2, at(j), typed, 2, i % 5 === 0 ? CLAY : LINE)
+      if (isNow && (pause === undefined || isLit(pause))) r(x + 3 + typed, at(j), 1, 2, INK)
     })
   },
   /** An editor: one line is struck out and a new one typed in its place, then the next, on down an endless file. */
@@ -471,10 +483,17 @@ const COMPUTER_LIST: readonly [Computer, ...Computer[]] = [
       desk: {
         // The screen stands on a foot of its own, clear of the keyboard.
         behind: screen => {
-          r(44, 6, 38, 34, GRAY)
+          // In a terminal all of it is as high as whole rows of dots, or its top edge comes and goes, and a corner is missing.
+          if (paint.isCoarse) r(44, 4, 38, 36, GRAY)
+          else r(44, 6, 38, 34, GRAY)
           screen(46, 8, 34, 28)
-          r(60, 40, 6, 5, GRAY)
-          r(53, 45, 20, 3, PALE)
+          if (paint.isCoarse) {
+            r(60, 40, 8, 4, GRAY)
+            r(52, 44, 24, 4, PALE)
+          } else {
+            r(60, 40, 6, 5, GRAY)
+            r(53, 45, 20, 3, PALE)
+          }
         },
         keys: () => {
           r(2, 40, 39, 4, PALE)
@@ -660,6 +679,8 @@ export type Rising = { down: number; desk?: Left }
 export const STANDS_UP = 10
 /** How far to the right of where he is at first he is at a computer: on another key, or with the pointer in his hand. */
 const movedAt = ({ computer, mouse, beat }: Left): number => (mouse !== undefined ? movedTo(mouse, computer, computerAt(computer).place.glass) : computer === HOPPER && isFromRight(beat) ? 8 : 0)
+/** How far down a desk or all of him is. In a terminal that is whole rows of characters, so that on the way everything is in one piece, as it is once it is there. */
+const wholeRows = (down: number): number => (paint.isCoarse ? 8 * Math.round(down / 8) : down)
 /** Draws something further right, and further down behind the message box. */
 const shifted = (x: number, y: number, draw: () => void): void => {
   const { origin, drop } = paint
@@ -680,13 +701,13 @@ const standsUp = ({ down, desk: left }: Rising, t: number, screen: (shown: Shown
   const sinks = (HEIGHT - down) * (t / STANDS_UP) ** 2
   // At the last three he sits behind his keyboard.
   const isBehind = instead === undefined && left.computer > HOPPER
-  shifted(0, down + sinks, () => {
+  shifted(0, wholeRows(down + sinks), () => {
     desk.behind(screen(left.shown))
     if (!isBehind) desk.keys()
   })
   if (instead !== undefined) return shifted(0, under, instead)
   shifted((place.middle - 24 + movedAt(left)) * togo, Math.min(0, head - 28 + sinks) + under, () => he(togo))
-  if (isBehind) shifted(0, down + sinks, desk.keys)
+  if (isBehind) shifted(0, wholeRows(down + sinks), desk.keys)
 }
 
 // ---- How he celebrates ----
@@ -987,7 +1008,7 @@ export const frame = (scene: Scene, t: number, seat: number, shown?: Shown, crew
   helpers.filter(isBeside).forEach(helper => helperAt(isOnRight ? WIDTH + helper.place * HELPER_WIDTH : his - (helper.place + 1) * HELPER_WIDTH, his, helper, knownBy(crew, helper.id), (crew.tiny ?? []).filter(({ of }) => of === helper.id)))
   paint.origin = his + LEFT
   if (between.trying !== undefined) beside(between.trying)
-  paint.drop = down
+  paint.drop = wholeRows(down)
   dress(between.outfit, between.cap)
   const note = paint.isCoarse && between.note !== undefined ? { ...between.note, on: between.note.on * (1 - foldedAway(scene, t, between, isOnRight)) } : between.note
   // At a computer he is turned to its screen, but for the one he sits behind.
@@ -1002,13 +1023,14 @@ export const frame = (scene: Scene, t: number, seat: number, shown?: Shown, crew
   const covering = (now: Pose['screen']): Pose['screen'] => (x, y, w, h) => {
     if (cover === undefined) now(x, y, w, h)
     else {
-      const edge = y + Math.round(h * cover.by)
+      const edge = paint.isCoarse ? rowEdge(y, h, cover.by) : y + Math.round(h * cover.by)
       within(x, edge, x + w, y + h, () => resting(x, y, w, h, cover.from))
       within(x, y, x + w, edge, () => now(x, y, w, h))
     }
     // A message comes down over his work, and his work over it again.
     if (show !== undefined && staged?.screen !== undefined) {
-      const edge = y + Math.round(h * (show.isOver === true ? 1 - show.over : show.over))
+      const by = show.isOver === true ? 1 - show.over : show.over
+      const edge = paint.isCoarse ? rowEdge(y, h, by) : y + Math.round(h * by)
       within(x, show.isOver === true ? edge : y, x + w, show.isOver === true ? y + h : edge, staged.screen)
     }
     if (off > 0) goesOff(x, y, w, h, off)

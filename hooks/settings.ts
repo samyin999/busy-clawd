@@ -1,5 +1,6 @@
 import type { EngineInterface, RenderSurface } from 'claude-code'
 
+import { APP_WORDS, appWordsNow, keepAppWords, lookAtAppWords } from './appwords'
 import { lookAtChoices } from './choices'
 import { CLASSIC, classicNow, keepClassic, lookAtClassic } from './classic'
 import { lookAgain } from './closet'
@@ -39,8 +40,8 @@ export type Settings = { groups: readonly { title: string; settings: readonly Se
 type SettingOf<T> = Pick<Setting, 'title' | 'aside' | 'hint' | 'rest'> & {
   id: string
   group: keyof typeof GROUPS
-  /** For what is only asked in a terminal, only where it isn't one, or only in VS Code. */
-  only?: 'terminal' | 'app' | 'vscode'
+  /** For what is only asked in a terminal, only where it isn't one, only in the desktop app, or only in VS Code. */
+  only?: 'terminal' | 'app' | 'desktop' | 'vscode'
   options: readonly (readonly [is: T, name: string])[]
   comes: T
   /** What the two buttons do, read out loud, if its options are steps to go along. */
@@ -125,12 +126,25 @@ function settings($: EngineInterface): readonly AnySetting[] {
       group: 'looks',
       title: 'Working words',
       hint: 'On: he acts out words such as “Baking”',
-      rest: ', and the app shows them',
+      only: 'terminal',
       options: WORDPLAY,
       comes: WORDPLAY[0][0],
       now: () => wordplayNow($),
       keep: which => keepWordplay($, which),
-      look: () => lookAtWordplay($),
+      look: () => (terminal.isHere ? lookAtWordplay($) : Promise.resolve()),
+    }),
+    settingOf({
+      id: 'words',
+      group: 'looks',
+      title: 'Working words',
+      hint: 'On: “Working” becomes “Baking” and such',
+      rest: ', and he acts it out',
+      only: 'desktop',
+      options: APP_WORDS,
+      comes: APP_WORDS[0][0],
+      now: () => appWordsNow($),
+      keep: which => keepAppWords($, which),
+      look: () => (terminal.isHere ? Promise.resolve() : lookAtAppWords($)),
     }),
     settingOf({
       id: 'style',

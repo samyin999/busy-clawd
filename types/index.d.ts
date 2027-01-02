@@ -151,7 +151,7 @@ export type Shown = {
 export type Dials = { readonly [dial in 'size' | 'idle' | 'first' | 'sleep' | 'silly' | 'cheer' | 'pause' | 'screen']?: number | 'never' | 'same' }
 /** Whether he holds still when less motion is asked for, as the system does, or always moves. */
 export type Movement = 'system' | 'always'
-/** Whether he acts out Claude Code's working words. */
+/** Whether he acts out Claude Code's working words, and whether the app's line is to have them. */
 export type Wordplay = 'on' | 'off'
 /** Whether he comes to a terminal's classic layout while Claude works, and whether he is there just now: not at all, there, or on his way down behind the message box. */
 export type Classic = 'off' | 'on'
@@ -194,6 +194,8 @@ declare module 'claude-code' {
       style: Material | null
       crowd: Crowd | null
       wordplay: Wordplay | null
+      /** Whether the desktop app's line gets a working word, which it has none of by itself. */
+      appWords: Wordplay | null
       /** What was ticked or unticked of all he can do, as `Chosen` in `repertoire.ts`. */
       choices: { readonly [what: string]: boolean } | null
       dials: Dials | null
